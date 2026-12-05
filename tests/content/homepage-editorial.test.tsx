@@ -15,11 +15,12 @@ const html = renderToStaticMarkup(<HomePage />);
 
 describe("Editorial homepage preserves decision pathways", () => {
   it("keeps the headline, metadata and all curated destinations", () => {
-    expect(html).toContain("Make smarter money decisions.");
+    expect(html).toContain("Understand your money. Plan your future.");
     expect(metadata.alternates?.canonical).toBe("https://arthasiddhi.com/");
     expect(metadata.title).toBe("ArthaSiddhi | Indian Financial Calculators & Guides");
     for (const category of publishedCategories) expect(html).toContain(`href="/learn/${category}"`);
     for (const slug of ["home-loan", "sip", "fd", "ppf", "inflation", "income-tax"]) expect(html).toContain(`href="/calculators/${slug}"`);
+    expect(getHomeGuides().map((article) => article.slug)).toEqual(["how-to-build-a-personal-financial-plan", "home-loan-guide", "sip-explained"]);
     for (const article of getHomeGuides()) expect(html).toContain(`href="${getArticlePath(article)}"`);
     for (const route of ["/calculators", "/learn", "/methodology", "/editorial-policy", "/about"]) expect(html).toContain(`href="${route}"`);
   });
