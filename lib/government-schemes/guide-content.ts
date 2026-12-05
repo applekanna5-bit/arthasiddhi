@@ -206,7 +206,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["Indian citizens aged 18–40 with a savings account at a bank or post office may qualify. New enrolment from 1 October 2022 excludes citizens who are or have been income-tax payers as described in the FAQ. This restriction does not prevent subscribers enrolled by 30 September 2022 from continuing."]},
       {"heading":"Practical example and restrictions","paragraphs":["Choose a minimum monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 from age 60, subject to scheme conditions. Contributions depend on joining age and pension choice. A ₹3,000 monthly pension corresponds to ₹36,000 annually; consider inflation when planning future expenses."]},
-      {"heading":"Application and documentation","paragraphs":["Ask your bank or post office for the contribution chart, enrolment form, nomination and spouse details, and auto-debit arrangements. Confirm early exit and survivor rules before enrolling."]},
+      {"heading":"Application and documentation","paragraphs":["Ask your bank or post office for the contribution chart, enrolment form, nomination and spouse details, and auto-debit arrangements. Only one APY account per person is permitted, and nomination is required. After retirement, the surviving spouse receives the same pension; after both deaths, the nominee receives the pension wealth accumulated up to age 60. If death occurs before 60, the spouse may continue contributions until the original retirement date or receive the accumulated corpus. Voluntary early exit returns personal contributions and net earnings, subject to charges and exclusions for historical government co-contributions."]},
       {
         "heading": "Why it matters",
         "paragraphs": [
@@ -233,7 +233,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
         "url": "https://www.pfrda.org.in/"
       }
     ],
-    "related": [{"label":"Explore retirement projections","href":"/calculators/nps"},{"label":"Understand inflation","href":"/calculators/inflation"}]
+    "related": [{"label":"Explore NPS separately (not an APY pension estimate)","href":"/calculators/nps"},{"label":"Understand inflation","href":"/calculators/inflation"}]
   },
   {
     "slug": "pmjjby",
@@ -241,7 +241,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "intro": "Understand life insurance protection under a government-supported scheme.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["New enrolment is available to eligible individual bank or post office account holders aged 18–50, through one account per person. The official FAQ lists ₹436 annual renewal premium and ₹2 lakh death cover, subject to policy conditions."]},
-      {"heading":"Practical example and restrictions","paragraphs":["This is life cover, not an investment. A household paying ₹436 for the full annual premium should not expect a maturity payout. For first-time enrolment, the published premium schedule is ₹436 for June–August, ₹342 for September–November, ₹228 for December–February and ₹114 for March–May. Renewal requires the full annual premium. The standard policy year runs from 1 June to 31 May. The first 30 days exclude non-accidental death claims for first-time entrants under the FAQ conditions."]},
+      {"heading":"Practical example and restrictions","paragraphs":["This is life cover, not an investment. A household paying ₹436 for the full annual premium should not expect a maturity payout. Keep enough money in the linked account for renewal and confirm that the premium was actually debited; an enrolment request alone is not proof of active cover. For first-time enrolment, the published premium schedule is ₹436 for June–August, ₹342 for September–November, ₹228 for December–February and ₹114 for March–May. Renewal requires the full annual premium. The standard policy year runs from 1 June to 31 May. The first 30 days exclude non-accidental death claims for first-time entrants under the FAQ conditions."]},
       {"heading":"Application and documentation","paragraphs":["Ask the participating institution for its enrolment form, auto-debit consent, nominee details, insurer and current renewal terms. Keep confirmation of cover and ask the insurer for claim documentation."]},
       {
         "heading": "Why it matters",
@@ -278,7 +278,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["Eligible account holders aged 18–70 can enrol through one participating bank or post office account. The official FAQ lists ₹20 annual premium, with ₹2 lakh for covered accidental death or specified total permanent disability and ₹1 lakh for specified partial permanent disability."]},
       {"heading":"Practical example and restrictions","paragraphs":["A hospital bill following an accident does not itself qualify for reimbursement under PMSBY. The benefit depends on the covered event and disability definitions, rather than the amount spent on medical care. The published policy year runs from 1 June to 31 May; cover can cease at the scheme age limit, account closure or insufficient funds for renewal."]},
-      {"heading":"Application and documentation","paragraphs":["Submit enrolment and auto-debit consent through the participating institution. Confirm the insurer, nominee and renewal status. For claims, promptly obtain the relevant accident and medical evidence and follow insurer instructions."]},
+      {"heading":"Application and documentation","paragraphs":["Submit enrolment and auto-debit consent through the participating institution. Confirm the insurer, nominee and renewal status. For claims, promptly obtain the relevant accident and medical evidence and follow insurer instructions. Disability claims are paid to the insured person's account; death claims go to the nominee or eligible legal heirs. Report road and similar accidents to police where required. Each eligible joint account holder must enrol and pay separately."]},
       {
         "heading": "Why it matters",
         "paragraphs": [
@@ -299,7 +299,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       }
     ],
     "sources": [
-      {"title":"Department of Financial Services FAQ (accessed 24 November 2026)","url":"https://financialservices.gov.in/pmsby"},
+      {"title":"Official PMSBY frequently asked questions","url":"https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf"},
       {
         "title": "Department of Financial Services",
         "url": "https://financialservices.gov.in/"
@@ -313,7 +313,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "intro": "Understand access to basic banking services.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["The scheme provides basic banking access for people without another account. The official overview describes no minimum balance requirement, interest on deposits and a RuPay debit card. Eligible holders may access an overdraft up to ₹10,000 subject to conditions."]},
-      {"heading":"Practical example and restrictions","paragraphs":["An overdraft is borrowed money that must be repaid, not a free ₹10,000 benefit. The official overview describes accident cover associated with eligible RuPay cards, including enhanced cover of ₹2 lakh for new accounts opened after 28 August 2018; confirm card and insurance conditions."]},
+      {"heading":"Practical example and restrictions","paragraphs":["An overdraft is borrowed money that must be repaid, not a free ₹10,000 benefit. For example, using ₹3,000 of an approved overdraft creates a repayment obligation; ask the bank about interest and repayment terms. The official overview describes accident cover associated with eligible RuPay cards, including enhanced cover of ₹2 lakh for new accounts opened after 28 August 2018; confirm card and insurance conditions."]},
       {"heading":"Application and documentation","paragraphs":["Visit a bank branch or authorised Bank Mitra and ask for current identity and address documentation requirements. Confirm account features, card terms and eligibility separately for insurance, pension, overdraft and direct benefit transfers."]},
       {
         "heading": "Why it matters",
