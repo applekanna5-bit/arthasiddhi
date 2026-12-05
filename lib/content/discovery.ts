@@ -174,6 +174,8 @@ export function getDiscoveryRegistryIssues(candidateArticles: readonly Article[]
   }
   for (const slug of featuredArticleSlugs) if (!articleBySlug.has(slug)) issues.push(`Unknown featured article: ${slug}`);
   if (new Set(featuredArticleSlugs).size !== featuredArticleSlugs.length) issues.push("Duplicate featured article");
+  for (const slug of homeGuideSlugs) if (!articleBySlug.has(slug)) issues.push(`Unknown homepage guide: ${slug}`);
+  if (new Set(homeGuideSlugs).size !== homeGuideSlugs.length) issues.push("Duplicate homepage guide");
   return issues;
 
   function registerPlacement(slug: ArticleSlug, category: ContentCategory) {
