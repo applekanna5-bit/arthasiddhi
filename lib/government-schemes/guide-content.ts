@@ -6,7 +6,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     slug: "ppf", title: "Public Provident Fund (PPF): Rules and Planning",
     intro: "PPF is a government-backed savings scheme for long-term goals. If you are setting aside money from your salary each month, this guide helps you understand when you can access your savings, how contributions work and why a calculator estimate may differ from your actual balance.",
     sections: [
-      { heading: "Contributions", paragraphs: ["The Public Provident Fund Scheme, 2019 specifies an annual minimum of ₹500 and maximum of ₹1,50,000, subject to its account and guardian contribution rules. Deposits are made in multiples of ₹50."] },
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.1% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
+      { heading: "Contributions", paragraphs: ["The Public Provident Fund Scheme, 2019 specifies an annual minimum of ₹500 and maximum of ₹1,50,000, including contributions to the individual's own account and accounts opened on behalf of minors under the applicable aggregate limit. Joint PPF accounts are not permitted. Deposits are made in multiples of ₹50."] },
       { heading: "Maturity and access", paragraphs: ["An account matures after fifteen complete financial years from the end of the financial year in which it was opened. The scheme permits loans and partial withdrawals only within specified windows and subject to conditions. Do not treat PPF as an on-demand emergency fund."] },
       { heading: "Loans and partial withdrawals", paragraphs: ["Under the 2019 scheme, a loan may be requested after one year but before five years have elapsed from the end of the financial year of the initial subscription (commonly described as the third through sixth financial years). The maximum loan is 25% of the qualifying balance at the end of the second year preceding the application year. An existing loan and its interest must be repaid before a fresh loan can be obtained.", "Partial withdrawals may be requested after five years have elapsed from the end of the opening financial year (commonly from the seventh financial year). The maximum is 50% of the lower of the balances at the end of the fourth financial year preceding the withdrawal year and the immediately preceding financial year. Only one partial withdrawal is permitted per year, and outstanding loan dues must first be settled. Discontinued accounts are not eligible for loans or partial withdrawals." ] },
       { heading: "Options after maturity", paragraphs: ["At maturity, an account holder can close the account, retain it without further deposits while continuing to earn the applicable interest, or elect to extend it with deposits in five-year blocks. An extension with deposits must be opted for within one year of maturity using the prescribed process; otherwise later deposits are irregular.", "During a five-year extension with deposits, total withdrawals are subject to a 60% ceiling based on the balance at the start of that block. A matured account continued without deposits instead permits one withdrawal per year within the available balance. These are different withdrawal rules." ] },
@@ -39,7 +40,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     slug: "sukanya-samriddhi", title: "Sukanya Samriddhi Account: Rules and Maturity",
     intro: "Sukanya Samriddhi is a government small-savings account for an eligible girl child. Families exploring long-term savings for their daughter should understand how long they can contribute, when money can be accessed and when the account matures.",
     sections: [
-      { heading: "Opening an account", paragraphs: ["Under the 2019 scheme, a guardian may open an account for a girl child who has not attained ten years of age, subject to the scheme's account limits and exceptions. Check documentation requirements with an authorised bank or post office."] },
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 8.2% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
+      { heading: "Opening an account", paragraphs: ["Under the 2019 scheme, a guardian may open an account for a girl child who has not attained ten years of age, subject to the scheme's account limits and exceptions. Bring the child's birth certificate and the guardian's required documents when applying at an authorised bank or post office. Only one account per child is permitted; the usual family limit is two eligible girls, with specified multiple-birth exceptions."] },
       { heading: "Deposits and maturity", paragraphs: ["The minimum deposit required in a financial year is ₹250 and the maximum is ₹1,50,000. Deposits may be made during the fifteen-year period from opening, while the account normally matures twenty-one years after opening. These are different milestones: the account may continue earning applicable interest after the contribution window closes."] },
       { heading: "Education withdrawals", paragraphs: ["Subject to documentary requirements, up to 50% of the eligible prior financial-year balance may be withdrawn for education after the account holder turns eighteen or passes Class 10, whichever occurs earlier. The amount and payment schedule are restricted by the rules."] },
       { heading: "A practical deposit-period example", paragraphs: ["A family contributing ₹2,000 every month would contribute ₹24,000 over twelve months, within the annual limit. Fifteen full years of such contributions would total ₹3,60,000 before interest. This is not a maturity estimate: the account normally matures twenty-one years after opening, and actual interest depends on notified rates and deposit timing." ] },
@@ -54,6 +56,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Senior Citizens Savings Scheme",
     "intro": "Understand a savings option designed for eligible senior citizens.",
     "sections": [
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 8.2% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["SCSS is intended for eligible older savers. The NSI overview describes a five-year term, quarterly interest, deposits from ₹1,000 and a ₹30 lakh ceiling. People aged 60 or above are the main eligible group; certain retirees aged 55–59 and qualifying retired defence personnel aged 50 or above may qualify under additional conditions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At an illustrative annual rate of 8%, ₹10 lakh would generate ₹20,000 for a full quarter before tax. Initial payment periods and actual applicable rates may differ."]},
       {
@@ -65,7 +68,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "What to check before applying",
         "paragraphs": [
-          "Check current age and retirement-related eligibility, deposit limits, interest payment schedule, maturity, extension and premature closure rules with an authorised institution."
+          "Check retirement-related eligibility and deposit limits with an authorised institution. The NSI overview permits repeated three-year extensions after maturity, subject to applicable conditions. Premature closure is subject to scheme rules."
         ]
       },
       {
@@ -90,6 +93,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "National Savings Certificate",
     "intro": "Understand fixed-term small savings and maturity.",
     "sections": [
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.7% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSC rules describe a five-year deposit, starting at ₹1,000 with further amounts in ₹100 increments and no maximum deposit limit. Interest accumulates rather than providing regular monthly income. Early closure is restricted.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At an assumed annual compound rate of 7%, ₹10,000 grows to about ₹14,026 over five years before tax. This is an illustration, not a notified maturity quotation."]},
       {
@@ -126,6 +130,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Kisan Vikas Patra",
     "intro": "Understand the notified maturity period and savings commitment.",
     "sections": [
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.5% (115-month maturity for applicable purchases) for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a minimum investment of ₹1,000 with no maximum limit. The amount doubles at the prescribed maturity date, which depends on the terms applicable at purchase. Early encashment is subject to rules and prescribed values.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["A ₹50,000 purchase would have a scheduled maturity value of ₹1 lakh under the doubling terms. Check the applicable maturity period rather than assuming a fixed number of years."]},
       {
@@ -137,7 +142,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "What to check before applying",
         "paragraphs": [
-          "Check the notified maturity period applicable on purchase, eligibility, transfer and premature encashment rules."
+          "Check the notified maturity period applicable on purchase, eligibility and transfer rules. Ordinary premature encashment is available after two and a half years at prescribed values; special grounds have separate rules."
         ]
       },
       {
@@ -162,6 +167,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Post Office Monthly Income Scheme",
     "intro": "Understand regular interest income from a deposit.",
     "sections": [
+      { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.4% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a five-year account paying monthly interest, with a ₹1,000 minimum and ceilings of ₹9 lakh for single accounts and ₹15 lakh for joint accounts. Individual aggregate holdings and joint shares are subject to scheme rules. Early closure is available after one year subject to deductions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At an assumed 7% annual rate, ₹6 lakh produces ₹3,500 monthly before tax. The actual rate and permitted deposit depend on the applicable rules."]},
       {
