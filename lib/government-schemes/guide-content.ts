@@ -49,7 +49,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       { heading: "Interest and tax", paragraphs: ["Government-notified rates can change. Tax deductions are not universally available under every income-tax regime. Do not infer a guaranteed maturity amount from a single assumed rate."] },
     ],
     sources: [{ title: "Sukanya Samriddhi Account Scheme Rules", url: "https://www.nsiindia.gov.in/writereaddata/SchemeRules/SukanyaSamriddhiAccountSchemeRule.pdf" }, { title: "Latest small-savings interest notifications (Department of Economic Affairs)", url: "https://dea.gov.in/budget-division/475" }],
-    related: [],
+    related: [{ label: "Explore the effect of inflation on future education costs", href: "/calculators/inflation" }, { label: "Explore regular savings with a generic RD estimate (not a Sukanya Samriddhi calculation)", href: "/calculators/rd" }],
   },
   {
     "slug": "scss",
