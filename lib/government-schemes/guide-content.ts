@@ -350,7 +350,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Pradhan Mantri Awaas Yojana – Gramin",
     "intro": "If your family lives in a rural area without adequate housing, PMAY-G may help with the cost of building a home. Selection depends on programme records and local verification, and approved assistance may cover only part of construction costs.",
     "sections": [
-      {"heading":"Housing assistance and selection","paragraphs":["PMAY-G supports eligible rural households without adequate housing. Beneficiary selection uses programme records and local verification rather than income alone. Assistance is generally released in stages linked to construction progress. The programme's standard unit assistance is ₹1.20 lakh in plain areas and ₹1.30 lakh in specified hill and difficult areas. Confirm the applicable geographic classification, current sanction and convergence benefits locally."]},
+      {"heading":"Housing assistance and selection","paragraphs":["PMAY-G supports eligible rural households without adequate housing. Beneficiary selection uses housing deprivation and exclusion criteria, survey records, Gram Sabha verification and an appeals process rather than income alone. The Awaas+ 2024 survey uses revised exclusion criteria. Assistance is generally released in stages linked to construction progress. The programme's standard unit assistance is ₹1.20 lakh in plain areas and ₹1.30 lakh in specified hill and difficult areas. The July 2026 Ministry of Rural Development update confirms ₹12,000 in toilet assistance through convergence with SBM-G. Prescribed unskilled wage employment may also be available through the applicable rural employment programme. Confirm the local classification, sanction and separate convergence benefits before budgeting."]},
       {"heading":"Practical example","paragraphs":["If construction is estimated at ₹3 lakh and ₹1.20 lakh of assistance is sanctioned, the remaining estimated cost is ₹1.80 lakh before any other confirmed support. Budget for materials, labour and the timing of instalments; a sanction is not cash already received."]},
       {"heading":"Application and documentation","paragraphs":["Contact the Gram Panchayat or block programme office to check beneficiary records, survey procedures, required documents and sanction status. Use the official PMAY-G portal to locate programme information."]},
       {
@@ -376,7 +376,9 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "title": "PMAY-G official portal",
         "url": "https://pmayg.nic.in/"
-      }
+      },
+      {"title":"Ministry of Rural Development: financial assistance under PMAY-G, 24 July 2026","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2288998&lang=1&reg=48"},
+      {"title":"Ministry of Rural Development: beneficiary selection and survey","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085246&lang=2&reg=3"}
     ],
     "related": [{"label":"Understand home buying costs","href":"/learn/loans/home-buying-costs-beyond-property-price"}]
   },
@@ -385,7 +387,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Pradhan Mantri MUDRA Yojana",
     "intro": "Whether you run a tailoring shop or need equipment for a small business, MUDRA may provide access to business credit. The money must be repaid, so consider your expected earnings and expenses before choosing a loan amount.",
     "sections": [
-      {"heading":"Loan categories and repayment","paragraphs":["MUDRA supports eligible microenterprise borrowing for income-generating activities. The Shishu, Kishor, Tarun and Tarun Plus categories distinguish borrowing requirements; Tarun Plus is intended for qualifying borrowers who successfully repaid an earlier Tarun loan. The published categories are Shishu up to ₹50,000, Kishor above ₹50,000 up to ₹5 lakh, Tarun above ₹5 lakh up to ₹10 lakh, and Tarun Plus above ₹10 lakh up to ₹20 lakh for qualifying repeat borrowers. Confirm current limits and eligibility with the lender. Interest and repayment terms are lender-specific."]},
+      {"heading":"Loan categories and repayment","paragraphs":["MUDRA provides collateral-free credit for eligible microenterprises, including non-farm businesses and allied agricultural activities such as dairy and poultry. Both working capital and term loans can qualify; lender assessment still applies. The Shishu, Kishor, Tarun and Tarun Plus categories distinguish borrowing requirements; Tarun Plus was introduced on 24 October 2024 for qualifying borrowers who successfully repaid an earlier Tarun loan. The published categories are Shishu up to ₹50,000, Kishor above ₹50,000 up to ₹5 lakh, Tarun above ₹5 lakh up to ₹10 lakh, and Tarun Plus above ₹10 lakh up to ₹20 lakh for qualifying repeat borrowers. Confirm current limits and eligibility with the lender. Interest and repayment terms are lender-specific."]},
       {"heading":"Practical example","paragraphs":["A business borrowing ₹1 lakh at an illustrative 12% annual reducing-balance rate for 24 months would pay about ₹4,707 monthly, excluding fees. Compare repayment with conservative business cash flow, not gross sales."]},
       {"heading":"Application and documentation","paragraphs":["Prepare a business plan, equipment quotations, identity documents and financial records as applicable. Approach a participating lender and obtain a written quotation before accepting credit."]},
       {
@@ -411,7 +413,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "title": "MUDRA",
         "url": "https://www.mudra.org.in/"
-      }
+      },
+      {"title":"Department of Financial Services: PMMY categories and eligibility","url":"https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"}
     ],
     "related": [{"label":"Understand loan repayment calculations","href":"/learn/loans/personal-loan-emi-explained"}]
   },
