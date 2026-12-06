@@ -423,9 +423,9 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "PM Vishwakarma",
     "intro": "If you earn a living through a traditional trade such as carpentry or pottery, PM Vishwakarma offers eligible artisans access to training, toolkit support and business credit. Each benefit has its own conditions.",
     "sections": [
-      {"heading":"Support for traditional trades","paragraphs":["The programme combines recognition, skills training, toolkit support, credit and marketing assistance for eligible traditional artisans in specified trades. Registration and verification requirements apply, and credit assistance is repayable. Published programme provisions include a training stipend of ₹500 per day, toolkit incentive up to ₹15,000 and collateral-free enterprise development loans in two tranches of ₹1 lakh and ₹2 lakh at a concessional beneficiary interest rate of 5%, subject to conditions. Confirm current trade lists and benefit conditions on the official portal."]},
+      {"heading":"Support for traditional trades","paragraphs":["The programme combines recognition, skills training, toolkit support, credit and marketing assistance for eligible traditional artisans in specified trades. Applicants must be at least 18 and self-employed in one of the 18 notified traditional trades. Benefits are limited to one member per family (spouses and unmarried children); government employees and their families are excluded. Similar government business loans taken in the preceding five years generally prevent eligibility, with an exception for fully repaid MUDRA or PM SVANidhi loans. Credit assistance is repayable. Published programme provisions include a training stipend of ₹500 per day, toolkit incentive up to ₹15,000 and collateral-free enterprise development loans in two tranches of ₹1 lakh and ₹2 lakh at a concessional beneficiary interest rate of 5%, subject to conditions. Confirm current trade lists and benefit conditions on the official portal."]},
       {"heading":"Practical example","paragraphs":["A carpenter planning a ₹40,000 equipment purchase who receives ₹15,000 of eligible toolkit support would still need to fund ₹25,000, assuming the support covers that purchase. Any loan used for the remaining cost must be repaid. Confirm which tools and payment arrangements qualify."]},
-      {"heading":"Application and documentation","paragraphs":["Consult the official portal or authorised Common Service Centre for registration, identity and trade verification, training and benefit procedures. Keep acknowledgement records."]},
+      {"heading":"Application and documentation","paragraphs":["Register through an authorised Common Service Centre; applications undergo local verification, district recommendation and screening committee approval. Consult the official portal for training and benefit procedures. Keep acknowledgement records."]},
       {
         "heading": "How it relates to household finances",
         "paragraphs": [
@@ -449,7 +449,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "title": "PM Vishwakarma official portal",
         "url": "https://pmvishwakarma.gov.in/"
-      }
+      },
+      {"title":"PIB: PM Vishwakarma eligibility and registration","url":"https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&lang=1&reg=1"} 
     ],
     "related": [{"label":"Understand financial commitments","href":"/learn/personal-finance/prioritize-debt-financial-commitments"}]
   },
@@ -458,7 +459,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Ayushman Bharat PM-JAY",
     "intro": "A hospital admission can place considerable pressure on a family's savings. Ayushman Bharat PM-JAY helps eligible people access covered hospital treatment through participating facilities, but not every medical expense is covered.",
     "sections": [
-      {"heading":"Healthcare coverage and eligibility","paragraphs":["PM-JAY provides eligible beneficiaries access to covered hospital treatment through empanelled facilities. Coverage is package-based and does not automatically reimburse all outpatient expenses or every hospital bill. The national programme provides eligible families up to ₹5 lakh per year for covered secondary and tertiary hospitalisation. The expansion for citizens aged 70 and above provides coverage irrespective of income, with separate top-up arrangements for eligible seniors in already covered families. Confirm current state implementation and applicable coverage."]},
+      {"heading":"Healthcare coverage and eligibility","paragraphs":["PM-JAY provides eligible beneficiaries access to covered hospital treatment through empanelled facilities. Coverage is package-based and does not automatically reimburse all outpatient expenses or every hospital bill. The national programme provides eligible families up to ₹5 lakh per year for covered secondary and tertiary hospitalisation. The expansion for citizens aged 70 and above provides coverage irrespective of income, with up to ₹5 lakh annually shared by eligible seniors in newly covered families. In families already covered by PM-JAY, seniors receive a separate additional ₹5 lakh annual cover reserved for those aged 70 and above. Seniors using CGHS, ECHS or Ayushman CAPF must choose between their existing scheme and PM-JAY; private insurance or ESI coverage does not itself exclude them. Confirm current state implementation and applicable coverage."]},
       {"heading":"Practical example","paragraphs":["Before admission, ask the hospital help desk whether the proposed treatment package is covered and whether authorisation is required. Do not assume an unrelated private hospital bill will be reimbursed."]},
       {"heading":"Application and documentation","paragraphs":["Use the National Health Authority beneficiary and hospital information channels or an authorised help desk to confirm eligibility, identity documentation and card procedures."]},
       {
@@ -484,7 +485,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "title": "National Health Authority",
         "url": "https://nha.gov.in/"
-      }
+      },
+      {"title":"PIB: senior citizen coverage expansion","url":"https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=153181&lang=2&reg=3"} 
     ],
     "related": [{"label":"Plan emergency savings","href":"/learn/personal-finance/emergency-fund-planning"}]
   },
@@ -493,7 +495,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "PM Surya Ghar Muft Bijli Yojana",
     "intro": "If you are considering rooftop solar to reduce your electricity bills, PM Surya Ghar may help with installation costs. Compare the subsidy, your own investment and realistic electricity savings before deciding.",
     "sections": [
-      {"heading":"Solar assistance and electricity bills","paragraphs":["The programme supports eligible residential rooftop solar installations. Central financial assistance depends on applicable capacity and programme conditions; local distribution-company procedures and inspection matter. Under the standard residential central assistance schedule, the first two kW attract ₹30,000 per kW and the third kW ₹18,000, giving a maximum of ₹78,000 for a system of 3 kW or more under that schedule. Special-category locations and subsequent amendments may differ. The advertised electricity savings are not an unconditional guarantee of a zero bill."]},
+      {"heading":"Solar assistance and electricity bills","paragraphs":["The programme supports eligible residential rooftop solar installations. Central financial assistance depends on applicable capacity and programme conditions; local distribution-company procedures and inspection matter. Under the standard residential central assistance schedule, the first two kW attract ₹30,000 per kW and the third kW ₹18,000, giving a maximum of ₹78,000 for a system of 3 kW or more under that schedule. Special-category locations and subsequent amendments may differ. The advertised electricity savings are not an unconditional guarantee of a zero bill. Subsidy is not an upfront discount guaranteed by the government; budget for installation costs and confirm disbursement conditions before committing. Any financing must be repaid at the lender's applicable terms."]},
       {"heading":"Practical example","paragraphs":["If a system saves 150 billed units monthly at an illustrative ₹6 per unit, the energy-charge saving is ₹900 before fixed charges and other billing adjustments. Actual generation, self-consumption and export settlement vary."]},
       {"heading":"Application and documentation","paragraphs":["Use the official portal to check registration, electricity connection details, vendor selection, feasibility, installation, inspection and subsidy disbursement procedures. Compare written quotations and avoid unofficial advance-payment requests."]},
       {
@@ -519,7 +521,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "title": "PM Surya Ghar official portal",
         "url": "https://pmsuryaghar.gov.in/"
-      }
+      },
+      {"title":"PIB: residential rooftop solar assistance","url":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010133&lang=1&reg=1"} 
     ],
     "related": [{"label":"Plan household cash flow","href":"/learn/personal-finance/understand-household-cash-flow"}]
   },
