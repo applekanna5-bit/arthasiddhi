@@ -118,7 +118,7 @@ export const featuredArticleSlugs = [
   "nps-explained",
 ] as const satisfies readonly ArticleSlug[];
 
-export const homeGuideSlugs = ["home-loan-guide", "home-loan-emi-calculation", "home-loan-tenure-comparison"] as const satisfies readonly ArticleSlug[];
+export const homeGuideSlugs = ["how-to-build-a-personal-financial-plan", "home-loan-guide", "sip-explained"] as const satisfies readonly ArticleSlug[];
 
 function resolveArticles(slugs: readonly ArticleSlug[]): Article[] {
   return slugs.map((slug) => getArticleBySlug(slug)).filter((article): article is Article => Boolean(article));
@@ -174,6 +174,8 @@ export function getDiscoveryRegistryIssues(candidateArticles: readonly Article[]
   }
   for (const slug of featuredArticleSlugs) if (!articleBySlug.has(slug)) issues.push(`Unknown featured article: ${slug}`);
   if (new Set(featuredArticleSlugs).size !== featuredArticleSlugs.length) issues.push("Duplicate featured article");
+  for (const slug of homeGuideSlugs) if (!articleBySlug.has(slug)) issues.push(`Unknown homepage guide: ${slug}`);
+  if (new Set(homeGuideSlugs).size !== homeGuideSlugs.length) issues.push("Duplicate homepage guide");
   return issues;
 
   function registerPlacement(slug: ArticleSlug, category: ContentCategory) {
