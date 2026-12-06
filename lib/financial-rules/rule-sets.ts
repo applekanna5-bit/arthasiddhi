@@ -113,7 +113,7 @@ export type EpfRules = {
 export const epfRuleSet: FinancialRuleSet<EpfRules> = {
   id: "epf-schemes-contributions-2026-08",
   label: "EPF Scheme, 1952 and EPS, 1995 contribution context",
-  effectivePeriod: "EPF/EPS rules and interest status verified 28 August 2026",
+  effectivePeriod: "EPF/EPS calculation assumptions reviewed 28 August 2026; November 2026 Ministry FAQ reports a revised PF wage ceiling of ₹25,000, whose application to EPS allocation remains under review",
   periodLabels: [
     { label: "Government-approved EPF interest", value: "8.25% for FY 2024–25" },
     { label: "FY 2025–26 status", value: "CBT recommended 8.25%; Government notification not located as of verification" },
