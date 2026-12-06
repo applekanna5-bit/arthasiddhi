@@ -1,7 +1,8 @@
 import type { SchemeGuide } from "./types";
+import { schemeDrafts } from "./guide-content";
 
 /** Planning records only. Full scheme guidance remains unpublished pending verification. */
-export const plannedSchemeGuides: readonly SchemeGuide[] = [
+const schemeRegistry: readonly SchemeGuide[] = [
   {
     slug: "ppf",
     title: "Public Provident Fund (PPF)",
@@ -225,3 +226,9 @@ export const plannedSchemeGuides: readonly SchemeGuide[] = [
     "relatedPaths": []
   },
 ];
+
+/** Keep navigation aligned with the detailed drafts without duplicating paths. */
+export const plannedSchemeGuides: readonly SchemeGuide[] = schemeRegistry.map((scheme) => ({
+  ...scheme,
+  relatedPaths: [...new Set([...scheme.relatedPaths, ...(schemeDrafts.find((draft) => draft.slug === scheme.slug)?.related.map((link) => link.href) ?? [])])],
+}));
