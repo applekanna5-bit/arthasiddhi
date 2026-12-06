@@ -27,6 +27,16 @@ describe("government scheme draft publication safeguards", () => {
     }
   });
 
+  it("connects every scheme to existing public learning routes", () => {
+    const paths = new Set(buildSitemap().map((entry) => new URL(entry.url).pathname.replace(/\/$/, "")));
+    for (const guide of schemeDrafts) {
+      expect(guide.related.length, guide.slug).toBeGreaterThan(0);
+      const scheme = plannedSchemeGuides.find((entry) => entry.slug === guide.slug);
+      expect(scheme?.relatedPaths.slice().sort()).toEqual([...new Set(guide.related.map((link) => link.href))].sort());
+      for (const link of guide.related) expect(paths.has(link.href), link.href).toBe(true);
+    }
+  });
+
   it("excludes all unpublished scheme routes from the public sitemap", () => {
     const urls = buildSitemap().map((entry) => entry.url);
     expect(urls.some((url) => new URL(url).pathname.startsWith("/government-schemes"))).toBe(false);
