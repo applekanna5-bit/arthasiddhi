@@ -346,10 +346,10 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pmay-g",
     "title": "Pradhan Mantri Awaas Yojana – Gramin",
-    "intro": "Understand rural housing assistance and household eligibility.",
+    "intro": "If your family lives in a rural area without adequate housing, PMAY-G may help with the cost of building a home. Selection depends on programme records and local verification, and approved assistance may cover only part of construction costs.",
     "sections": [
       {"heading":"Housing assistance and selection","paragraphs":["PMAY-G supports eligible rural households without adequate housing. Beneficiary selection uses programme records and local verification rather than income alone. Assistance is generally released in stages linked to construction progress. The programme's standard unit assistance is ₹1.20 lakh in plain areas and ₹1.30 lakh in specified hill and difficult areas. Confirm the applicable geographic classification, current sanction and convergence benefits locally."]},
-      {"heading":"Practical example","paragraphs":["If a construction estimate is ₹3 lakh, prepare a budget for materials, labour and any amount not covered by approved assistance. Do not count a proposed benefit as cash already received."]},
+      {"heading":"Practical example","paragraphs":["If construction is estimated at ₹3 lakh and ₹1.20 lakh of assistance is sanctioned, the remaining estimated cost is ₹1.80 lakh before any other confirmed support. Budget for materials, labour and the timing of instalments; a sanction is not cash already received."]},
       {"heading":"Application and documentation","paragraphs":["Contact the Gram Panchayat or block programme office to check beneficiary records, survey procedures, required documents and sanction status. Use the official PMAY-G portal to locate programme information."]},
       {
         "heading": "How it relates to household finances",
@@ -381,7 +381,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "mudra",
     "title": "Pradhan Mantri MUDRA Yojana",
-    "intro": "Understand business credit for eligible small enterprises.",
+    "intro": "Whether you run a tailoring shop or need equipment for a small business, MUDRA may provide access to business credit. The money must be repaid, so consider your expected earnings and expenses before choosing a loan amount.",
     "sections": [
       {"heading":"Loan categories and repayment","paragraphs":["MUDRA supports eligible microenterprise borrowing for income-generating activities. The Shishu, Kishor, Tarun and Tarun Plus categories distinguish borrowing requirements; Tarun Plus is intended for qualifying borrowers who successfully repaid an earlier Tarun loan. The published categories are Shishu up to ₹50,000, Kishor above ₹50,000 up to ₹5 lakh, Tarun above ₹5 lakh up to ₹10 lakh, and Tarun Plus above ₹10 lakh up to ₹20 lakh for qualifying repeat borrowers. Confirm current limits and eligibility with the lender. Interest and repayment terms are lender-specific."]},
       {"heading":"Practical example","paragraphs":["A business borrowing ₹1 lakh at an illustrative 12% annual reducing-balance rate for 24 months would pay about ₹4,707 monthly, excluding fees. Compare repayment with conservative business cash flow, not gross sales."]},
@@ -416,10 +416,10 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pm-vishwakarma",
     "title": "PM Vishwakarma",
-    "intro": "Understand support for eligible traditional artisans.",
+    "intro": "If you earn a living through a traditional trade such as carpentry or pottery, PM Vishwakarma offers eligible artisans access to training, toolkit support and business credit. Each benefit has its own conditions.",
     "sections": [
       {"heading":"Support for traditional trades","paragraphs":["The programme combines recognition, skills training, toolkit support, credit and marketing assistance for eligible traditional artisans in specified trades. Registration and verification requirements apply, and credit assistance is repayable. Published programme provisions include a training stipend of ₹500 per day, toolkit incentive up to ₹15,000 and collateral-free enterprise development loans in two tranches of ₹1 lakh and ₹2 lakh at a concessional beneficiary interest rate of 5%, subject to conditions. Confirm current trade lists and benefit conditions on the official portal."]},
-      {"heading":"Practical example","paragraphs":["A carpenter planning a ₹40,000 equipment purchase should distinguish approved toolkit assistance from a loan and budget for any remaining cost and repayment."]},
+      {"heading":"Practical example","paragraphs":["A carpenter planning a ₹40,000 equipment purchase who receives ₹15,000 of eligible toolkit support would still need to fund ₹25,000, assuming the support covers that purchase. Any loan used for the remaining cost must be repaid. Confirm which tools and payment arrangements qualify."]},
       {"heading":"Application and documentation","paragraphs":["Consult the official portal or authorised Common Service Centre for registration, identity and trade verification, training and benefit procedures. Keep acknowledgement records."]},
       {
         "heading": "How it relates to household finances",
@@ -451,7 +451,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pm-jay",
     "title": "Ayushman Bharat PM-JAY",
-    "intro": "Understand eligible household healthcare protection.",
+    "intro": "A hospital admission can place considerable pressure on a family's savings. Ayushman Bharat PM-JAY helps eligible people access covered hospital treatment through participating facilities, but not every medical expense is covered.",
     "sections": [
       {"heading":"Healthcare coverage and eligibility","paragraphs":["PM-JAY provides eligible beneficiaries access to covered hospital treatment through empanelled facilities. Coverage is package-based and does not automatically reimburse all outpatient expenses or every hospital bill. The national programme provides eligible families up to ₹5 lakh per year for covered secondary and tertiary hospitalisation. The expansion for citizens aged 70 and above provides coverage irrespective of income, with separate top-up arrangements for eligible seniors in already covered families. Confirm current state implementation and applicable coverage."]},
       {"heading":"Practical example","paragraphs":["Before admission, ask the hospital help desk whether the proposed treatment package is covered and whether authorisation is required. Do not assume an unrelated private hospital bill will be reimbursed."]},
@@ -486,7 +486,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pm-surya-ghar",
     "title": "PM Surya Ghar Muft Bijli Yojana",
-    "intro": "Understand household rooftop solar support and electricity savings.",
+    "intro": "If you are considering rooftop solar to reduce your electricity bills, PM Surya Ghar may help with installation costs. Compare the subsidy, your own investment and realistic electricity savings before deciding.",
     "sections": [
       {"heading":"Solar assistance and electricity bills","paragraphs":["The programme supports eligible residential rooftop solar installations. Central financial assistance depends on applicable capacity and programme conditions; local distribution-company procedures and inspection matter. Under the standard residential central assistance schedule, the first two kW attract ₹30,000 per kW and the third kW ₹18,000, giving a maximum of ₹78,000 for a system of 3 kW or more under that schedule. Special-category locations and subsequent amendments may differ. The advertised electricity savings are not an unconditional guarantee of a zero bill."]},
       {"heading":"Practical example","paragraphs":["If a system saves 150 billed units monthly at an illustrative ₹6 per unit, the energy-charge saving is ₹900 before fixed charges and other billing adjustments. Actual generation, self-consumption and export settlement vary."]},
