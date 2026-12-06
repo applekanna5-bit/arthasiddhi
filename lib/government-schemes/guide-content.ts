@@ -54,11 +54,11 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "scss",
     "title": "Senior Citizens Savings Scheme",
-    "intro": "Understand a savings option designed for eligible senior citizens.",
+    "intro": "If you are retired and need regular income from your savings, SCSS pays interest quarterly rather than monthly. This guide explains who can open an account, how much can be deposited and what to check before committing retirement savings.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 8.2% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["SCSS is intended for eligible older savers. The NSI overview describes a five-year term, quarterly interest, deposits from ₹1,000 and a ₹30 lakh ceiling. People aged 60 or above are the main eligible group; certain retirees aged 55–59 and qualifying retired defence personnel aged 50 or above may qualify under additional conditions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
-      {"heading":"Worked example","paragraphs":["At an illustrative annual rate of 8%, ₹10 lakh would generate ₹20,000 for a full quarter before tax. Initial payment periods and actual applicable rates may differ."]},
+      {"heading":"Worked example","paragraphs":["At the dated annual rate of 8.2% shown above, ₹10 lakh would generate ₹20,500 for a full quarter before tax. Initial payment periods and actual applicable rates may differ."]},
       {
         "heading": "How it fits your savings plan",
         "paragraphs": [
@@ -74,7 +74,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. This introductory draft does not establish eligibility or quote current rates."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
         ]
       }
     ],
@@ -91,11 +91,11 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "nsc",
     "title": "National Savings Certificate",
-    "intro": "Understand fixed-term small savings and maturity.",
+    "intro": "If you have money set aside for an expense five years away, NSC offers a fixed-term savings option. Interest accumulates until maturity rather than providing regular income.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.7% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSC rules describe a five-year deposit, starting at ₹1,000 with further amounts in ₹100 increments and no maximum deposit limit. Interest accumulates rather than providing regular monthly income. Early closure is restricted.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
-      {"heading":"Worked example","paragraphs":["At an assumed annual compound rate of 7%, ₹10,000 grows to about ₹14,026 over five years before tax. This is an illustration, not a notified maturity quotation."]},
+      {"heading":"Worked example","paragraphs":["At the dated annual rate of 7.7% shown above, ₹10,000 compounded annually for five years grows to approximately ₹14,490 before tax. Confirm the applicable purchase terms and maturity value."]},
       {
         "heading": "How it fits your savings plan",
         "paragraphs": [
@@ -111,7 +111,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. This introductory draft does not establish eligibility or quote current rates."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
         ]
       }
     ],
@@ -128,7 +128,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "kvp",
     "title": "Kisan Vikas Patra",
-    "intro": "Understand the notified maturity period and savings commitment.",
+    "intro": "Kisan Vikas Patra doubles the deposited amount over the maturity period applicable when you buy it. Before committing savings, check when you will need the money and the restrictions on early withdrawal.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.5% (115-month maturity for applicable purchases) for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a minimum investment of ₹1,000 with no maximum limit. The amount doubles at the prescribed maturity date, which depends on the terms applicable at purchase. Early encashment is subject to rules and prescribed values.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
@@ -148,7 +148,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. This introductory draft does not establish eligibility or quote current rates."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
         ]
       }
     ],
@@ -165,11 +165,11 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "post-office-mis",
     "title": "Post Office Monthly Income Scheme",
-    "intro": "Understand regular interest income from a deposit.",
+    "intro": "If you need monthly income to help cover household bills, the Post Office Monthly Income Scheme pays interest on a lump-sum deposit. Your original deposit is normally returned at maturity.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.4% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
       {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a five-year account paying monthly interest, with a ₹1,000 minimum and ceilings of ₹9 lakh for single accounts and ₹15 lakh for joint accounts. Individual aggregate holdings and joint shares are subject to scheme rules. Early closure is available after one year subject to deductions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
-      {"heading":"Worked example","paragraphs":["At an assumed 7% annual rate, ₹6 lakh produces ₹3,500 monthly before tax. The actual rate and permitted deposit depend on the applicable rules."]},
+      {"heading":"Worked example","paragraphs":["At the dated annual rate of 7.4% shown above, ₹6 lakh produces ₹3,700 monthly before tax. The actual rate and permitted deposit depend on the applicable rules."]},
       {
         "heading": "How it fits your savings plan",
         "paragraphs": [
@@ -185,7 +185,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. This introductory draft does not establish eligibility or quote current rates."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
         ]
       }
     ],
