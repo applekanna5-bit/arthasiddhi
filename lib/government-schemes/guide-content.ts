@@ -202,7 +202,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "apy",
     "title": "Atal Pension Yojana",
-    "intro": "Understand a pension scheme intended to support retirement income.",
+    "intro": "If your work does not provide a regular pension, Atal Pension Yojana may help you plan a basic income after age 60. Check your eligibility and the contribution required for your chosen pension before enrolling.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["Indian citizens aged 18–40 with a savings account at a bank or post office may qualify. New enrolment from 1 October 2022 excludes citizens who are or have been income-tax payers as described in the FAQ. This restriction does not prevent subscribers enrolled by 30 September 2022 from continuing."]},
       {"heading":"Practical example and restrictions","paragraphs":["Choose a minimum monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 from age 60, subject to scheme conditions. Contributions depend on joining age and pension choice. A ₹3,000 monthly pension corresponds to ₹36,000 annually; consider inflation when planning future expenses."]},
@@ -238,7 +238,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pmjjby",
     "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
-    "intro": "Understand life insurance protection under a government-supported scheme.",
+    "intro": "If your family depends on your income, PMJJBY provides eligible members with life insurance cover. It is protection against financial loss after death, not a savings account or an investment with a maturity payout.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["New enrolment is available to eligible individual bank or post office account holders aged 18–50, through one account per person. The official FAQ lists ₹436 annual renewal premium and ₹2 lakh death cover, subject to policy conditions."]},
       {"heading":"Practical example and restrictions","paragraphs":["This is life cover, not an investment. A household paying ₹436 for the full annual premium should not expect a maturity payout. Keep enough money in the linked account for renewal and confirm that the premium was actually debited; an enrolment request alone is not proof of active cover. For first-time enrolment, the published premium schedule is ₹436 for June–August, ₹342 for September–November, ₹228 for December–February and ₹114 for March–May. Renewal requires the full annual premium. The standard policy year runs from 1 June to 31 May. The first 30 days exclude non-accidental death claims for first-time entrants under the FAQ conditions."]},
@@ -274,7 +274,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pmsby",
     "title": "Pradhan Mantri Suraksha Bima Yojana",
-    "intro": "Understand accident insurance protection.",
+    "intro": "An accident can affect your ability to earn and support your family. PMSBY provides specified accidental death and disability benefits, rather than reimbursement of ordinary hospital expenses.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["Eligible account holders aged 18–70 can enrol through one participating bank or post office account. The official FAQ lists ₹20 annual premium, with ₹2 lakh for covered accidental death or specified total permanent disability and ₹1 lakh for specified partial permanent disability."]},
       {"heading":"Practical example and restrictions","paragraphs":["A hospital bill following an accident does not itself qualify for reimbursement under PMSBY. The benefit depends on the covered event and disability definitions, rather than the amount spent on medical care. The published policy year runs from 1 June to 31 May; cover can cease at the scheme age limit, account closure or insufficient funds for renewal."]},
@@ -310,7 +310,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
   {
     "slug": "pmjdy",
     "title": "Pradhan Mantri Jan Dhan Yojana",
-    "intro": "Understand access to basic banking services.",
+    "intro": "If you do not have a bank account, Jan Dhan Yojana offers access to basic banking services. This guide explains the account features and why additional benefits such as an overdraft have separate conditions.",
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["The scheme provides basic banking access for people without another account. The official overview describes no minimum balance requirement, interest on deposits and a RuPay debit card. Eligible holders may access an overdraft up to ₹10,000 subject to conditions."]},
       {"heading":"Practical example and restrictions","paragraphs":["An overdraft is borrowed money that must be repaid, not a free ₹10,000 benefit. For example, using ₹3,000 of an approved overdraft creates a repayment obligation; ask the bank about interest and repayment terms. The official overview describes accident cover associated with eligible RuPay cards, including enhanced cover of ₹2 lakh for new accounts opened after 28 August 2018; confirm card and insurance conditions."]},
