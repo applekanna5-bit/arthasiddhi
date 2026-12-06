@@ -68,7 +68,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "What to check before applying",
         "paragraphs": [
-          "Check retirement-related eligibility and deposit limits with an authorised institution. The NSI overview permits repeated three-year extensions after maturity, subject to applicable conditions. Premature closure is subject to scheme rules."
+          "Check retirement-related eligibility and deposit limits with an authorised institution. The NSI overview permits repeated three-year extensions after maturity, subject to applicable conditions. For the original five-year term, closure before the first anniversary requires recovery of interest already paid. From the first anniversary until the second, the deduction is 1.5% of the deposit; from the second anniversary until maturity it is 1%. Extended accounts have separate closure rules. A ₹10 lakh deposit closed after eighteen months would therefore incur a ₹15,000 deposit deduction under the original-term rule."
         ]
       },
       {
@@ -94,7 +94,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "intro": "If you have money set aside for an expense five years away, NSC offers a fixed-term savings option. Interest accumulates until maturity rather than providing regular income.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.7% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
-      {"heading":"Scheme rules at a glance","paragraphs":["The NSC rules describe a five-year deposit, starting at ₹1,000 with further amounts in ₹100 increments and no maximum deposit limit. Interest accumulates rather than providing regular monthly income. Early closure is restricted.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
+      {"heading":"Scheme rules at a glance","paragraphs":["The NSC rules describe a five-year deposit, starting at ₹1,000 with further amounts in ₹100 increments and no maximum deposit limit. Interest accumulates rather than providing regular monthly income. Under paragraph 6 of the 2019 scheme, premature closure is limited to specified events: death of an account holder, qualifying forfeiture by a gazetted-officer pledgee, or a court order. The payout depends on the holding period; ordinary cash needs do not create a right to early closure.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At the dated annual rate of 7.7% shown above, ₹10,000 compounded annually for five years grows to approximately ₹14,490 before tax. Confirm the applicable purchase terms and maturity value."]},
       {
         "heading": "How it fits your savings plan",
@@ -168,7 +168,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "intro": "If you need monthly income to help cover household bills, the Post Office Monthly Income Scheme pays interest on a lump-sum deposit. Your original deposit is normally returned at maturity.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 7.4% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
-      {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a five-year account paying monthly interest, with a ₹1,000 minimum and ceilings of ₹9 lakh for single accounts and ₹15 lakh for joint accounts. Individual aggregate holdings and joint shares are subject to scheme rules. Early closure is available after one year subject to deductions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
+      {"heading":"Scheme rules at a glance","paragraphs":["The NSI overview describes a five-year account paying monthly interest, with a ₹1,000 minimum and ceilings of ₹9 lakh for single accounts and ₹15 lakh for joint accounts. Individual aggregate holdings and joint shares are subject to scheme rules. Ordinary early closure is permitted after the first year. The deduction is 2% of the original deposit through the third anniversary and 1% thereafter before maturity. For example, closing a ₹6 lakh account after two years would incur a ₹12,000 deposit deduction. Monthly interest left unclaimed does not earn additional interest.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At the dated annual rate of 7.4% shown above, ₹6 lakh produces ₹3,700 monthly before tax. The actual rate and permitted deposit depend on the applicable rules."]},
       {
         "heading": "How it fits your savings plan",
