@@ -54,3 +54,26 @@ export function calculateAnnualSalary(input: MonthlySalaryBreakdown) {
   }
   return { monthlyGross, annualGross };
 }
+
+export type CompensationReconciliationInput = {
+  annualGrossCashSalary: number;
+  annualEmployerOnlyCosts: number;
+  annualEmployeePayrollDeductions: number;
+};
+
+/** Cash-only compensation model. Employer-only costs must exclude cash salary
+ * already counted in gross. Taxable employer benefits are outside this model.
+ * Employee deductions exclude income tax and do not imply tax eligibility. */
+export function reconcileCompensation(input: CompensationReconciliationInput) {
+  const { annualGrossCashSalary, annualEmployerOnlyCosts, annualEmployeePayrollDeductions } = input;
+  if (![annualGrossCashSalary, annualEmployerOnlyCosts, annualEmployeePayrollDeductions].every(value => Number.isFinite(value) && value >= 0)) {
+    throw new Error("Compensation amounts must be finite and non-negative.");
+  }
+  if (annualGrossCashSalary > incomeTaxRuleSet.rules.maximumSupportedIncome || annualEmployeePayrollDeductions > annualGrossCashSalary) {
+    throw new Error("Gross salary or employee deductions are outside the supported range.");
+  }
+  const annualModeledCtc = annualGrossCashSalary + annualEmployerOnlyCosts;
+  if (!Number.isFinite(annualModeledCtc)) throw new Error("Modeled CTC is outside the supported range.");
+  const annualCashBeforeIncomeTax = annualGrossCashSalary - annualEmployeePayrollDeductions;
+  return { annualModeledCtc, annualGrossCashSalary, annualEmployerOnlyCosts, annualEmployeePayrollDeductions, annualCashBeforeIncomeTax };
+}
