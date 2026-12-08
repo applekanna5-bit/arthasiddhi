@@ -10,3 +10,9 @@ Reviewed 2026-12-08. Tax Year 2026–27, not AY 2026–27.
 ## Release gates
 
 Old regime rates and cess: independently recheck enacted Finance Act 2026 schedule. Section 516 rounding: verify and retain explicit educational-estimate limitation until implemented. Salary-only scope excludes special-rate income, surcharge and payroll simulation. Do not enable public feature until regression, lint, typecheck, build and visual review pass and owner authorizes release. Keep ARTHASIDDHI_TAX_REVIEW disabled by default. No new verification date for the entire existing rule set until remaining checks are complete.
+
+## Additional enacted-law checks — 2026-12-08
+
+- [Finance Act 2026, First Schedule Part I-B Paragraph A(I), page 84](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=84): ordinary individual old-regime slabs 0/5/20/30 percent at INR 250,000, 500,000 and 1,000,000 thresholds. [Page 10](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=10) confirms resident senior and super-senior exemption thresholds of INR 300,000 and 500,000. Full senior rate schedule remains to be checked.
+- [Finance Act 2026 page 29](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=29): 4 percent cess on tax including applicable surcharge; current calculator excludes surcharge.
+- [Income-tax Act 2025 as amended, section 516, page 576](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=576): discard paise then round total income and payable/refundable amount to nearest INR 10, ties upward. Example: 1,200,001 becomes 1,200,000; 1,200,005 becomes 1,200,010. Existing engine deliberately remains an unrounded educational estimate; do not represent as filing liability. Automated and visual validation still pending.
