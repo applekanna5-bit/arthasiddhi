@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareSalaryTaxRegimes } from "../../lib/calculator/salary-tax-comparison";
+import { calculateAnnualSalary, compareSalaryTaxRegimes } from "../../lib/calculator/salary-tax-comparison";
 
 const base = { annualSalary: 1_500_000, ageCategory: "below-60" as const, oldRegimeEligibleReductions: 0, newRegimeEligibleReductions: 0 };
 
@@ -30,5 +30,30 @@ describe("salary tax comparison", () => {
   });
   it.each([-1, NaN, Infinity, 1_500_000])("rejects invalid reductions %s", oldRegimeEligibleReductions => {
     expect(() => compareSalaryTaxRegimes({ ...base, oldRegimeEligibleReductions })).toThrow();
+  });
+});
+
+describe("annual salary breakdown", () => {
+  const parts = { monthlyBasic: 60_000, monthlyHra: 30_000, monthlyAllowances: 20_000, annualBonus: 120_000 };
+  it("annualizes monthly cash salary and adds bonus once", () => {
+    expect(calculateAnnualSalary(parts)).toEqual({ monthlyGross: 110_000, annualGross: 1_440_000 });
+  });
+  it("supports zero salary", () => {
+    expect(calculateAnnualSalary({ monthlyBasic: 0, monthlyHra: 0, monthlyAllowances: 0, annualBonus: 0 })).toEqual({ monthlyGross: 0, annualGross: 0 });
+  });
+  it("accepts the supported annual ceiling", () => {
+    expect(calculateAnnualSalary({ monthlyBasic: 400_000, monthlyHra: 0, monthlyAllowances: 0, annualBonus: 200_000 }).annualGross).toBe(5_000_000);
+  });
+  it.each([-1, NaN, Infinity])("rejects invalid monthly component %s", monthlyHra => {
+    expect(() => calculateAnnualSalary({ ...parts, monthlyHra })).toThrow();
+  });
+  it("rejects negative bonus", () => {
+    expect(() => calculateAnnualSalary({ ...parts, annualBonus: -1 })).toThrow();
+  });
+  it("rejects annual salary above the supported ceiling", () => {
+    expect(() => calculateAnnualSalary({ ...parts, annualBonus: 5_000_000 })).toThrow();
+  });
+  it("feeds the same comparison as direct annual salary entry", () => {
+    expect(compareSalaryTaxRegimes({ ...base, annualSalary: calculateAnnualSalary(parts).annualGross })).toEqual(compareSalaryTaxRegimes({ ...base, annualSalary: 1_440_000 }));
   });
 });
