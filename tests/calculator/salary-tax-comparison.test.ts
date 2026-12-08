@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateAnnualSalary, compareSalaryTaxRegimes } from "../../lib/calculator/salary-tax-comparison";
+import { calculateAnnualSalary, compareSalaryTaxRegimes, reconcileCompensation } from "../../lib/calculator/salary-tax-comparison";
 
 const base = { annualSalary: 1_500_000, ageCategory: "below-60" as const, oldRegimeEligibleReductions: 0, newRegimeEligibleReductions: 0 };
 
@@ -55,5 +55,27 @@ describe("annual salary breakdown", () => {
   });
   it("feeds the same comparison as direct annual salary entry", () => {
     expect(compareSalaryTaxRegimes({ ...base, annualSalary: calculateAnnualSalary(parts).annualGross })).toEqual(compareSalaryTaxRegimes({ ...base, annualSalary: 1_440_000 }));
+  });
+});
+
+describe("cash compensation reconciliation", () => {
+  const input = { annualGrossCashSalary: 1_440_000, annualEmployerOnlyCosts: 120_000, annualEmployeePayrollDeductions: 72_000 };
+  it("separates employer costs from employee cash deductions", () => {
+    expect(reconcileCompensation(input)).toEqual({ ...input, annualModeledCtc: 1_560_000, annualCashBeforeIncomeTax: 1_368_000 });
+  });
+  it("supports zero employer costs and deductions", () => {
+    expect(reconcileCompensation({ ...input, annualEmployerOnlyCosts: 0, annualEmployeePayrollDeductions: 0 }).annualCashBeforeIncomeTax).toBe(1_440_000);
+  });
+  it("allows deductions equal to cash salary", () => {
+    expect(reconcileCompensation({ ...input, annualEmployeePayrollDeductions: 1_440_000 }).annualCashBeforeIncomeTax).toBe(0);
+  });
+  it.each([-1, NaN, Infinity])("rejects invalid employer costs %s", annualEmployerOnlyCosts => {
+    expect(() => reconcileCompensation({ ...input, annualEmployerOnlyCosts })).toThrow();
+  });
+  it("rejects deductions exceeding gross salary", () => {
+    expect(() => reconcileCompensation({ ...input, annualEmployeePayrollDeductions: 1_440_001 })).toThrow();
+  });
+  it("rejects unsupported gross salary", () => {
+    expect(() => reconcileCompensation({ ...input, annualGrossCashSalary: 5_000_001 })).toThrow();
   });
 });
