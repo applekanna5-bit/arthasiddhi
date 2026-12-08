@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { calculateAnnualSalary, compareSalaryTaxRegimes, reconcileCompensation } from "@/lib/calculator/salary-tax-comparison";
+import { calculateHraExemption, hraHigherLimitCities, type HraPeriod } from "@/lib/calculator/hra-exemption";
 import { formatIndianCurrency } from "@/lib/calculator/formatting";
 import type { TaxAgeCategory } from "@/lib/calculator/rule-driven-calculators";
 import { CalculatorInput } from "./CalculatorInput";
@@ -19,6 +20,13 @@ export function SalaryTaxComparison() {
   const [payrollDeductions, setPayrollDeductions] = useState("0");
   let compensation: ReturnType<typeof reconcileCompensation> | undefined;
   let compensationError = "";
+  const [autoHra, setAutoHra] = useState(false);
+  const [rent, setRent] = useState("0");
+  const [eligibleDa, setEligibleDa] = useState("0");
+  const [location, setLocation] = useState<HraPeriod["location"]>("Other");
+  const [eligibleOccupation, setEligibleOccupation] = useState(false);
+  const useAutoHra = mode === "monthly" && autoHra;
+  let hraResult: ReturnType<typeof calculateHraExemption> | undefined;
   const [oldExemptions, setOldExemptions] = useState("0");
   const [newExemptions, setNewExemptions] = useState("0");
   const [old, setOld] = useState("0");
@@ -27,9 +35,13 @@ export function SalaryTaxComparison() {
   let result: ReturnType<typeof compareSalaryTaxRegimes> | undefined;
   let error = "";
   try {
-    if ([...(mode === "annual" ? [salary] : salaryParts), old, current, oldExemptions, newExemptions].some(value => !value.trim())) throw new Error("Enter all amounts, using zero where applicable.");
+    if ([...(mode === "annual" ? [salary] : salaryParts), old, current, ...(useAutoHra ? [rent, eligibleDa] : [oldExemptions]), newExemptions].some(value => !value.trim())) throw new Error("Enter all amounts, using zero where applicable.");
     if (mode === "monthly") gross = calculateAnnualSalary({ monthlyBasic: Number(basic), monthlyHra: Number(hra), monthlyAllowances: Number(allowances), annualBonus: Number(bonus) }).annualGross;
-    result = compareSalaryTaxRegimes({ annualSalary: gross, ageCategory: age, oldRegimeSalaryExemptions: Number(oldExemptions), newRegimeSalaryExemptions: Number(newExemptions), oldRegimeEligibleReductions: Number(old), newRegimeEligibleReductions: Number(current) });
+    if (useAutoHra) {
+      if (!Number.isFinite(Number(eligibleDa)) || Number(eligibleDa) < 0 || Number(eligibleDa) > Number(allowances)) throw new Error("Qualifying DA must be included in other monthly allowances.");
+      hraResult = calculateHraExemption("old", [{ eligibleSalary: 12 * (Number(basic) + Number(eligibleDa)), hraReceived: 12 * Number(hra), rentPaid: 12 * Number(rent), location, eligibleRentedOccupation: eligibleOccupation }]);
+    }
+    result = compareSalaryTaxRegimes({ annualSalary: gross, ageCategory: age, oldRegimeSalaryExemptions: useAutoHra ? (hraResult?.exemptHra ?? 0) : Number(oldExemptions), newRegimeSalaryExemptions: Number(newExemptions), oldRegimeEligibleReductions: Number(old), newRegimeEligibleReductions: Number(current) });
   } catch (cause) {
     error = cause instanceof Error ? cause.message : "Unable to calculate.";
   }
@@ -52,7 +64,18 @@ export function SalaryTaxComparison() {
         <div className="sm:col-span-2 rounded-xl bg-slate-50 p-4"><p className="font-semibold">Annual gross salary: {Number.isFinite(gross) ? formatIndianCurrency(gross) : "Enter valid salary amounts"}</p><p className="mt-1 text-sm text-slate-600">Assumes 12 equal monthly payments plus annual bonus. Enter cash salary before deductions; exclude employer CTC-only costs. HRA received is not automatically exempt.</p></div>
       </>}
       <div><label htmlFor="salary-tax-age" className="block text-sm font-medium">Age category</label><select id="salary-tax-age" value={age} onChange={event => setAge(event.target.value as TaxAgeCategory)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"><option value="below-60">Below 60</option><option value="60-to-below-80">60 to below 80</option><option value="80-or-above">80 or above</option></select></div>
-      <CalculatorInput id="salary-tax-old-exemptions" label="Annual eligible old-regime salary exemptions (INR)" value={oldExemptions} onChange={setOldExemptions} min={0} max={5000000} step={1000} prefix="₹" />
+      {mode === "monthly" && <div className="sm:col-span-2 rounded-xl border border-slate-200 p-4">
+        <label className="flex items-center gap-2"><input type="checkbox" checked={autoHra} onChange={event => setAutoHra(event.target.checked)} /> Calculate old-regime HRA exemption automatically</label>
+        {useAutoHra && <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <CalculatorInput id="salary-tax-rent" label="Monthly rent actually paid (INR)" value={rent} onChange={setRent} min={0} max={5000000} step={1000} prefix="₹" />
+          <CalculatorInput id="salary-tax-da" label="Monthly qualifying DA already included in allowances (INR)" value={eligibleDa} onChange={setEligibleDa} min={0} max={5000000} step={1000} prefix="₹" />
+          <div><label htmlFor="salary-tax-hra-city" className="block text-sm font-medium">Applicable HRA location</label><select id="salary-tax-hra-city" value={location} onChange={event => setLocation(event.target.value as HraPeriod["location"])} className="mt-2 w-full rounded-lg border border-slate-300 p-3">{[...hraHigherLimitCities, "Other"].map(city => <option key={city} value={city}>{city}</option>)}</select></div>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={eligibleOccupation} onChange={event => setEligibleOccupation(event.target.checked)} /> I confirm eligible rented occupation and applicable employment-location conditions for the full year.</label>
+          <p className="sm:col-span-2 text-sm text-slate-600">Assumes unchanged salary, rent and location for 12 months. Automatic mode replaces all manual old-regime salary exemptions; use manual mode for other exemptions or changing periods. Do not include HRA in other deductions.</p>
+          {hraResult && <dl className="sm:col-span-2 text-sm"><dt>Annual exempt HRA</dt><dd className="font-semibold">{formatIndianCurrency(hraResult.exemptHra)}</dd><dt>Annual taxable HRA</dt><dd>{formatIndianCurrency(hraResult.taxableHra)}</dd></dl>}
+        </div>}
+      </div>}
+      {!useAutoHra && <CalculatorInput id="salary-tax-old-exemptions" label="Annual eligible old-regime salary exemptions (INR)" value={oldExemptions} onChange={setOldExemptions} min={0} max={5000000} step={1000} prefix="₹" />}
       <CalculatorInput id="salary-tax-new-exemptions" label="Annual eligible new-regime salary exemptions (INR)" value={newExemptions} onChange={setNewExemptions} min={0} max={5000000} step={1000} prefix="₹" />
       <CalculatorInput id="salary-tax-old" label="Other eligible old-regime deductions (INR)" value={old} onChange={setOld} min={0} max={5000000} step={1000} prefix="₹" />
       <CalculatorInput id="salary-tax-new" label="Other eligible new-regime deductions (INR)" value={current} onChange={setCurrent} min={0} max={5000000} step={1000} prefix="₹" />
