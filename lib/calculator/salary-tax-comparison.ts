@@ -1,0 +1,35 @@
+import { calculateIncomeTax, type IncomeTaxInput } from "./rule-driven-calculators";
+import { incomeTaxRuleSet } from "../financial-rules/rule-sets";
+
+/** Income-tax Act 2025, section 19(1), table item 2.
+ * https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f#page=32
+ */
+export const salaryStandardDeduction2026 = { old: 50_000, new: 75_000 } as const;
+
+export type SalaryTaxComparisonInput = {
+  annualSalary: number;
+  ageCategory: IncomeTaxInput["ageCategory"];
+  /** Already verified eligible reductions, excluding standard deduction. */
+  oldRegimeEligibleReductions: number;
+  newRegimeEligibleReductions: number;
+};
+
+/** Resident individuals, salary-only ordinary income. Not a deduction eligibility
+ * engine, payroll simulation or statutory filing computation. */
+export function compareSalaryTaxRegimes(input: SalaryTaxComparisonInput) {
+  const { annualSalary, ageCategory } = input;
+  if (!Number.isFinite(annualSalary) || annualSalary < 0 || annualSalary > incomeTaxRuleSet.rules.maximumSupportedIncome) {
+    throw new Error("Annual salary is outside the supported range.");
+  }
+  function compute(regime: "old" | "new", reductions: number) {
+    const standardDeduction = Math.min(annualSalary, salaryStandardDeduction2026[regime]);
+    if (!Number.isFinite(reductions) || reductions < 0 || reductions > annualSalary - standardDeduction) {
+      throw new Error("Eligible reductions must be within remaining salary.");
+    }
+    const tax = calculateIncomeTax({ regime, ageCategory, taxableOrdinaryIncome: annualSalary - standardDeduction - reductions }, incomeTaxRuleSet);
+    return { standardDeduction, eligibleReductions: reductions, ...tax };
+  }
+  const oldRegime = compute("old", input.oldRegimeEligibleReductions);
+  const newRegime = compute("new", input.newRegimeEligibleReductions);
+  return { oldRegime, newRegime, annualTaxDifference: Math.abs(oldRegime.totalTax - newRegime.totalTax) };
+}
