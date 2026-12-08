@@ -33,3 +33,24 @@ export function compareSalaryTaxRegimes(input: SalaryTaxComparisonInput) {
   const newRegime = compute("new", input.newRegimeEligibleReductions);
   return { oldRegime, newRegime, annualTaxDifference: Math.abs(oldRegime.totalTax - newRegime.totalTax) };
 }
+
+export type MonthlySalaryBreakdown = {
+  monthlyBasic: number;
+  monthlyHra: number;
+  monthlyAllowances: number;
+  annualBonus: number;
+};
+
+/** Full-year cash salary, before exemptions and employee deductions. */
+export function calculateAnnualSalary(input: MonthlySalaryBreakdown) {
+  const { monthlyBasic, monthlyHra, monthlyAllowances, annualBonus } = input;
+  if (![monthlyBasic, monthlyHra, monthlyAllowances, annualBonus].every(value => Number.isFinite(value) && value >= 0)) {
+    throw new Error("Salary components must be finite non-negative amounts.");
+  }
+  const monthlyGross = monthlyBasic + monthlyHra + monthlyAllowances;
+  const annualGross = monthlyGross * 12 + annualBonus;
+  if (!Number.isFinite(annualGross) || annualGross > incomeTaxRuleSet.rules.maximumSupportedIncome) {
+    throw new Error("Annual salary is outside the supported range.");
+  }
+  return { monthlyGross, annualGross };
+}
