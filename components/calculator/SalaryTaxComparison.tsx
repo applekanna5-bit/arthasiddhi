@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { compareSalaryTaxRegimes } from "@/lib/calculator/salary-tax-comparison";
+import { calculateAnnualSalary, compareSalaryTaxRegimes } from "@/lib/calculator/salary-tax-comparison";
 import { formatIndianCurrency } from "@/lib/calculator/formatting";
 import type { TaxAgeCategory } from "@/lib/calculator/rule-driven-calculators";
 import { CalculatorInput } from "./CalculatorInput";
@@ -14,8 +14,7 @@ export function SalaryTaxComparison() {
   const [allowances, setAllowances] = useState("25000");
   const [bonus, setBonus] = useState("0");
   const salaryParts = [basic, hra, allowances, bonus];
-  const validParts = salaryParts.every(value => value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
-  const gross = mode === "annual" ? Number(salary) : validParts ? 12 * (Number(basic) + Number(hra) + Number(allowances)) + Number(bonus) : NaN;
+  let gross = mode === "annual" ? Number(salary) : NaN;
   const [old, setOld] = useState("0");
   const [current, setCurrent] = useState("0");
   const [age, setAge] = useState<TaxAgeCategory>("below-60");
@@ -23,6 +22,7 @@ export function SalaryTaxComparison() {
   let error = "";
   try {
     if ([...(mode === "annual" ? [salary] : salaryParts), old, current].some(value => !value.trim())) throw new Error("Enter all amounts, using zero where applicable.");
+    if (mode === "monthly") gross = calculateAnnualSalary({ monthlyBasic: Number(basic), monthlyHra: Number(hra), monthlyAllowances: Number(allowances), annualBonus: Number(bonus) }).annualGross;
     result = compareSalaryTaxRegimes({ annualSalary: gross, ageCategory: age, oldRegimeEligibleReductions: Number(old), newRegimeEligibleReductions: Number(current) });
   } catch (cause) {
     error = cause instanceof Error ? cause.message : "Unable to calculate.";
@@ -37,7 +37,7 @@ export function SalaryTaxComparison() {
         <CalculatorInput id="salary-tax-hra" label="Monthly HRA received (INR)" value={hra} onChange={setHra} min={0} max={5000000} step={1000} prefix="₹" />
         <CalculatorInput id="salary-tax-allowances" label="Other monthly cash allowances (INR)" value={allowances} onChange={setAllowances} min={0} max={5000000} step={1000} prefix="₹" />
         <CalculatorInput id="salary-tax-bonus" label="Annual bonus and other one-time cash salary (INR)" value={bonus} onChange={setBonus} min={0} max={5000000} step={1000} prefix="₹" />
-        <div className="sm:col-span-2 rounded-xl bg-slate-50 p-4"><p className="font-semibold">Annual gross salary: {validParts && Number.isFinite(gross) ? formatIndianCurrency(gross) : "Enter valid salary amounts"}</p><p className="mt-1 text-sm text-slate-600">Assumes 12 equal monthly payments plus annual bonus. Enter cash salary before deductions; exclude employer CTC-only costs. HRA received is not automatically exempt.</p></div>
+        <div className="sm:col-span-2 rounded-xl bg-slate-50 p-4"><p className="font-semibold">Annual gross salary: {Number.isFinite(gross) ? formatIndianCurrency(gross) : "Enter valid salary amounts"}</p><p className="mt-1 text-sm text-slate-600">Assumes 12 equal monthly payments plus annual bonus. Enter cash salary before deductions; exclude employer CTC-only costs. HRA received is not automatically exempt.</p></div>
       </>}
       <div><label htmlFor="salary-tax-age" className="block text-sm font-medium">Age category</label><select id="salary-tax-age" value={age} onChange={event => setAge(event.target.value as TaxAgeCategory)} className="mt-2 w-full rounded-lg border border-slate-300 bg-white p-3"><option value="below-60">Below 60</option><option value="60-to-below-80">60 to below 80</option><option value="80-or-above">80 or above</option></select></div>
       <CalculatorInput id="salary-tax-old" label="Other eligible old-regime deductions and exemptions (INR)" value={old} onChange={setOld} min={0} max={5000000} step={1000} prefix="₹" />
