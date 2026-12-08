@@ -9,7 +9,10 @@ export const salaryStandardDeduction2026 = { old: 50_000, new: 75_000 } as const
 export type SalaryTaxComparisonInput = {
   annualSalary: number;
   ageCategory: IncomeTaxInput["ageCategory"];
-  /** Already verified eligible reductions, excluding standard deduction. */
+  /** Independently verified salary exemptions, before standard deduction. */
+  oldRegimeSalaryExemptions?: number;
+  newRegimeSalaryExemptions?: number;
+  /** Already verified eligible post-standard deductions, excluding exemptions. */
   oldRegimeEligibleReductions: number;
   newRegimeEligibleReductions: number;
 };
@@ -21,16 +24,18 @@ export function compareSalaryTaxRegimes(input: SalaryTaxComparisonInput) {
   if (!Number.isFinite(annualSalary) || annualSalary < 0 || annualSalary > incomeTaxRuleSet.rules.maximumSupportedIncome) {
     throw new Error("Annual salary is outside the supported range.");
   }
-  function compute(regime: "old" | "new", reductions: number) {
-    const standardDeduction = Math.min(annualSalary, salaryStandardDeduction2026[regime]);
-    if (!Number.isFinite(reductions) || reductions < 0 || reductions > annualSalary - standardDeduction) {
+  function compute(regime: "old" | "new", reductions: number, salaryExemptions: number) {
+    if (!Number.isFinite(salaryExemptions) || salaryExemptions < 0 || salaryExemptions > annualSalary) throw new Error("Salary exemptions must be within gross salary.");
+    const salaryAfterExemptions = annualSalary - salaryExemptions;
+    const standardDeduction = Math.min(salaryAfterExemptions, salaryStandardDeduction2026[regime]);
+    if (!Number.isFinite(reductions) || reductions < 0 || reductions > salaryAfterExemptions - standardDeduction) {
       throw new Error("Eligible reductions must be within remaining salary.");
     }
-    const tax = calculateIncomeTax({ regime, ageCategory, taxableOrdinaryIncome: annualSalary - standardDeduction - reductions }, incomeTaxRuleSet);
-    return { standardDeduction, eligibleReductions: reductions, ...tax };
+    const tax = calculateIncomeTax({ regime, ageCategory, taxableOrdinaryIncome: salaryAfterExemptions - standardDeduction - reductions }, incomeTaxRuleSet);
+    return { salaryExemptions, salaryAfterExemptions, standardDeduction, eligibleReductions: reductions, ...tax };
   }
-  const oldRegime = compute("old", input.oldRegimeEligibleReductions);
-  const newRegime = compute("new", input.newRegimeEligibleReductions);
+  const oldRegime = compute("old", input.oldRegimeEligibleReductions, input.oldRegimeSalaryExemptions ?? 0);
+  const newRegime = compute("new", input.newRegimeEligibleReductions, input.newRegimeSalaryExemptions ?? 0);
   return { oldRegime, newRegime, annualTaxDifference: Math.abs(oldRegime.totalTax - newRegime.totalTax) };
 }
 
