@@ -54,3 +54,11 @@ describe("health deduction review model", () => {
     expect(() => calculateHealthTaxDeduction("invalid" as "old", zero, zero, 200_000)).toThrow();
   });
 });
+
+ describe("mixed parent eligibility regression", () => {
+  it("allows separately eligible uninsured senior expenses alongside another parent's insurance", () => {
+    const parents = {...zero, eligibleAnnualPremiums: 20_000, eligibleUninsuredSeniorMedicalExpenses: 35_000};
+    expect(calculateHealthTaxDeduction("old", zero, parents, 200_000).parentsEligible).toBe(50_000);
+    expect(calculateHealthTaxDeduction("new", zero, parents, 200_000).deduction).toBe(0);
+  });
+});
