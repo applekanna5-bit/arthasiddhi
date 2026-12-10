@@ -1,0 +1,37 @@
+"use client";
+import { useState } from "react";
+import { calculateStructuredSalaryTax } from "@/lib/calculator/structured-salary-tax";
+const fields = [
+ ["salary","Annual gross cash salary"],["exempt","Eligible old-regime salary exemptions (including HRA)"],["epf","Eligible employee EPF"],["ppf","Eligible PPF"],["elss","Eligible ELSS"],["life","Eligible life insurance"],["principal","Eligible housing principal"],["interest","Eligible self-occupied housing interest"],["npsSalary","Eligible NPS salary base"],["ownNps","Eligible own NPS contribution"],["employerNps","Eligible employer NPS (excluded from cash salary)"],["family","Eligible family health premiums"],["parents","Eligible parent health premiums"],["education","Eligible education loan interest"]
+] as const;
+type Field = typeof fields[number][0];
+const initial = Object.fromEntries(fields.map(([key]) => [key, key === "salary" ? "1500000" : "0"])) as Record<Field,string>;
+const money = (n:number) => n.toLocaleString("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2});
+export function StructuredSalaryReview() {
+ const [values,setValues] = useState(initial);
+ const [confirmed,setConfirmed] = useState(false);
+ const [seniorParents,setSeniorParents] = useState(false);
+ const [government,setGovernment] = useState(false);
+ const [limit,setLimit] = useState<30000|200000>(30000);
+ const [year,setYear] = useState("1");
+ let result: ReturnType<typeof calculateStructuredSalaryTax> | undefined;
+ let error = "";
+ if (confirmed) try {
+  if (Object.values(values).some(v => v.trim()==="" || !Number.isFinite(Number(v)) || Number(v)<0)) throw new Error("Enter valid non-negative amounts.");
+  const n=(key:Field)=>Number(values[key]);
+  const health=(premium:number,senior:boolean)=>({eligibleAnnualPremiums:premium,eligiblePreventiveChecks:0,eligibleUninsuredSeniorMedicalExpenses:0,qualifyingSeniorInsurance:senior});
+  result=calculateStructuredSalaryTax({annualGrossCashSalary:n("salary"),ageCategory:"below60",oldSalaryExemptions:n("exempt"),newSalaryExemptions:0,housing:{eligiblePrincipalPaid:n("principal"),eligibleCurrentYearInterest:n("interest"),eligiblePreConstructionInterestTotal:0,preConstructionInstallmentEligible:false,verifiedInterestLimit:limit},deductions:{savings:{employeeProvidentFund:n("epf"),publicProvidentFund:n("ppf"),eligibleEquitySavings:n("elss"),eligibleLifeInsurance:n("life"),otherEligiblePayments:0},nps:{eligibleAnnualSalary:n("npsSalary"),ownEligibleContribution:n("ownNps"),eligibleMinorContribution:0,employerEligibleContribution:n("employerNps"),governmentEmployer:government},familyHealth:health(n("family"),false),parentHealth:health(n("parents"),seniorParents && n("parents")>0),education:{eligibleInterestPaid:n("education"),repaymentYear:Number(year),eligibilityConfirmed:true}}});
+ } catch(e) {error=e instanceof Error?e.message:"Unable to calculate.";}
+ return <section className="mt-8 rounded-xl border p-5 space-y-4">
+ <h2 className="text-xl font-semibold">Structured salary tax — private review</h2>
+ <p className="text-sm">Provisional model for resident salaried individuals below 60. Not for filing or payroll decisions. Enter annual eligible amounts only. No duplicate claims. Advanced health expenses, minor NPS, pre-construction interest and other income are excluded from this interface.</p>
+ <div className="grid gap-4 sm:grid-cols-2">{fields.map(([key,label])=><label key={key} className="block text-sm">{label}<input className="mt-1 block w-full rounded border bg-transparent p-2" type="number" min="0" step="any" value={values[key]} onChange={e=>{setValues({...values,[key]:e.target.value});setConfirmed(false);}} /></label>)}</div>
+ <label className="block text-sm">Verified housing interest ceiling<select className="ml-2 rounded border bg-transparent p-2" value={limit} onChange={e=>{setLimit(e.target.value==="200000"?200000:30000);setConfirmed(false);}}><option value="30000">30,000</option><option value="200000">2,00,000</option></select></label>
+ <label className="block text-sm">Education loan repayment tax year (1–8)<input className="ml-2 rounded border bg-transparent p-2" type="number" min="1" step="1" value={year} onChange={e=>{setYear(e.target.value);setConfirmed(false);}} /></label>
+ <label className="block"><input type="checkbox" checked={seniorParents} onChange={e=>{setSeniorParents(e.target.checked);setConfirmed(false);}} /> Qualifying senior parent insurance</label>
+ <label className="block"><input type="checkbox" checked={government} onChange={e=>{setGovernment(e.target.checked);setConfirmed(false);}} /> Central or state government employer</label>
+ <label className="block"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} /> I confirm these inputs are independently eligibility-checked and contain no duplicate claims.</label>
+ {error && <p role="alert">{error}</p>}
+ {result && <div className="grid gap-4 sm:grid-cols-2">{([["Old regime",result.oldRegime],["New regime",result.newRegime]] as const).map(([label,r])=><div key={label} className="rounded border p-4 space-y-2"><h3 className="font-semibold">{label}</h3><p>Gross taxable compensation: {money(r.grossTaxableCompensation)}</p><p>Standard deduction: {money(r.standardDeduction)}</p><p>Housing interest adjustment: {money(r.housingAdjustmentUsed)}</p><p>Gross total income: {money(r.grossTotalIncome)}</p><p>Structured deductions: {money(r.structured.totalDeduction)}</p><p>Taxable income: {money(r.structured.taxableIncome)}</p><p className="font-semibold">Estimated annual tax: {money(r.tax.totalTax)}</p></div>)}</div>}
+ </section>;
+}
