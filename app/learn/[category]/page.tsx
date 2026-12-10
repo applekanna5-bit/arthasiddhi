@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { salaryTaxDrafts } from "@/lib/content/articles/tax-salary-drafts";
+import { salaryTaxDrafts, salaryTaxDraftReferences } from "@/lib/content/articles/tax-salary-drafts";
 import { categoryDescriptions, categoryLabels, getArticleBySlug, getArticlesByCategory } from "@/lib/content/articles";
 import { getLearnCategoryHub } from "@/lib/content/discovery";
 import { pageMetadata } from "@/lib/content/seo";
@@ -55,6 +55,11 @@ export default async function CategoryPage({ params }: Props) {
             {draft.sections.map(section => <div key={section.heading} className="mt-5 space-y-2"><h3 className="font-semibold">{section.heading}</h3>{section.paragraphs.map(paragraph => <p key={paragraph} className="leading-7">{paragraph}</p>)}</div>)}
             <div className="mt-5 flex flex-col gap-2"><Link href="/calculators/income-tax" className="underline">Income tax calculator</Link>{draft.relatedArticles.map(slug => <Link key={slug} href={`/learn/tax/${slug}`} className="underline">{slug.replaceAll("-", " ")}</Link>)}</div>
           </details>)}
+          <div className="space-y-3 rounded-xl border border-[var(--as-border-subtle)] p-4 sm:p-6">
+            <h3 className="font-semibold">Primary sources for editorial verification</h3>
+            <p>Reference destinations and statutory interpretations must be checked before publication.</p>
+            <ul className="space-y-2 break-words">{salaryTaxDraftReferences.map(source => <li key={source.url}><a href={source.url} className="underline underline-offset-4">{source.title}</a> — {source.publisher}</li>)}</ul>
+          </div>
         </section>}
         <div className="mt-10 space-y-12 border-t border-[var(--as-border-subtle)] pt-9 sm:mt-12 sm:pt-11">
           {hub.groups.map((group) => {
