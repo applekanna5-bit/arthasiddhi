@@ -12,3 +12,19 @@ describe("provisional salary deduction bridge", () => {
   it("excludes self occupied housing reductions in new regime", () => { const r = calculateStructuredSalaryTax(base).newRegime; expect(r.housingAdjustmentUsed).toBe(0); expect(r.structured.savings.deduction).toBe(0); });
   it("rejects exemptions exceeding cash salary", () => expect(() => calculateStructuredSalaryTax({...base, oldSalaryExemptions: 1500001})).toThrow());
 });
+
+describe("professional tax", () => {
+  it("deducts paid professional tax only in old regime", () => {
+    const r = calculateStructuredSalaryTax({...base, annualProfessionalTaxPaid: 2400});
+    expect(r.oldRegime.professionalTaxDeduction).toBe(2400);
+    expect(r.oldRegime.structured.taxableIncome).toBe(1137600);
+    expect(r.newRegime.professionalTaxDeduction).toBe(0);
+    expect(r.newRegime.structured.taxableIncome).toBe(1425000);
+  });
+  it("defaults to zero", () => {
+    expect(calculateStructuredSalaryTax(base).oldRegime.professionalTaxDeduction).toBe(0);
+  });
+  it.each([-1, NaN, Infinity, 1500001])("rejects invalid professional tax %s", amount => {
+    expect(() => calculateStructuredSalaryTax({...base, annualProfessionalTaxPaid: amount})).toThrow();
+  });
+});
