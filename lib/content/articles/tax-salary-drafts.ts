@@ -32,7 +32,7 @@ export const salaryTaxDrafts = [
  description:"Prepare payroll declarations and evidence without confusing employer deadlines with tax deadlines.",
  sections:[
  {heading:"Declaration versus proof",paragraphs:["A declaration estimates what you expect to claim. Proof supports actual eligible payments and exemptions. Check your employer's submission calendar and applicable tax-year requirements separately."]},
- {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. For Tax Year 2026–27, Rule 205 specifies Form 124 for employee claims used in salary withholding under section 392(5)(b). This replaces the earlier Form 12BB. Follow the current form and employer instructions."]},
+ {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. For Tax Year 2026–27, Rule 205 specifies Form 124 for employee claims used in salary withholding under section 392(5)(b). This replaces the earlier Form 12BB. Follow the current form and employer instructions. Form 124 is relevant when you want payroll to consider eligible claims. Under Rule 205, provide landlord name, address and PAN when annual rent exceeds ₹1 lakh, disclose any relationship with the landlord, provide lender particulars for housing interest, and retain evidence of eligible expenditure or investments."]},
  {heading:"Reconcile before submitting",paragraphs:["If you declared ₹60,000 but can substantiate only ₹40,000, use the verified eligible amount in your estimate. Your employer may revise withholding. Do not upload personal tax documents to ArthaSiddhi."]},
  {heading:"After submission",paragraphs:["Check the next payslip and ask payroll about discrepancies. Employer withholding is an estimate of tax, not a final filing determination."]}
  ],
@@ -57,6 +57,6 @@ export const salaryTaxDraftReferences = [
  {title:"Income-tax Act, 2025 as amended by Finance Act, 2026",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",publisher:"Income Tax Department"},
  {title:"Sections 123 and 124 — savings and pension contributions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=185",publisher:"Income Tax Department"},
  {title:"Section 202 — new regime restrictions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=265",publisher:"Income Tax Department"},
- {title:"Income-tax Rules, 2026 — Rule 205",url:"https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=155",publisher:"CBDT"},
+ {title:"Income-tax Rules, 2026 — Rule 205",url:"https://www.incometaxindia.gov.in/documents/d/guest/notification-22-2026-1#page=155",publisher:"CBDT"},
  {title:"Official comparison of old and new forms",url:"https://www.incometaxindia.gov.in/w/faqs-on-forms-as-per-income-tax-rules-2026-1",publisher:"Income Tax Department"}
 ] as const;
