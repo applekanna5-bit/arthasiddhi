@@ -49,12 +49,7 @@ export default async function CategoryPage({ params }: Props) {
         {contentCategory === "tax" && process.env.ARTHASIDDHI_TAX_REVIEW === "1" && <section aria-labelledby="salary-tax-drafts" className="mt-8 space-y-5">
           <h2 id="salary-tax-drafts" className="text-2xl font-semibold">Salary tax guides — editorial review</h2>
           <p>Unpublished drafts. Statutory verification pending. Not for filing or payroll decisions.</p>
-          {salaryTaxDrafts.map(draft => <details key={draft.slug} className="rounded-xl border border-[var(--as-border-subtle)] p-4 sm:p-6">
-            <summary className="cursor-pointer font-semibold">{draft.title}</summary>
-            <p className="mt-3">{draft.description}</p>
-            {draft.sections.map(section => <div key={section.heading} className="mt-5 space-y-2"><h3 className="font-semibold">{section.heading}</h3>{section.paragraphs.map(paragraph => <p key={paragraph} className="leading-7">{paragraph}</p>)}</div>)}
-            <div className="mt-5 flex flex-col gap-2"><Link href="/calculators/income-tax" className="underline">Income tax calculator</Link>{draft.relatedArticles.map(slug => <Link key={slug} href={`/learn/tax/${slug}`} className="underline">{slug.replaceAll("-", " ")}</Link>)}</div>
-          </details>)}
+          <div className="grid gap-4 sm:grid-cols-2">{salaryTaxDrafts.map(draft => <Link key={draft.slug} href={`/learn/tax/${draft.slug}`} className="block rounded-xl border border-[var(--as-border-subtle)] p-5"><h3 className="font-semibold underline underline-offset-4">{draft.title}</h3><p className="mt-3 leading-7">{draft.description}</p></Link>)}</div>
           <div className="space-y-3 rounded-xl border border-[var(--as-border-subtle)] p-4 sm:p-6">
             <h3 className="font-semibold">Primary sources for editorial verification</h3>
             <p>Reference destinations and statutory interpretations must be checked before publication.</p>
