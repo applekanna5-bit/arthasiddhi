@@ -19,7 +19,7 @@ export const calculatorGuideCuration = {
   fd: { core: "fixed-deposit-explained", supporting: ["fd-interest-calculation", "fd-vs-rd"] },
   rd: { core: "rd-explained", supporting: ["rd-interest-calculation", "rd-calculator-projection-vs-actual-maturity"] },
   ppf: { core: "ppf-explained", supporting: ["ppf-interest-calculation", "ppf-calculator-projection-vs-actual-maturity"] },
-  "income-tax": { core: "new-tax-regime-slab-calculation", supporting: ["section-87a-rebate", "gross-income-vs-taxable-income"] },
+  "income-tax": { core: "new-tax-regime-slab-calculation", supporting: ["section-87a-rebate", "gross-income-vs-taxable-income", "old-vs-new-tax-regime-salary"] },
   gst: { core: "gst-explained", supporting: ["gst-remove-from-inclusive-price", "gst-calculator-vs-invoice"] },
   epf: { core: "epf-explained", supporting: ["epf-contribution-calculation", "epf-calculator-projection-assumptions"] },
   nps: { core: "nps-explained", supporting: ["nps-corpus-calculation", "nps-lump-sum-and-annuity"] },
@@ -92,9 +92,10 @@ export const learnCategoryHubs: Record<ContentCategory, LearnCategoryHub> = {
   },
   tax: {
     category: "tax",
-    topicPreview: ["Income tax", "GST"],
+    topicPreview: ["Income tax", "Salary tax", "GST"],
     groups: [
       { id: "income-tax", title: "Income tax", calculator: "income-tax", coreArticle: "new-tax-regime-slab-calculation", supportingArticles: ["section-87a-rebate", "gross-income-vs-taxable-income", "health-education-cess-calculation", "income-tax-calculator-vs-payroll-tds"] },
+      { id: "salary-tax", title: "Salary tax and payroll", calculator: "income-tax", coreArticle: "old-vs-new-tax-regime-salary", supportingArticles: ["salary-income-tax-deductions","investment-proof-submission","understanding-take-home-salary"] },
       { id: "gst", title: "GST", calculator: "gst", coreArticle: "gst-explained", supportingArticles: ["gst-remove-from-inclusive-price", "gst-calculator-vs-invoice"] },
     ],
   },

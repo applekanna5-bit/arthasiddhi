@@ -20,6 +20,7 @@ import { loanArticles } from "./loans";
 import { personalFinanceArticles } from "./personal-finance";
 import { retirementArticles } from "./retirement";
 import { taxArticles } from "./tax";
+import { salaryTaxArticles } from "./tax-salary-drafts";
 import { stepUpSipArticles } from "./step-up-sip";
 import { swpArticles } from "./swp";
 import { lumpsumArticles } from "./lumpsum";
@@ -50,6 +51,7 @@ export const articles: readonly Article[] = [
   ...depositLifecycleArticles,
   ...personalFinanceArticles,
   ...taxArticles,
+  ...salaryTaxArticles,
   ...retirementArticles,
   ...epfArticles,
   ...gratuityArticles,

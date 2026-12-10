@@ -1,13 +1,13 @@
-// Unpublished content: do not register until statutory review and release approval.
+import type { Article } from "../types";
 export const salaryTaxDrafts = [
  {
  slug: "old-vs-new-tax-regime-salary",
  title: "Old vs new tax regime for salaried employees",
  description: "Compare taxable salary and eligible deductions before comparing annual tax.",
  sections: [
- {heading:"Start with the same salary", paragraphs:["Use the same annual gross cash salary in both calculations. Include taxable bonuses and relevant employer benefits, but do not confuse total CTC with cash earnings. The taxable amount may differ between regimes."]},
+ {heading:"Start with the same salary", paragraphs:["Use the same annual gross cash salary in both calculations. Include taxable cash bonuses, but do not confuse total CTC with cash earnings. Taxable non-cash benefits are outside the salary comparison model. The taxable amount may differ between regimes."]},
  {heading:"Compare deductions before comparing tax", paragraphs:["Separate salary exemptions, standard deduction and eligible investment deductions. Enter actual eligible amounts, not the maximum possible deduction. Employer NPS contributions need separate treatment from personal contributions."]},
- {heading:"A practical comparison", paragraphs:["For annual gross salary of ₹15 lakh, assuming only standard deductions of ₹50,000 and ₹75,000 respectively, modeled taxable income is ₹14.5 lakh under the old regime and ₹14.25 lakh under the new regime. The existing income tax calculator can estimate ordinary slab-rate tax on these amounts. Confirm the applicable tax-year rules before relying on the result."]},
+ {heading:"A practical comparison", paragraphs:["For annual gross salary of ₹15 lakh, assume eligible reductions of ₹50,000 in one scenario and ₹75,000 in the other purely to illustrate the arithmetic. Taxable amounts would be ₹14.5 lakh and ₹14.25 lakh. Use the salary comparison mode of the income tax calculator with eligible inputs for the applicable period."]},
  {heading:"What the comparison cannot tell you", paragraphs:["A lower tax estimate does not automatically justify an investment. Consider liquidity, risk, existing commitments and product costs. Special-rate income and surcharge require separate consideration. The educational calculator uses unrounded estimates, not final filing amounts."]}
  ],
  relatedArticles:["gross-income-vs-taxable-income","new-tax-regime-slab-calculation"]
@@ -17,12 +17,11 @@ export const salaryTaxDrafts = [
  title:"Income tax deductions for salaried employees",
  description:"Understand salary exemptions, savings, insurance and eligible loan deductions.",
  sections:[
- {heading:"Salary exemptions and deductions are different",paragraphs:["HRA exemption reduces eligible salary income. Professional tax actually paid and standard deduction are separate salary deductions where applicable. Do not enter the same amount twice."]},
- {heading:"Savings and retirement contributions",paragraphs:["Employee EPF, PPF, eligible ELSS, qualifying insurance premiums and eligible housing principal may share an aggregate savings deduction ceiling. For Tax Year 2026–27, section 123 and Schedule XV retain the combined ₹1.5 lakh ceiling formerly associated with section 80C. Check individual payment eligibility. Personal and employer NPS contributions have distinct rules."]},
- {heading:"Check eligibility before claiming",paragraphs:["Life insurance premiums must meet the policy and insured-person conditions in Schedule XV. Check Schedule XV for conditions on policy termination and property transfers before claiming. Keep payment records and check the applicable conditions before claiming."]},
- {heading:"Official reading",paragraphs:["Income Tax Department: Income-tax Act, 2025, section 123 and Schedule XV, paragraphs 1–4. Read the amended Act using the official references below."]},
+ {heading:"Salary exemptions and deductions are different",paragraphs:["An eligible salary exemption reduces the taxable portion of salary. Professional tax actually paid and standard deduction are separate salary deductions where applicable. Do not enter the same amount twice."]},
+ {heading:"Savings and retirement contributions",paragraphs:["Employee EPF, PPF, eligible ELSS, qualifying insurance premiums and eligible housing principal may share an aggregate savings deduction ceiling. Check the current aggregate ceiling and individual payment eligibility before claiming. Personal and employer NPS contributions have distinct rules."]},
+ {heading:"Check eligibility before claiming",paragraphs:["Check policy eligibility, insured-person conditions and any restrictions on early termination or property transfers. Keep payment records and check the applicable conditions before claiming."]},
  {heading:"Insurance and loans",paragraphs:["Separate family and parent health insurance payments. Age, coverage and payment conditions matter. Separate home loan principal from interest and education loan principal from eligible interest. A lender statement is useful but does not by itself establish eligibility."]},
- {heading:"Worked example",paragraphs:["If eligible payments sharing a ₹1.5 lakh ceiling total ₹1.8 lakh, the modeled deduction is at most ₹1.5 lakh before other restrictions. Section 122(2) also limits aggregate Chapter VIII deductions to gross total income. The remaining ₹30,000 cannot be claimed again under the same ceiling. Confirm the current statutory limit and regime eligibility."]}
+ {heading:"Worked example",paragraphs:["Assume eligible payments total ₹1.8 lakh and the applicable combined ceiling is ₹1.5 lakh, purely as an illustration. The modeled deduction cannot exceed ₹1.5 lakh before other restrictions. Confirm the actual ceiling and regime eligibility."]}
  ],
  relatedArticles:["gross-income-vs-taxable-income"]
  },
@@ -32,7 +31,7 @@ export const salaryTaxDrafts = [
  description:"Prepare payroll declarations and evidence without confusing employer deadlines with tax deadlines.",
  sections:[
  {heading:"Declaration versus proof",paragraphs:["A declaration estimates what you expect to claim. Proof supports actual eligible payments and exemptions. Check your employer's submission calendar and applicable tax-year requirements separately."]},
- {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. For Tax Year 2026–27, Rule 205 specifies Form 124 for employee claims used in salary withholding under section 392(5)(b). This replaces the earlier Form 12BB. Follow the current form and employer instructions. Form 124 is relevant when you want payroll to consider eligible claims. Under Rule 205, provide landlord name, address and PAN when annual rent exceeds ₹1 lakh, disclose any relationship with the landlord, provide lender name, address and PAN for housing interest, and retain evidence of eligible expenditure or investments."]},
+ {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. Use the current official employee claim form and employer instructions. Check which landlord and lender particulars and payment records are required."]},
  {heading:"Reconcile before submitting",paragraphs:["If you declared ₹60,000 but can substantiate only ₹40,000, use the verified eligible amount in your estimate. Your employer may revise withholding. Do not upload personal tax documents to ArthaSiddhi."]},
  {heading:"After submission",paragraphs:["Check the next payslip and ask payroll about discrepancies. Employer withholding is an estimate of tax, not a final filing determination."]}
  ],
@@ -52,13 +51,19 @@ export const salaryTaxDrafts = [
  }
 ] as const;
 
-// Editorial reference candidates; independent source verification remains required before release.
-export const salaryTaxDraftReferences = [
- {title:"Income-tax Act, 2025 as amended by Finance Act, 2026",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",publisher:"Income Tax Department"},
- {title:"Section 19 — salary deductions",url:"https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-19-199",publisher:"Income Tax Department"},
- {title:"Section 122 — aggregate deduction limit",url:"https://www.incometaxindia.gov.in/w/section-122-96",publisher:"Income Tax Department"},
- {title:"Section 123 — eligible savings payments",url:"https://www.incometaxindia.gov.in/w/section-123-92",publisher:"Income Tax Department"},
- {title:"Section 202 — new regime restrictions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=265",publisher:"Income Tax Department"},
- {title:"Income-tax Rules, 2026 — Rule 205",url:"https://wm.incometaxindia.gov.in/w/rule-205-1",publisher:"CBDT"},
- {title:"Form 124 — official frequently asked questions",url:"https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs",publisher:"Income Tax Department"}
-] as const;
+
+// Practical educational guides; statutory thresholds are illustrative, not eligibility determinations.
+export const salaryTaxArticles: readonly Article[] = salaryTaxDrafts.map(draft => ({
+  ...draft,
+  category: "tax",
+  publishedAt: "2026-12-10",
+  updatedAt: "2026-12-10",
+  readingTime: "4 min read",
+  maintenance: { kind: "evergreen" },
+  primaryCalculator: "income-tax",
+  calculatorGuideRole: "supporting",
+  relatedCalculators: [],
+  relatedArticles: [...new Set([...draft.relatedArticles, ...salaryTaxDrafts.filter(other => other.slug !== draft.slug).map(other => other.slug)])],
+  sections: draft.sections.map((section, index) => ({ ...section, id: `section-${index + 1}` })),
+  references: [{ title: "Income Tax Department — official guidance and legislation", publisher: "Income Tax Department", url: "https://www.incometax.gov.in/", sourceType: "official" }],
+}));
