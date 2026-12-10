@@ -52,7 +52,7 @@ export const salaryTaxDrafts = [
  }
 ] as const;
 
-// Evidence checked 2026-12-10: section 19, section 122, section 123, Rule 205 and Form 124. Other provisions remain pending.
+// Editorial reference candidates; independent source verification remains required before release.
 export const salaryTaxDraftReferences = [
  {title:"Income-tax Act, 2025 as amended by Finance Act, 2026",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",publisher:"Income Tax Department"},
  {title:"Section 19 — salary deductions",url:"https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-19-199",publisher:"Income Tax Department"},
