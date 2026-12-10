@@ -1,0 +1,7 @@
+# Regime restrictions — source review, 2026-12-10
+Official section 202: https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-202-78
+Section 202(2)(a)(xii) excludes Chapter VIII deductions except sections 124(1), 124(2), 125(2), 146. Thus modeled personal savings, own/minor NPS, health and education deductions are unavailable in new regime; eligible employer NPS remains available. Section 202(2)(a)(v) excludes self-occupied interest; (2)(b)(ii) excludes house property loss set-off against other income. Section 202(2)(a)(iv) excludes employment tax deduction.
+Section 19(1), table items 1 and 2: https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f#page=32
+Standard deduction capped by salary: Rs 50000 old, Rs 75000 new. Employment tax paid deductible old only. Structured salary review currently lacks separate professional tax input; resolve or explicitly disclose exclusion before release. Do not treat all payroll deductions as tax deductions.
+Department FAQ confirms section 123 ceiling and new-regime exclusion: https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/set-offcarry-forward-losses?mobile-app=1
+Remaining: individual Schedule XV conditions, section 516 rounding, article integration and consolidated validation. This review does not certify all previous evidence documents or authorize publication.
