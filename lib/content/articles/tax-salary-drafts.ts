@@ -22,7 +22,7 @@ export const salaryTaxDrafts = [
  {heading:"Check eligibility before claiming",paragraphs:["Life insurance premiums must meet the policy and insured-person conditions in Schedule XV. Certain early policy terminations and transfers of qualifying residential property within five years from the end of the possession tax year can reverse earlier deductions. Keep payment records and check the applicable conditions before claiming."]},
  {heading:"Official reading",paragraphs:["Income Tax Department: Income-tax Act, 2025, section 123 and Schedule XV, paragraphs 1–4. Read the amended Act using the official references below."]},
  {heading:"Insurance and loans",paragraphs:["Separate family and parent health insurance payments. Age, coverage and payment conditions matter. Separate home loan principal from interest and education loan principal from eligible interest. A lender statement is useful but does not by itself establish eligibility."]},
- {heading:"Worked example",paragraphs:["If eligible payments sharing a ₹1.5 lakh ceiling total ₹1.8 lakh, the modeled deduction is at most ₹1.5 lakh before other restrictions. The remaining ₹30,000 cannot be claimed again under the same ceiling. Confirm the current statutory limit and regime eligibility."]}
+ {heading:"Worked example",paragraphs:["If eligible payments sharing a ₹1.5 lakh ceiling total ₹1.8 lakh, the modeled deduction is at most ₹1.5 lakh before other restrictions. Section 122(2) also limits aggregate Chapter VIII deductions to gross total income. The remaining ₹30,000 cannot be claimed again under the same ceiling. Confirm the current statutory limit and regime eligibility."]}
  ],
  relatedArticles:["gross-income-vs-taxable-income"]
  },
@@ -32,7 +32,7 @@ export const salaryTaxDrafts = [
  description:"Prepare payroll declarations and evidence without confusing employer deadlines with tax deadlines.",
  sections:[
  {heading:"Declaration versus proof",paragraphs:["A declaration estimates what you expect to claim. Proof supports actual eligible payments and exemptions. Check your employer's submission calendar and applicable tax-year requirements separately."]},
- {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. For Tax Year 2026–27, Rule 205 specifies Form 124 for employee claims used in salary withholding under section 392(5)(b). This replaces the earlier Form 12BB. Follow the current form and employer instructions. Form 124 is relevant when you want payroll to consider eligible claims. Under Rule 205, provide landlord name, address and PAN when annual rent exceeds ₹1 lakh, disclose any relationship with the landlord, provide lender particulars for housing interest, and retain evidence of eligible expenditure or investments."]},
+ {heading:"Prepare your records",paragraphs:["Collect rent receipts and relevant landlord particulars, investment statements, insurance receipts, NPS records and lender certificates as applicable. Separate employee and employer contributions. For Tax Year 2026–27, Rule 205 specifies Form 124 for employee claims used in salary withholding under section 392(5)(b). This replaces the earlier Form 12BB. Follow the current form and employer instructions. Form 124 is relevant when you want payroll to consider eligible claims. Under Rule 205, provide landlord name, address and PAN when annual rent exceeds ₹1 lakh, disclose any relationship with the landlord, provide lender name, address and PAN for housing interest, and retain evidence of eligible expenditure or investments."]},
  {heading:"Reconcile before submitting",paragraphs:["If you declared ₹60,000 but can substantiate only ₹40,000, use the verified eligible amount in your estimate. Your employer may revise withholding. Do not upload personal tax documents to ArthaSiddhi."]},
  {heading:"After submission",paragraphs:["Check the next payslip and ask payroll about discrepancies. Employer withholding is an estimate of tax, not a final filing determination."]}
  ],
@@ -52,11 +52,11 @@ export const salaryTaxDrafts = [
  }
 ] as const;
 
-// Primary sources retrieved 2026-12-10; not a certification of all draft claims.
+// Editorial reference candidates; Section 122, Section 123 and Rule 205 checked on 2026-12-10. Other references remain pending.
 export const salaryTaxDraftReferences = [
  {title:"Income-tax Act, 2025 as amended by Finance Act, 2026",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",publisher:"Income Tax Department"},
- {title:"Sections 123 and 124 — savings and pension contributions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=185",publisher:"Income Tax Department"},
+ {title:"Section 123 — eligible savings payments",url:"https://www.incometaxindia.gov.in/w/section-123-92",publisher:"Income Tax Department"},
  {title:"Section 202 — new regime restrictions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=265",publisher:"Income Tax Department"},
- {title:"Income-tax Rules, 2026 — Rule 205",url:"https://www.incometaxindia.gov.in/documents/d/guest/notification-22-2026-1#page=155",publisher:"CBDT"},
+ {title:"Income-tax Rules, 2026 — Rule 205",url:"https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=155",publisher:"CBDT"},
  {title:"Official comparison of old and new forms",url:"https://www.incometaxindia.gov.in/w/faqs-on-forms-as-per-income-tax-rules-2026-1",publisher:"Income Tax Department"}
 ] as const;
