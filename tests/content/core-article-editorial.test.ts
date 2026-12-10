@@ -75,8 +75,8 @@ describe("core article identity and architecture", () => {
   });
 
   it("keeps every declared article route valid and the registry clean", () => {
-    expect(articles).toHaveLength(76);
-    expect(new Set(articles.map(getArticlePath)).size).toBe(76);
+    expect(articles).toHaveLength(80);
+    expect(new Set(articles.map(getArticlePath)).size).toBe(80);
     expect(getArticleRegistryIssues()).toEqual([]);
   });
 

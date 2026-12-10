@@ -17,8 +17,8 @@ describe("truthful organization article attribution", () => {
     });
   });
 
-  it("attributes all 76 articles to the organization in JSON-LD", () => {
-    expect(articles).toHaveLength(76);
+  it("attributes all 80 articles to the organization in JSON-LD", () => {
+    expect(articles).toHaveLength(80);
     for (const article of articles) {
       const schema = articleJsonLd(article);
       expect(schema.author).toEqual({ "@type": "Organization", name: sitePublisher.name, url: sitePublisher.aboutUrl });
@@ -62,11 +62,11 @@ describe("truthful organization article attribution", () => {
     }
   });
 
-  it("preserves article routes, discovery, and the unique 109-URL sitemap", () => {
-    expect(new Set(articles.map(getArticlePath)).size).toBe(76);
+  it("preserves article routes, discovery, and the unique 113-URL sitemap", () => {
+    expect(new Set(articles.map(getArticlePath)).size).toBe(80);
     expect(getDiscoveryRegistryIssues()).toEqual([]);
     const sitemapUrls = buildSitemap().map(({ url }) => url);
-    expect(sitemapUrls).toHaveLength(109);
-    expect(new Set(sitemapUrls).size).toBe(109);
+    expect(sitemapUrls).toHaveLength(113);
+    expect(new Set(sitemapUrls).size).toBe(113);
   });
 });

@@ -19,6 +19,10 @@ const TAX_ARTICLE_SLUGS = [
   "gross-income-vs-taxable-income",
   "health-education-cess-calculation",
   "income-tax-calculator-vs-payroll-tds",
+  "old-vs-new-tax-regime-salary",
+  "salary-income-tax-deductions",
+  "investment-proof-submission",
+  "understanding-take-home-salary",
 ] as const;
 export type TaxArticleSlug = typeof TAX_ARTICLE_SLUGS[number];
 

@@ -8,6 +8,7 @@ import { buildSitemap } from "../../lib/content/sitemap";
 import type { Article, ArticleInternalLink, ArticleSection, ArticleSlug } from "../../lib/content/types";
 
 const taxSlugs = ["new-tax-regime-slab-calculation", "section-87a-rebate", "health-education-cess-calculation", "gross-income-vs-taxable-income", "income-tax-calculator-vs-payroll-tds"] as const satisfies readonly ArticleSlug[];
+const salarySlugs = ["old-vs-new-tax-regime-salary","salary-income-tax-deductions","investment-proof-submission","understanding-take-home-salary"] as const satisfies readonly ArticleSlug[];
 const modifiedDate = () => "2026-11-24";
 const ruleSetId = "income-tax-tax-year-2026-27";
 const money = (value: number) => `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(value)}`;
@@ -26,12 +27,12 @@ function links(article: Article) {
 }
 
 describe("Income Tax cluster registry and maintenance", () => {
-  it("registers exactly five Tax articles with one core and four supporting guides", () => {
-    expect(getArticlesByCategory("tax").filter(({ primaryCalculator }) => primaryCalculator === "income-tax").map(({ slug }) => slug)).toEqual(taxSlugs);
-    expect(new Set(taxSlugs).size).toBe(5);
-    for (const slug of taxSlugs) { const article = taxArticle(slug); expect(article.category).toBe("tax"); expect(article.primaryCalculator).toBe("income-tax"); }
+  it("registers exactly nine income tax articles with one core and eight supporting guides", () => {
+    expect(getArticlesByCategory("tax").filter(({ primaryCalculator }) => primaryCalculator === "income-tax").map(({ slug }) => slug)).toEqual([...taxSlugs, ...salarySlugs]);
+    expect(new Set([...taxSlugs, ...salarySlugs]).size).toBe(9);
+    for (const slug of [...taxSlugs, ...salarySlugs]) { const article = taxArticle(slug); expect(article.category).toBe("tax"); expect(article.primaryCalculator).toBe("income-tax"); }
     expect(articles.filter(({ primaryCalculator, calculatorGuideRole }) => primaryCalculator === "income-tax" && calculatorGuideRole === "core")).toHaveLength(1);
-    expect(articles.filter(({ primaryCalculator, calculatorGuideRole }) => primaryCalculator === "income-tax" && calculatorGuideRole === "supporting")).toHaveLength(4);
+    expect(articles.filter(({ primaryCalculator, calculatorGuideRole }) => primaryCalculator === "income-tax" && calculatorGuideRole === "supporting")).toHaveLength(8);
     expect(getPrimaryGuideForCalculator("income-tax")?.slug).toBe("new-tax-regime-slab-calculation");
   });
 
@@ -217,7 +218,7 @@ describe("Income Tax SEO and sitemap", () => {
 
   it("publishes the Tax category and five articles in the expanded unique sitemap", () => {
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(109); expect(new Set(urls).size).toBe(109); expect(urls).toContain(absoluteUrl("/learn/tax"));
+    expect(urls).toHaveLength(113); expect(new Set(urls).size).toBe(113); expect(urls).toContain(absoluteUrl("/learn/tax"));
     for (const slug of taxSlugs) expect(urls).toContain(absoluteUrl(getArticlePath(taxArticle(slug))));
   });
 });

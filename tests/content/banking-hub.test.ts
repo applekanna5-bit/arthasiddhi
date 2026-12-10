@@ -59,13 +59,13 @@ describe("Banking decision and lifecycle hub", () => {
     expect(hub.topicPreview).toEqual(["Deposit choices", "FD & RD management", "Deposit safety", "PPF"]);
   });
   it("preserves inventories and all Banking sitemap routes", () => {
-    expect(articles).toHaveLength(76);
+    expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("banking")).toHaveLength(15);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
     expect(Object.keys(calculators)).toHaveLength(17);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(109);
-    expect(new Set(urls).size).toBe(109);
+    expect(urls).toHaveLength(113);
+    expect(new Set(urls).size).toBe(113);
     for (const slug of [...membership.flat(), "fd-vs-rd"]) expect(urls.filter((url) => url === `https://arthasiddhi.com/learn/banking/${slug}`)).toHaveLength(1);
   });
 });

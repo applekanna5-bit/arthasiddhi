@@ -25,13 +25,13 @@ describe("bank deposit decision and insurance owners", () => {
     }
   });
   it("preserves inventory and gives each new route one sitemap entry", () => {
-    expect(articles).toHaveLength(76);
+    expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("banking")).toHaveLength(15);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
     expect(Object.keys(calculators)).toHaveLength(17);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(109);
-    expect(new Set(urls).size).toBe(109);
+    expect(urls).toHaveLength(113);
+    expect(new Set(urls).size).toBe(113);
     for (const slug of slugs) expect(urls.filter((url) => url === absoluteUrl(`/learn/banking/${slug}`))).toHaveLength(1);
   });
   it("keeps both owners outside primary calculator and frozen analytics contracts", () => {

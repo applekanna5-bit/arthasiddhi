@@ -29,13 +29,13 @@ describe("deposit lifecycle ownership and safety", () => {
     expect(getArticleRegistryIssues()).toEqual([]);
   });
   it("adds exactly two articles and sitemap URLs while leaving calculators and Personal Finance unchanged", () => {
-    expect(articles).toHaveLength(76);
+    expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("banking")).toHaveLength(15);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
     expect(Object.keys(calculators)).toHaveLength(17);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(109);
-    expect(new Set(urls).size).toBe(109);
+    expect(urls).toHaveLength(113);
+    expect(new Set(urls).size).toBe(113);
     for (const slug of slugs) expect(urls.filter((url) => url === absoluteUrl(`/learn/banking/${slug}`))).toHaveLength(1);
   });
   it("keeps the new lifecycle owners independent of calculator CTAs and analytics allowlists", () => {

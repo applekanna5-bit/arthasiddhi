@@ -39,7 +39,7 @@ export const categoryDescriptions: Record<ContentCategory, string> = {
   loans: "Understand how loan EMIs, tenure, interest and lender-specific costs affect monthly payments and total repayment.",
   investments: "See how regular SIP contributions build over time, how projected growth is calculated and where the assumptions matter.",
   banking: "Choose and manage bank deposits by understanding access, contribution patterns, maturity, protection and product terms, then use calculators to explore FD, RD and PPF projections.",
-  tax: "Understand taxable income, compare salary tax regimes, prepare investment proof and explore TDS, take-home pay and GST.",
+  tax: "Understand taxable income, income-tax calculations, salary tax regimes, investment proof, TDS, take-home pay and GST arithmetic.",
   retirement: "Understand retirement contributions, corpus projections, annuity assumptions and how to interpret calculator estimates.",
 };
 

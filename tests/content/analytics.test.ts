@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe("Tax analytics contracts and privacy", () => {
-  const slugs = ["new-tax-regime-slab-calculation", "section-87a-rebate", "gross-income-vs-taxable-income", "health-education-cess-calculation", "income-tax-calculator-vs-payroll-tds"] as const;
+  const slugs = ["new-tax-regime-slab-calculation", "section-87a-rebate", "gross-income-vs-taxable-income", "health-education-cess-calculation", "income-tax-calculator-vs-payroll-tds", "old-vs-new-tax-regime-salary", "salary-income-tax-deductions", "investment-proof-submission", "understanding-take-home-salary"] as const;
   const comparison = { calculator_slug: "income-tax", comparison_mode: "regime" } as const;
   function capture() {
     vi.stubEnv("NODE_ENV", "production");
