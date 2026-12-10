@@ -15,6 +15,7 @@ const aliases: Record<string, string> = {
   ppf: "public provident fund",
   epf: "employee provident fund pf",
   nps: "national pension system",
+  "income-tax": "salary tax old new regime comparison deductions investment proof tds take home payroll",
   gst: "goods and services tax",
   swp: "systematic withdrawal plan",
   cagr: "compound annual growth rate",

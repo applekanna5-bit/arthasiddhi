@@ -30,7 +30,7 @@ export const categoryLabels: Record<ContentCategory, string> = {
   loans: "Loans",
   investments: "Investments",
   banking: "Banking & Savings",
-  tax: "Tax",
+  tax: "Tax Centre",
   retirement: "Retirement",
 };
 
@@ -39,7 +39,7 @@ export const categoryDescriptions: Record<ContentCategory, string> = {
   loans: "Understand how loan EMIs, tenure, interest and lender-specific costs affect monthly payments and total repayment.",
   investments: "See how regular SIP contributions build over time, how projected growth is calculated and where the assumptions matter.",
   banking: "Choose and manage bank deposits by understanding access, contribution patterns, maturity, protection and product terms, then use calculators to explore FD, RD and PPF projections.",
-  tax: "Understand taxable-income inputs, income-tax calculations and GST arithmetic while keeping calculator assumptions clear.",
+  tax: "Understand taxable income, compare salary tax regimes, prepare investment proof and explore TDS, take-home pay and GST.",
   retirement: "Understand retirement contributions, corpus projections, annuity assumptions and how to interpret calculator estimates.",
 };
 
