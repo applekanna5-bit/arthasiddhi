@@ -13,12 +13,15 @@ export type StructuredSalaryInput = {
   annualGrossCashSalary: number;
   ageCategory: IncomeTaxInput["ageCategory"];
   oldSalaryExemptions: number;
+  annualProfessionalTaxPaid?: number;
   newSalaryExemptions: number;
   housing: SelfOccupiedHousingInput;
   deductions: Omit<StructuredDeductionInput, "grossTotalIncome">;
 };
 export function calculateStructuredSalaryTax(input: StructuredSalaryInput) {
   const { annualGrossCashSalary, ageCategory, housing, deductions } = input;
+  const professionalTaxPaid = input.annualProfessionalTaxPaid ?? 0;
+  if (!Number.isFinite(professionalTaxPaid) || professionalTaxPaid < 0 || professionalTaxPaid > annualGrossCashSalary) throw new Error("Invalid professional tax paid.");
   const employerContribution = deductions.nps.employerEligibleContribution;
   if (![annualGrossCashSalary, employerContribution, input.oldSalaryExemptions, input.newSalaryExemptions].every(v => Number.isFinite(v) && v >= 0)) throw new Error("Invalid salary amounts.");
   if (input.oldSalaryExemptions > annualGrossCashSalary || input.newSalaryExemptions > annualGrossCashSalary || deductions.nps.eligibleAnnualSalary > annualGrossCashSalary) throw new Error("Salary components exceed cash salary.");
@@ -28,12 +31,13 @@ export function calculateStructuredSalaryTax(input: StructuredSalaryInput) {
     const salaryAfterExemptions = grossTaxableCompensation - exemptions;
     const standardDeduction = Math.min(salaryAfterExemptions, salaryStandardDeduction2026[regime]);
     const housingResult = calculateSelfOccupiedHousingDeduction(regime, housing);
-    const salaryIncome = salaryAfterExemptions - standardDeduction;
+    const professionalTaxDeduction = regime === "old" ? Math.min(professionalTaxPaid, salaryAfterExemptions - standardDeduction) : 0;
+    const salaryIncome = salaryAfterExemptions - standardDeduction - professionalTaxDeduction;
     const housingAdjustmentUsed = Math.min(salaryIncome, housingResult.housePropertyInterestAdjustment);
     const grossTotalIncome = salaryIncome - housingAdjustmentUsed;
     const structured = calculateStructuredDeductions(regime, { ...deductions, grossTotalIncome, savings: { ...deductions.savings, otherEligiblePayments: deductions.savings.otherEligiblePayments + housingResult.principalForSharedLimit } });
     const tax = calculateIncomeTax({ regime, ageCategory, taxableOrdinaryIncome: structured.taxableIncome }, incomeTaxRuleSet);
-    return { grossTaxableCompensation, exemptions, standardDeduction, housingResult, housingAdjustmentUsed, grossTotalIncome, structured, tax };
+    return { grossTaxableCompensation, exemptions, standardDeduction, professionalTaxDeduction, housingResult, housingAdjustmentUsed, grossTotalIncome, structured, tax };
   }
   const oldRegime = compute("old", input.oldSalaryExemptions);
   const newRegime = compute("new", input.newSalaryExemptions);
