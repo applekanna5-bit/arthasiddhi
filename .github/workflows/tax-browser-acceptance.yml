@@ -1,0 +1,100 @@
+name: Tax browser acceptance
+on:
+  push:
+    branches: [review/consolidated-20261124]
+    paths: ['.github/workflows/tax-browser-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated browser runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/tax-browser"
+          npm install --prefix "$RUNNER_TEMP/tax-browser" --no-save --no-package-lock playwright@1.56.1
+          "$RUNNER_TEMP/tax-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start local production server
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/tax-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/learn/tax > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/tax-server.log"
+          exit 1
+      - name: Desktop and mobile acceptance
+        env:
+          NODE_PATH: ${{ runner.temp }}/tax-browser/node_modules
+        run: |
+          mkdir -p browser-evidence
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const origin = 'http://127.0.0.1:3000';
+          const guides = ['old-vs-new-tax-regime-salary','salary-income-tax-deductions','investment-proof-submission','understanding-take-home-salary'];
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const [device, viewport] of Object.entries({desktop:{width:1440,height:900},mobile:{width:390,height:844}})) {
+                const page = await browser.newPage({viewport, isMobile: device === 'mobile', hasTouch: device === 'mobile'});
+                const errors = [];
+                page.on('pageerror', e => errors.push(e.message));
+                async function visit(path) {
+                  const response = await page.goto(origin + path);
+                  assert.equal(response.status(),200,path);
+                  await page.locator('main h1').first().waitFor({state:'visible'});
+                }
+                async function evidence(name) {
+                  await page.screenshot({path:'browser-evidence/'+device+'-'+name+'.png',fullPage:true});
+                  const widths = await page.evaluate(() => ({actual:document.documentElement.scrollWidth,available:document.documentElement.clientWidth}));
+                  assert.ok(widths.actual <= widths.available + 2,device+' '+name+' horizontal overflow: '+JSON.stringify(widths));
+                  console.log('PASS',device,name,JSON.stringify(widths));
+                }
+                await visit('/learn/tax');
+                await page.getByRole('heading',{name:'Tax Centre',exact:true}).waitFor();
+                for (const slug of guides) assert.ok(await page.locator('main a[href="/learn/tax/'+slug+'"]').count(),slug+' missing from hub');
+                await evidence('tax-centre');
+                for (const slug of guides) {
+                  await visit('/learn/tax/'+slug);
+                  assert.ok(await page.locator('main a[href^="/calculators/income-tax"]').count(),slug+' calculator link missing');
+                  await evidence(slug);
+                }
+                await visit('/calculators/income-tax');
+                await page.getByRole('radio',{name:/Basic tax calculation/}).waitFor();
+                assert.ok(await page.getByRole('radio',{name:/Basic tax calculation/}).isChecked());
+                await evidence('basic');
+                await page.getByRole('radio',{name:/Salary tax comparison/}).check();
+                await page.getByRole('heading',{name:'Compare tax on annual salary'}).waitFor();
+                await page.getByText('Estimated annual income tax',{exact:true}).first().waitFor();
+                await evidence('salary');
+                await page.getByRole('radio',{name:/Detailed salary and deductions/}).check();
+                await page.getByRole('heading',{name:'Detailed salary tax and deductions'}).waitFor();
+                await page.getByRole('checkbox',{name:/I confirm these inputs/}).check();
+                await page.getByRole('heading',{name:'Monthly TDS and take-home estimate'}).waitFor();
+                await evidence('detailed');
+                await visit('/search?q=investment%20proof');
+                await page.locator('main a[href="/learn/tax/investment-proof-submission"]').first().waitFor();
+                await evidence('search');
+                assert.deepEqual(errors,[],device+' page errors');
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e => {console.error(e);process.exitCode=1});
+          JS
+      - name: Retain screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tax-browser-evidence
+          path: browser-evidence/
+          retention-days: 7
