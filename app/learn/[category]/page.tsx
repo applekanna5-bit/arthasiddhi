@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { categoryDescriptions, categoryLabels, getArticleBySlug, getArticlesByCategory } from "@/lib/content/articles";
 import { getLearnCategoryHub } from "@/lib/content/discovery";
 import { pageMetadata } from "@/lib/content/seo";
@@ -33,6 +34,16 @@ export default async function CategoryPage({ params }: Props) {
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Learn", href: "/learn" }, { label: categoryLabels[contentCategory] }]} />
         <header className="mt-7 max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--as-brand-copper)]">ArthaSiddhi Learn · Explore a topic</p><h1 className="learn-display mt-4 text-4xl leading-tight tracking-tight sm:text-5xl">{categoryLabels[contentCategory]}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--as-text-secondary)]">{categoryDescriptions[contentCategory]}</p></header>
+        {contentCategory === "tax" && <section aria-labelledby="tax-start" className="mt-8 rounded-xl border border-[var(--as-border-subtle)] p-5 sm:p-7">
+          <h2 id="tax-start" className="text-2xl font-semibold">Start with your income tax</h2>
+          <p className="mt-2 leading-7 text-[var(--as-text-secondary)]">Understand the difference between gross earnings and taxable income, estimate tax on ordinary taxable income, and learn why employer TDS may differ from your annual tax estimate.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <Link className="rounded-lg border border-[var(--as-border-subtle)] p-4 underline underline-offset-4" href="/calculators/income-tax">Estimate income tax</Link>
+            <Link className="rounded-lg border border-[var(--as-border-subtle)] p-4 underline underline-offset-4" href="/learn/tax/gross-income-vs-taxable-income">Understand taxable income</Link>
+            <Link className="rounded-lg border border-[var(--as-border-subtle)] p-4 underline underline-offset-4" href="/learn/tax/new-tax-regime-slab-calculation">Understand tax slabs</Link>
+            <Link className="rounded-lg border border-[var(--as-border-subtle)] p-4 underline underline-offset-4" href="/learn/tax/income-tax-calculator-vs-payroll-tds">Understand salary TDS</Link>
+          </div>
+        </section>}
         <div className="mt-10 space-y-12 border-t border-[var(--as-border-subtle)] pt-9 sm:mt-12 sm:pt-11">
           {hub.groups.map((group) => {
             const core = getArticleBySlug(group.coreArticle);
