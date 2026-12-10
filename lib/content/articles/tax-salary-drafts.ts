@@ -52,11 +52,12 @@ export const salaryTaxDrafts = [
  }
 ] as const;
 
-// Editorial reference candidates; Section 122, Section 123 and Rule 205 checked on 2026-12-10. Other references remain pending.
+// Checked 2026-12-10: sections 19, 123, 516, Rule 205 and Form 124. Remaining statutory claims require review.
 export const salaryTaxDraftReferences = [
  {title:"Income-tax Act, 2025 as amended by Finance Act, 2026",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf",publisher:"Income Tax Department"},
+ {title:"Section 19 — salary deductions",url:"https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-19-199",publisher:"Income Tax Department"},
  {title:"Section 123 — eligible savings payments",url:"https://www.incometaxindia.gov.in/w/section-123-92",publisher:"Income Tax Department"},
  {title:"Section 202 — new regime restrictions",url:"https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=265",publisher:"Income Tax Department"},
- {title:"Income-tax Rules, 2026 — Rule 205",url:"https://www.incometaxindia.gov.in/documents/81799/11848482/En-Notified-IT-Rules-2026-20-03-2026.pdf/a332bf2a-da14-8b94-dde2-5a2ea1428318?t=1773990110473#page=155",publisher:"CBDT"},
- {title:"Official comparison of old and new forms",url:"https://www.incometaxindia.gov.in/w/faqs-on-forms-as-per-income-tax-rules-2026-1",publisher:"Income Tax Department"}
+ {title:"Income-tax Rules, 2026 — Rule 205",url:"https://wm.incometaxindia.gov.in/w/rule-205-1",publisher:"CBDT"},
+ {title:"Form 124 — official frequently asked questions",url:"https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs",publisher:"Income Tax Department"}
 ] as const;
