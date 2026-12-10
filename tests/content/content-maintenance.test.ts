@@ -30,7 +30,7 @@ describe("maintenance inventory and policy coverage", () => {
     expect(Object.keys(calculators)).toHaveLength(17);
     expect(articles).toHaveLength(80);
     expect(publishedCategories).toHaveLength(6);
-    expect(evergreen).toHaveLength(57);
+    expect(evergreen).toHaveLength(61);
     expect(ruleSensitive).toHaveLength(19);
     expect(Object.values(financialRuleSets)).toHaveLength(8);
     expect(local).toHaveLength(0);
