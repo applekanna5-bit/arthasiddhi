@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   if (!(category in categoryLabels) || !getArticlesByCategory(category).length) return {};
   const label = categoryLabels[category as ContentCategory];
+  if (category === "tax") return pageMetadata({ title: "Income Tax and Salary TDS Guides | ArthaSiddhi", description: "Understand Indian income tax slabs, taxable income, rebates, cess and salary TDS. Explore practical guides and estimate ordinary income tax.", path: "/learn/tax" });
   return pageMetadata({ title: `${label} Guides | ArthaSiddhi`, description: categoryDescriptions[category as ContentCategory], path: `/learn/${category}` });
 }
 
