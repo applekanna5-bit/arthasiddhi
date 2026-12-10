@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { PayrollTaxReview } from "./PayrollTaxReview";
 import { calculateStructuredSalaryTax } from "@/lib/calculator/structured-salary-tax";
 const fields = [
  ["salary","Annual gross cash salary"],["exempt","Eligible old-regime salary exemptions (including HRA)"],["epf","Eligible employee EPF"],["ppf","Eligible PPF"],["elss","Eligible ELSS"],["life","Eligible life insurance"],["principal","Eligible housing principal"],["interest","Eligible self-occupied housing interest"],["npsSalary","Eligible NPS salary base"],["ownNps","Eligible own NPS contribution"],["employerNps","Eligible employer NPS (excluded from cash salary)"],["family","Eligible family health premiums"],["parents","Eligible parent health premiums"],["education","Eligible education loan interest"]
@@ -33,5 +34,6 @@ export function StructuredSalaryReview() {
  <label className="block"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} /> I confirm these inputs are independently eligibility-checked and contain no duplicate claims.</label>
  {error && <p role="alert">{error}</p>}
  {result && <div className="grid gap-4 sm:grid-cols-2">{([["Old regime",result.oldRegime],["New regime",result.newRegime]] as const).map(([label,r])=><div key={label} className="rounded border p-4 space-y-2"><h3 className="font-semibold">{label}</h3><p>Gross taxable compensation: {money(r.grossTaxableCompensation)}</p><p>Standard deduction: {money(r.standardDeduction)}</p><p>Housing interest adjustment: {money(r.housingAdjustmentUsed)}</p><p>Gross total income: {money(r.grossTotalIncome)}</p><p>Structured deductions: {money(r.structured.totalDeduction)}</p><p>Taxable income: {money(r.structured.taxableIncome)}</p><p className="font-semibold">Estimated annual tax: {money(r.tax.totalTax)}</p></div>)}</div>}
+ {result && <PayrollTaxReview oldTax={result.oldRegime.tax.totalTax} newTax={result.newRegime.tax.totalTax} annualCashSalary={Number(values.salary)} />}
  </section>;
 }
