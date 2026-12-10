@@ -29,3 +29,14 @@ If annual estimated tax is ₹120,000, withholding to date is ₹60,000 and four
 
 ## Publication gate
 Verify detailed eligibility, limits, evidence particulars and current amendments against official law. Review editorial copy and canonical calculator links. Do not publish, index, or expose review-only calculators before approval.
+
+## Verified Form 124 guidance — 10 December 2026
+The department's Form 124 FAQ confirms that employees submit this statement when seeking employer recognition of tax benefits for salary withholding. Part A identifies the employee and Part B records claims and supporting particulars. Rule 205 requires landlord identification, address and PAN when annual aggregate rent exceeds ₹1 lakh, and disclosure of any relationship with the landlord. For housing interest, collect lender identification, address and PAN particulars as applicable to the form. Travel concession claims require expenditure evidence; Chapter VIII deductions require evidence of eligible payments. The actual form distinguishes lender categories for PAN particulars. Consult its notes rather than assuming every lender has the same requirements.
+
+Primary sources checked:
+- https://www.incometaxindia.gov.in/documents/d/guest/form-124-faqs
+- https://wm.incometaxindia.gov.in/w/rule-205-1
+- https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance?mobile-app=1
+- https://www.incometaxindia.gov.in/documents/20117/16508534/form-no-124.pdf/1ea82586-a169-ab77-5c90-e56d8ddd3e7d
+
+Scope: Form 124 transition and evidence categories verified; individual deduction eligibility and calculator formulas remain separate review gates.
