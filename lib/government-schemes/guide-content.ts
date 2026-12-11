@@ -59,7 +59,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "intro": "If you are retired and need regular income from your savings, SCSS pays interest quarterly rather than monthly. This guide explains who can open an account, how much can be deposited and what to check before committing retirement savings.",
     "sections": [
       { heading: "Notified rate for October–December 2026", paragraphs: ["The National Savings Institute rate table lists 8.2% for this quarter. Check the applicable rate and scheme terms before depositing; this dated reference is not a promise of future rates."] },
-      {"heading":"Scheme rules at a glance","paragraphs":["SCSS is intended for eligible older savers. The NSI overview describes a five-year term, quarterly interest, deposits from ₹1,000 and a ₹30 lakh ceiling. People aged 60 or above are the main eligible group; certain retirees aged 55–59 and qualifying retired defence personnel aged 50 or above may qualify under additional conditions.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
+      {"heading":"Scheme rules at a glance","paragraphs":["SCSS is intended for eligible older savers. The NSI overview describes a five-year term, quarterly interest, deposits from ₹1,000 and a ₹30 lakh ceiling. People aged 60 or above are the main eligible group; certain retirees aged 55–59 and qualifying retired defence personnel aged 50 or above may qualify under additional conditions. Eligible civilian retirees aged 55–59 must invest within three months of receiving retirement benefits and satisfy the applicable documentation and deposit conditions. India Post identifies retirement benefits such as provident fund proceeds, gratuity and qualifying commuted superannuation amounts.","Based on the National Savings Institute overview and published scheme text; subsequent amendments and current tax treatment require final review."]},
       {"heading":"Worked example","paragraphs":["At the dated annual rate of 8.2% shown above, ₹10 lakh would generate ₹20,500 for a full quarter before tax. Initial payment periods and actual applicable rates may differ."]},
       {
         "heading": "How it fits your savings plan",
@@ -82,6 +82,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     ],
     "sources": [
       {"title":"Published scheme rules (2019, amended 2020)","url":"https://www.nsiindia.gov.in/writereaddata/SchemeRules/SeniorCitizensSavingsSchemeRule.pdf"},
+      {"title":"India Post savings scheme information (SCSS retirement eligibility)","url":"https://www.indiapost.gov.in/api/documents/file/103pg0i2m4g701grd3jv2e3da860fhn10sjr80fiob3ennq01gju3mn7q07234"},
       {"title":"National Savings Institute scheme overview","url":"https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=27"},
       {
         "title": "National Savings Institute official website",
