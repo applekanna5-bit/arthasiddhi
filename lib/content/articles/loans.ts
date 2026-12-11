@@ -870,12 +870,12 @@ export const loanArticles = [
     description: "How much house can you afford in India? Learn how income, existing EMIs, savings, down payment and purchase costs affect your home-buying budget.",
     category: "loans",
     publishedAt: "2026-09-30",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-11",
     readingTime: "7 min read",
     maintenance: { kind: "evergreen" },
     primaryCalculator: null,
     calculatorGuideRole: null,
-    relatedCalculators: ["home-loan"],
+    relatedCalculators: ["home-affordability", "home-loan"],
     relatedArticles: ["home-loan-guide", "home-loan-tenure-comparison", "home-loan-emi-calculation", "when-home-loan-emi-starts"],
     sections: [
       {
