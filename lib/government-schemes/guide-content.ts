@@ -398,7 +398,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "sections": [
       {"heading":"Loan categories and repayment","paragraphs":["MUDRA provides collateral-free credit for eligible microenterprises, including non-farm businesses and allied agricultural activities such as dairy and poultry. Both working capital and term loans can qualify; lender assessment still applies. The Shishu, Kishor, Tarun and Tarun Plus categories distinguish borrowing requirements; Tarun Plus was introduced on 24 October 2024 for qualifying borrowers who successfully repaid an earlier Tarun loan. The published categories are Shishu up to ₹50,000, Kishor above ₹50,000 up to ₹5 lakh, Tarun above ₹5 lakh up to ₹10 lakh, and Tarun Plus above ₹10 lakh up to ₹20 lakh for qualifying repeat borrowers. Confirm current limits and eligibility with the lender. Interest and repayment terms are lender-specific."]},
       {"heading":"Practical example","paragraphs":["A business borrowing ₹1 lakh at an illustrative 12% annual reducing-balance rate for 24 months would pay about ₹4,707 monthly, excluding fees. Compare repayment with conservative business cash flow, not gross sales."]},
-      {"heading":"Application and documentation","paragraphs":["Prepare a business plan, equipment quotations, identity documents and financial records as applicable. Approach a participating lender and obtain a written quotation before accepting credit."]},
+      {"heading":"Application and documentation","paragraphs":["Prepare a business plan, equipment quotations, identity documents and financial records as applicable. Approach a participating lender, such as a bank, eligible non-banking financial company or microfinance institution, and obtain a written quotation before accepting credit. Collateral-free lending does not remove the obligation to repay or the lender's assessment of the business."]},
       {
         "heading": "How it relates to household finances",
         "paragraphs": [
@@ -423,7 +423,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
         "title": "MUDRA",
         "url": "https://www.mudra.org.in/"
       },
-      {"title":"Department of Financial Services: PMMY categories and eligibility","url":"https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"}
+      {"title":"Department of Financial Services: PMMY categories and eligibility","url":"https://financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy"}
     ],
     "related": [{"label":"Understand loan repayment calculations","href":"/learn/loans/personal-loan-emi-explained"}]
   },
@@ -432,7 +432,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "PM Vishwakarma",
     "intro": "If you earn a living through a traditional trade such as carpentry or pottery, PM Vishwakarma offers eligible artisans access to training, toolkit support and business credit. Each benefit has its own conditions.",
     "sections": [
-      {"heading":"Support for traditional trades","paragraphs":["The programme combines recognition, skills training, toolkit support, credit and marketing assistance for eligible traditional artisans in specified trades. Applicants must be at least 18 and self-employed in one of the 18 notified traditional trades. Benefits are limited to one member per family (spouses and unmarried children); government employees and their families are excluded. Similar government business loans taken in the preceding five years generally prevent eligibility, with an exception for fully repaid MUDRA or PM SVANidhi loans. Credit assistance is repayable. Published programme provisions include a training stipend of ₹500 per day, toolkit incentive up to ₹15,000 and collateral-free enterprise development loans in two tranches of ₹1 lakh and ₹2 lakh at a concessional beneficiary interest rate of 5%, subject to conditions. Confirm current trade lists and benefit conditions on the official portal."]},
+      {"heading":"Support for traditional trades","paragraphs":["The programme combines recognition, skills training, toolkit support, credit and marketing assistance for eligible traditional artisans in specified trades. Applicants must be at least 18 and self-employed in one of the 18 notified traditional trades. Benefits are limited to one member per family (spouses and unmarried children); government employees and their families are excluded. Similar government business loans taken in the preceding five years generally prevent eligibility, with an exception for fully repaid MUDRA or PM SVANidhi loans. Credit assistance is repayable. Published programme provisions include a training stipend of ₹500 per day, toolkit incentive up to ₹15,000 and collateral-free enterprise development loans in two tranches of ₹1 lakh and ₹2 lakh at a concessional beneficiary interest rate of 5%, subject to conditions. Toolkit support is delivered as an e-voucher for eligible tools, not unrestricted cash. The first loan tranche is available after basic training and has an 18-month tenure. The second tranche has a 30-month tenure and is conditional on the first loan's satisfactory status and either adoption of digital payments or completion of advanced training. Confirm the current second-tranche repayment requirements with the participating lender. The published digital payment incentive is ₹1 per qualifying transaction, capped at 100 transactions per month. Confirm current trade lists and benefit conditions on the official portal."]},
       {"heading":"Practical example","paragraphs":["A carpenter planning a ₹40,000 equipment purchase who receives ₹15,000 of eligible toolkit support would still need to fund ₹25,000, assuming the support covers that purchase. Any loan used for the remaining cost must be repaid. Confirm which tools and payment arrangements qualify."]},
       {"heading":"Application and documentation","paragraphs":["Register through an authorised Common Service Centre; applications undergo local verification, district recommendation and screening committee approval. Consult the official portal for training and benefit procedures. Keep acknowledgement records."]},
       {
@@ -459,7 +459,8 @@ export const schemeDrafts: readonly SchemeDraft[] = [
         "title": "PM Vishwakarma official portal",
         "url": "https://pmvishwakarma.gov.in/"
       },
-      {"title":"PIB: PM Vishwakarma eligibility and registration","url":"https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&lang=1&reg=1"} 
+      {"title":"PIB: PM Vishwakarma eligibility and registration","url":"https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=159998&lang=1&reg=1"},
+      {"title":"Ministry of MSME: scheme features and guidelines, 20 September 2023","url":"https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1959098&lang=2&reg=48"} 
     ],
     "related": [{"label":"Understand financial commitments","href":"/learn/personal-finance/prioritize-debt-financial-commitments"}]
   },
