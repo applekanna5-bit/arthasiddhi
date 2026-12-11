@@ -28,12 +28,13 @@ jobs:
             assert.ok(p.integrity.startsWith('sha512-'));
             assert.equal(p.dev,true);
           }
+          const baseline = structuredClone(old);
           for (const name of ['js-yaml','flatted']) old.packages['node_modules/'+name] = current.packages['node_modules/'+name];
           require('node:fs').writeFileSync('package-lock.json', JSON.stringify(old,null,2)+'\n');
           const final = JSON.parse(require('node:fs').readFileSync('package-lock.json','utf8'));
-          const changes = [...new Set([...Object.keys(old.packages),...Object.keys(current.packages)])].filter(k=>JSON.stringify(old.packages[k])!==JSON.stringify(current.packages[k]));
+          const changes = [...new Set([...Object.keys(baseline.packages),...Object.keys(final.packages)])].filter(k=>JSON.stringify(baseline.packages[k])!==JSON.stringify(final.packages[k]));
           console.log('Changed lockfile records:',changes);
-          assert.ok(changes.every(k=>['','node_modules/js-yaml','node_modules/flatted'].includes(k)), 'Unexpected dependency changes');
+          assert.deepEqual(changes.sort(), ['node_modules/flatted','node_modules/js-yaml']);
           JS
       - name: Validate targeted lockfile and compatibility
         run: |
