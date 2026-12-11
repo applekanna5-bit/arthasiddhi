@@ -9,7 +9,7 @@ export type CalculatorGuideCuration = {
 
 export const calculatorGuideCuration = {
   "home-loan": { core: "home-loan-guide", supporting: ["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts"] },
-  "home-affordability": { supporting: [] },
+  "home-affordability": { supporting: ["how-much-house-can-i-afford"] },
   "car-loan": { core: "car-loan-cost-guide", supporting: ["car-loan-down-payment-and-loan-amount", "car-loan-on-road-price-vs-loan-amount"] },
   "personal-loan": { core: "personal-loan-emi-explained", supporting: ["personal-loan-tenure-comparison", "personal-loan-calculator-vs-lender-quote"] },
   sip: { core: "sip-explained", supporting: ["sip-return-calculation", "sip-projection-assumptions"] },
