@@ -4,7 +4,7 @@ import { CalculatorDirectoryIcon } from "@/components/calculator/CalculatorDirec
 import { calculatorCategories, getCalculatorsByCategory } from "@/lib/content/calculators";
 import { pageMetadata } from "@/lib/content/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Indian Financial Calculators | ArthaSiddhi", description: "Seventeen calculators for loan EMIs, investments, savings, income tax, GST, EPF, NPS, gratuity and inflation.", path: "/calculators" });
+export const metadata: Metadata = pageMetadata({ title: "Indian Financial Calculators | ArthaSiddhi", description: "Calculators for home affordability, loan EMIs, investments, savings, income tax, GST, EPF, NPS, gratuity and inflation.", path: "/calculators" });
 
 const categoryDescriptions = {
   Loans: "See what a loan costs each month and how much interest it adds over the full tenure.",
