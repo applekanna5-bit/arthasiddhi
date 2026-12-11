@@ -27,7 +27,7 @@ describe("maintenance inventory and policy coverage", () => {
     const ruleSensitive = articles.filter(({ maintenance }) => maintenance.kind === "rule-sensitive");
     const local = ruleSensitive.filter(({ maintenance }) => maintenance.kind === "rule-sensitive" && !maintenance.ruleSetId);
     const unresolved = ruleSensitive.filter(({ maintenance }) => maintenance.kind === "rule-sensitive" && maintenance.ruleSetId && !Object.values(financialRuleSets).some(({ id }) => id === maintenance.ruleSetId));
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     expect(articles).toHaveLength(80);
     expect(publishedCategories).toHaveLength(6);
     expect(evergreen).toHaveLength(61);

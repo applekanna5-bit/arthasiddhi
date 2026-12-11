@@ -89,10 +89,10 @@ describe("Personal Finance hub integration", () => {
   it("preserves inventories and all ten canonical article paths", () => {
     expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of membership.flat()) {
       const article = getArticleBySlug(slug)!;
       expect(getArticlePath(article)).toBe(`/learn/personal-finance/${slug}`);

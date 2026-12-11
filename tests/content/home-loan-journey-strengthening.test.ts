@@ -40,7 +40,7 @@ describe("V2.1D Home Loan journey strengthening", () => {
     expect(getArticleRegistryIssues()).toEqual([]);
     expect(getArticlePath(article("home-loan-tenure-comparison"))).toBe(paths.tenure);
     expect(getArticlePath(article("when-home-loan-emi-starts"))).toBe(paths.emiStart);
-    expect(buildSitemap()).toHaveLength(113);
+    expect(buildSitemap()).toHaveLength(114);
     for (const value of [article("home-loan-tenure-comparison"), article("when-home-loan-emi-starts")]) {
       const canonical = absoluteUrl(getArticlePath(value));
       expect(articleMetadata(value).alternates?.canonical).toBe(canonical);
@@ -100,7 +100,7 @@ describe("V2.1D Home Loan journey strengthening", () => {
       }
     }
     expect(before).toHaveLength(80);
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     expect(article("home-loan-tenure-comparison").relatedCalculators).toEqual([]);
     expect(article("when-home-loan-emi-starts").relatedCalculators).toEqual([]);
   });

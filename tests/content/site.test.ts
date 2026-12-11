@@ -40,11 +40,11 @@ describe("public site routes", () => {
     for (const route of trustRoutes) expect(staticSitemapRoutes).toContain(route);
   });
 
-  it("keeps every approved trust route in a unique 113-URL sitemap", () => {
+  it("keeps every approved trust route in a unique 114-URL sitemap", () => {
     const sitemapUrls = buildSitemap().map(({ url }) => url);
     for (const route of trustRoutes) expect(sitemapUrls).toContain(absoluteUrl(route));
-    expect(sitemapUrls).toHaveLength(113);
-    expect(new Set(sitemapUrls).size).toBe(113);
+    expect(sitemapUrls).toHaveLength(114);
+    expect(new Set(sitemapUrls).size).toBe(114);
   });
 
   it("maps every footer link to a known public route", () => {
@@ -58,8 +58,8 @@ describe("public site routes", () => {
     for (const route of staticSitemapRoutes) expect(new URL(absoluteUrl(route)).pathname).toBe(route);
   });
 
-  it("registers exactly seventeen calculators with valid related routes", () => {
-    expect(Object.keys(calculators)).toHaveLength(17);
+  it("registers exactly eighteen calculators with valid related routes", () => {
+    expect(Object.keys(calculators)).toHaveLength(18);
     for (const calculator of Object.values(calculators)) {
       expect(calculator.href).toBe(`/calculators/${calculator.slug}`);
       for (const relatedSlug of calculator.relatedCalculators) expect(calculators[relatedSlug]).toBeDefined();
@@ -87,7 +87,7 @@ describe("public site routes", () => {
 
   it("has no duplicate calculator routes", () => {
     const routes = Object.values(calculators).map(({ href }) => href);
-    expect(new Set(routes).size).toBe(17);
+    expect(new Set(routes).size).toBe(18);
   });
 
   it("builds .com canonical metadata for every calculator", () => {

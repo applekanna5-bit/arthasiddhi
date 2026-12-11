@@ -35,7 +35,7 @@ describe("Home Buying planning cluster", () => {
 
   it("uses evergreen metadata, existing canonical helpers and native discovery", () => {
     expect(getDiscoveryRegistryIssues()).toEqual([]);
-    expect(buildSitemap()).toHaveLength(113);
+    expect(buildSitemap()).toHaveLength(114);
     for (const article of planning) {
       const url = absoluteUrl(getArticlePath(article));
       expect(article.maintenance).toEqual({ kind: "evergreen" });
@@ -77,7 +77,7 @@ describe("Home Buying planning cluster", () => {
   });
 
   it("keeps calculators optional and Purchase Costs entirely independent", () => {
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     for (const article of planning) {
       expect(article.primaryCalculator).toBeNull();
       expect(article.calculatorGuideRole).toBeNull();
