@@ -208,7 +208,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "sections": [
       {"heading":"Eligibility and benefits","paragraphs":["Indian citizens aged 18–40 with a savings account at a bank or post office may qualify. New enrolment from 1 October 2022 excludes citizens who are or have been income-tax payers as described in the FAQ. This restriction does not prevent subscribers enrolled by 30 September 2022 from continuing. A person who was eligible at enrolment and subsequently becomes an income-tax payer may continue. If a person joining on or after 1 October 2022 is found to have been an income-tax payer on or before the application date, the account is closed and the accumulated pension wealth is returned."]},
       {"heading":"Practical example and restrictions","paragraphs":["Choose a guaranteed minimum monthly pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 from age 60, subject to scheme conditions. Contributions depend on joining age and pension choice. A ₹3,000 monthly pension corresponds to ₹36,000 annually; consider inflation when planning future expenses."]},
-      {"heading":"Application and documentation","paragraphs":["Ask your bank or post office for the contribution chart, enrolment form, nomination and spouse details, and auto-debit arrangements. Only one APY account per person is permitted, and nomination is required. After retirement, the surviving spouse receives the same pension; after both deaths, the nominee receives the pension wealth accumulated up to age 60. If death occurs before 60, the spouse may continue contributions until the original retirement date or receive the accumulated corpus. Voluntary early exit returns personal contributions and net earnings, subject to charges and exclusions for historical government co-contributions."]},
+      {"heading":"Application and documentation","paragraphs":["Ask your bank or post office for the contribution chart, enrolment form, nomination and spouse details, and auto-debit arrangements. Only one APY account per person is permitted, and nomination is required. After retirement, the surviving spouse receives the same pension; after both deaths, the nominee receives the pension wealth accumulated up to age 60. If death occurs before 60, the spouse may continue contributions until the original retirement date or receive the accumulated corpus. For voluntary exit before age 60, the PFRDA FAQ describes repayment of personal contributions and net earnings after applicable charges, excluding historical government co-contributions and their earnings. The August 2025 Gazette amendment assigns detailed exit procedures to PFRDA in consultation with the Government. Under operational guidelines effective 1 April 2026, keep the linked savings account active until exit proceeds are credited; confirm the current process with your APY service provider."]},
       {
         "heading": "Why it matters",
         "paragraphs": [
@@ -218,7 +218,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "What to check before enrolling",
         "paragraphs": [
-          "Check current joining eligibility, contribution schedule, pension options, exit and nominee rules."
+          "Check current joining eligibility, contribution schedule, pension options, exit and nominee rules. In January 2026 the Cabinet approved continuation of APY and funding support through FY 2030–31; this does not increase the individual pension amount."
         ]
       },
       {
@@ -230,6 +230,9 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     ],
     "sources": [
       {"title":"PFRDA FAQ (accessed 24 November 2026)","url":"https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana"},
+      {"title":"APY Gazette amendment dated 18 August 2025, paragraph 14","url":"https://pfrda.org.in/documents/33652/170177/APY%2BNotification%2B18082025.pdf"},
+      {"title":"PFRDA operational guidelines dated 27 February 2026","url":"https://www.pfrda.org.in/documents/33652/198544/270226%2BCircular-APY%2BOperational%2BGuidelines%2Bdated%2B27th%2BFebruary%2B2026.pdf"},
+      {"title":"DFS Cabinet continuation announcement, January 2026","url":"https://financialservices.gov.in/cabinet-approves-continuation-atal-pension-yojana-apy-and-extension-funding-support-promotional-0"},
       {
         "title": "Pension Fund Regulatory and Development Authority",
         "url": "https://www.pfrda.org.in/"
@@ -314,7 +317,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     "title": "Pradhan Mantri Jan Dhan Yojana",
     "intro": "If you do not have a bank account, Jan Dhan Yojana offers access to basic banking services. This guide explains the account features and why additional benefits such as an overdraft have separate conditions.",
     "sections": [
-      {"heading":"Eligibility and benefits","paragraphs":["The scheme provides basic banking access for people without another account. The official overview describes no minimum balance requirement, interest on deposits and a RuPay debit card. Eligible holders may access an overdraft up to ₹10,000 subject to conditions."]},
+      {"heading":"Eligibility and benefits","paragraphs":["The scheme provides basic banking access for people without another account. Since the 2018 extension, the focus has shifted from household coverage to every unbanked adult. The official overview describes no minimum balance requirement, interest on deposits and a RuPay debit card. Eligible holders may access an overdraft up to ₹10,000 subject to conditions."]},
       {"heading":"Practical example and restrictions","paragraphs":["An overdraft is borrowed money that must be repaid, not a free ₹10,000 benefit. For example, using ₹3,000 of an approved overdraft creates a repayment obligation; ask the bank about interest and repayment terms. The official overview describes accident cover associated with eligible RuPay cards, with ₹1 lakh accident cover under the original scheme and enhanced cover of ₹2 lakh for eligible new accounts opened after 28 August 2018. Holding an account or card alone does not guarantee payment; confirm the applicable RuPay insurance and claim conditions."]},
       {"heading":"Application and documentation","paragraphs":["Visit a bank branch or authorised Bank Mitra and ask for current identity and address documentation requirements. Confirm account features, card terms and eligibility separately for insurance, pension and overdraft. PMJDY accounts can receive direct benefit transfers, but entitlement to each government benefit is determined separately."]},
       {
@@ -338,6 +341,7 @@ export const schemeDrafts: readonly SchemeDraft[] = [
     ],
     "sources": [
       {"title":"PMJDY official scheme details (accessed 24 November 2026)","url":"https://pmjdy.gov.in/scheme-detail.aspx"},
+      {"title":"Department of Financial Services PMJDY overview","url":"https://financialservices.gov.in/pradhan-mantri-jan-dhan-yojana-pmjdy"},
       {
         "title": "PMJDY official portal",
         "url": "https://pmjdy.gov.in/"
