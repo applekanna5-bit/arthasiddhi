@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CalculatorLayout } from "@/components/calculator/CalculatorLayout";
 import { HomeAffordabilityCalculator } from "@/components/calculator/HomeAffordabilityCalculator";
+import { getCalculator } from "@/lib/content/calculators";
 import { pageMetadata } from "@/lib/content/seo";
 
-export const metadata: Metadata = { ...pageMetadata({ title: "Home Affordability Calculator | ArthaSiddhi", description: "Estimate a home purchase budget based on household income, expenses, existing EMIs and down payment.", path: "/calculators/home-affordability" }), robots: { index: false, follow: true } };
+const calculator = getCalculator("home-affordability");
+export const metadata: Metadata = pageMetadata({ ...calculator.metadata, path: calculator.href });
 
 export default function HomeAffordabilityPage() {
-  return <CalculatorLayout title="Home Affordability Calculator" description="Estimate what you could borrow and spend on a home, based on your household budget.">
+  return <CalculatorLayout calculatorSlug="home-affordability" title="Home Affordability Calculator" description="Estimate what you could borrow and spend on a home, based on your household budget.">
     <HomeAffordabilityCalculator />
     <section className="mt-8 space-y-3">
       <h2 className="text-xl font-semibold">Continue planning</h2>
