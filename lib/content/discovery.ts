@@ -127,7 +127,7 @@ function resolveArticles(slugs: readonly ArticleSlug[]): Article[] {
 }
 
 export function getCalculatorGuideCuration(slug: CalculatorSlug, candidateArticles: readonly Article[] = articles) {
-  const curation = calculatorGuideCuration[slug];
+  const curation: CalculatorGuideCuration = calculatorGuideCuration[slug];
   const articleBySlug = new Map(candidateArticles.map((article) => [article.slug, article]));
   return { core: curation.core ? articleBySlug.get(curation.core) : undefined, supporting: curation.supporting.map((supportingSlug) => articleBySlug.get(supportingSlug)).filter((article): article is Article => Boolean(article)) };
 }
@@ -142,7 +142,7 @@ export function getDiscoveryRegistryIssues(candidateArticles: readonly Article[]
   const placements = new Map<ArticleSlug, number>();
 
   for (const slug of Object.keys(calculators) as CalculatorSlug[]) {
-    const curation = calculatorGuideCuration[slug];
+    const curation: CalculatorGuideCuration = calculatorGuideCuration[slug];
     if (!curation) { issues.push(`Missing calculator curation: ${slug}`); continue; }
     const core = curation.core ? articleBySlug.get(curation.core) : undefined;
     if (curation.core && !core) issues.push(`Unknown curated core for ${slug}: ${curation.core}`);
