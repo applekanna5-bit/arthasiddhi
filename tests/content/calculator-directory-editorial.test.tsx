@@ -22,7 +22,7 @@ describe("Premium calculator directory", () => {
       expect(html).toContain(escape(calculator.description));
     }
     expect(html.match(/Open calculator/g)).toHaveLength(18);
-    expect(html.match(/<a\b/g)).toHaveLength(22);
+    expect(html.match(/<a\b/g)).toHaveLength(23);
     expect(html).not.toMatch(/<button|<input|<select|aria-hidden="true"[^>]*class="directory-card/);
   });
 

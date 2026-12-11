@@ -36,7 +36,7 @@ describe("maintenance inventory and policy coverage", () => {
     expect(local).toHaveLength(0);
     expect(unresolved).toHaveLength(0);
     expect(Object.keys(ruleSetMaintenancePolicies).toSorted()).toEqual(Object.values(financialRuleSets).map(({ id }) => id).toSorted());
-    expect(new Set(buildSitemap().map(({ url }) => url)).size).toBe(113);
+    expect(new Set(buildSitemap().map(({ url }) => url)).size).toBe(114);
   });
 
   it("uses distinct valid review windows", () => {
