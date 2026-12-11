@@ -114,13 +114,14 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing. India Post's SB Order 14/2026 extends NSC and KVP services through the DAK MITRA application to all Gramin Dak Sevak branch post offices. Ask your branch about the available services and documentation."
         ]
       }
     ],
     "sources": [
       {"title":"Published scheme rules (2019, amended 2020)","url":"https://www.nsiindia.gov.in/writereaddata/SchemeRules/NationalSavingsCertificatesRule.pdf"},
       {"title":"National Savings Institute scheme overview","url":"https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=27"},
+      {"title":"India Post SB Order 14/2026 (official orders and notices index)","url":"https://www.indiapost.gov.in/documents/ordersandnotices"},
       {
         "title": "National Savings Institute official website",
         "url": "https://www.nsiindia.gov.in/"
@@ -151,13 +152,14 @@ export const schemeDrafts: readonly SchemeDraft[] = [
       {
         "heading": "How to proceed",
         "paragraphs": [
-          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing."
+          "Use the official information link to locate the current scheme rules and authorised application channel. Confirm documentation requirements and keep your account or purchase records. Confirm eligibility and the rate applicable to your account before depositing. India Post's SB Order 14/2026 extends NSC and KVP services through the DAK MITRA application to all Gramin Dak Sevak branch post offices. Ask your branch about the available services and documentation."
         ]
       }
     ],
     "sources": [
       {"title":"Published scheme rules (2019, amended 2020)","url":"https://www.nsiindia.gov.in/writereaddata/SchemeRules/KisanVikasPatra.pdf"},
       {"title":"National Savings Institute scheme overview","url":"https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=27"},
+      {"title":"India Post SB Order 14/2026 (official orders and notices index)","url":"https://www.indiapost.gov.in/documents/ordersandnotices"},
       {
         "title": "National Savings Institute official website",
         "url": "https://www.nsiindia.gov.in/"
