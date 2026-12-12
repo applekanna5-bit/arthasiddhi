@@ -74,7 +74,7 @@ describe("Home Loan search cluster", () => {
     expect(getPrimaryGuideForCalculator("home-loan")?.slug).toBe("home-loan-guide");
     expect(homeLoanGuides.filter(({ calculatorGuideRole }) => calculatorGuideRole === "supporting")).toHaveLength(4);
     expect(getSupportingGuidesForCalculator("home-loan").map(({ slug }) => slug)).toEqual(["home-loan-emi-calculation", "home-loan-tenure-comparison"]);
-    expect(calculatorGuideCuration["home-loan"].supporting).toEqual(["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts"]);
+    expect(calculatorGuideCuration["home-loan"].supporting).toEqual(["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts", "home-loan-prepayment"]);
   });
 
   it("keeps supporting relationships valid without self-links or duplicates", () => {

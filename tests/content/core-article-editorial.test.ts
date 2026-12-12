@@ -141,8 +141,10 @@ describe("core article editorial boundaries", () => {
     expect(articleText(compoundInterest)).toContain("The example shows how compounding works; it is not a forecast of investment returns.");
     expect(section(compoundInterest, "using-calculators").heading).toBe("How compounding applies to an FD or SIP");
     expect(articleText(tenure)).toContain("It does not forecast future rates or simulate a lender's reset decisions.");
-    expect(section(prepayment, "calculator-scope").heading).toBe("Start with the original loan schedule");
-    expect(articleText(prepayment)).toContain("The Home Loan EMI Calculator shows the original EMI, total interest and schedule for the amount, rate and tenure entered. It does not estimate the saving from a later part-prepayment.");
+    expect(section(prepayment, "calculator-scope").heading).toBe("Compare the two repayment approaches");
+    expect(articleText(prepayment)).toContain("Select Keep EMI, reduce tenure or Reduce EMI, retain remaining tenure.");
+    expect(articleText(prepayment)).toContain("The tenure-reduction option also accepts recurring monthly extra payments; the EMI-reduction option models a one-time payment only.");
+    expect(articleText(prepayment)).toContain("It excludes charges, taxes and lender-specific recalculation rules.");
     expect(changedText).not.toContain("The example is mathematics, not an investment forecast.");
     expect(changedText).not.toContain("Using the idea in a calculation");
     expect(changedText).not.toContain("The lender should not be assumed to apply one outcome in every case.");
