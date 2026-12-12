@@ -46,6 +46,29 @@ describe("loan prepayment analysis", () => {
     expect(result.revisedMonths).toBe(1);
     expect(result.totalExtra).toBe(result.schedule[0].extraPayment);
   });
+  it("recasts the EMI after a one-time payment without extending the term", () => {
+    const result = calculateLoanPrepayment(loan, {...none, oneTimeAmount: 100000, oneTimeMonth: 12, mode: "reduce-emi"});
+    expect(result.revisedMonths).toBe(240);
+    expect(result.revisedEmi).toBeLessThan(result.originalEmi);
+    expect(result.schedule[11].regularPayment).toBeCloseTo(result.originalEmi, 5);
+    expect(result.schedule[12].regularPayment).toBeCloseTo(result.revisedEmi, 5);
+    expect(result.interestSaved).toBeGreaterThan(0);
+    expect(result.schedule.reduce((sum,row) => sum + row.regularPayment + row.extraPayment,0)).toBeCloseTo(result.revisedTotalPayment,5);
+  });
+  it("recasts zero-interest loans exactly", () => {
+    const result = calculateLoanPrepayment({principal: 12000, annualInterestRate: 0, tenureMonths: 12}, {...none, oneTimeAmount: 3000, oneTimeMonth: 2, mode: "reduce-emi"});
+    expect(result.revisedEmi).toBe(700);
+    expect(result.revisedMonths).toBe(12);
+    expect(result.revisedTotalPayment).toBe(12000);
+  });
+  it("reports no remaining EMI when the loan is fully prepaid", () => {
+    const result = calculateLoanPrepayment(loan, {...none, oneTimeAmount: 10000000, mode: "reduce-emi"});
+    expect(result.revisedEmi).toBe(0);
+    expect(result.revisedMonths).toBe(1);
+  });
+  it("rejects recurring prepayments in the one-time recast model", () => {
+    expect(() => calculateLoanPrepayment(loan, {...none, monthlyExtra: 5000, mode: "reduce-emi"})).toThrow();
+  });
   it.each([{monthlyExtra: -1},{monthlyExtra: Infinity},{oneTimeMonth: 0},{oneTimeMonth: 241},{oneTimeMonth: 1.5},{oneTimeAmount: -1}])("rejects invalid prepayment %o", patch => {
     expect(() => calculateLoanPrepayment(loan,{...none,...patch})).toThrow();
   });
