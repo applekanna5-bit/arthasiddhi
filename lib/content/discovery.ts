@@ -8,7 +8,7 @@ export type CalculatorGuideCuration = {
 };
 
 export const calculatorGuideCuration = {
-  "home-loan": { core: "home-loan-guide", supporting: ["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts"] },
+  "home-loan": { core: "home-loan-guide", supporting: ["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts", "home-loan-prepayment"] },
   "home-affordability": { core: undefined, supporting: ["how-much-house-can-i-afford"] },
   "car-loan": { core: "car-loan-cost-guide", supporting: ["car-loan-down-payment-and-loan-amount", "car-loan-on-road-price-vs-loan-amount"] },
   "personal-loan": { core: "personal-loan-emi-explained", supporting: ["personal-loan-tenure-comparison", "personal-loan-calculator-vs-lender-quote"] },
