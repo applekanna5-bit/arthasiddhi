@@ -6,7 +6,7 @@ import { calculatorGuideCuration, getCalculatorGuideCuration, getDiscoveryRegist
 describe("explicit calculator guide curation", () => {
   it("explicitly represents every calculator", () => {
     expect(Object.keys(calculatorGuideCuration)).toEqual(Object.keys(calculators));
-    expect(Object.keys(calculatorGuideCuration)).toHaveLength(17);
+    expect(Object.keys(calculatorGuideCuration)).toHaveLength(18);
   });
 
   it("resolves every curated entry and preserves declared order", () => {
@@ -20,20 +20,22 @@ describe("explicit calculator guide curation", () => {
   });
 
   it("keeps the approved visible card sets stable", () => {
-    expect(calculatorGuideCuration["home-loan"].supporting).toEqual(["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts"]);
+    expect(calculatorGuideCuration["home-loan"].supporting).toEqual(["home-loan-emi-calculation", "home-loan-tenure-comparison", "when-home-loan-emi-starts", "home-loan-prepayment"]);
+    expect(calculatorGuideCuration["home-affordability"].supporting).toEqual(["how-much-house-can-i-afford"]);
     expect(calculatorGuideCuration.sip.supporting).toEqual(["sip-return-calculation", "sip-projection-assumptions"]);
     expect(calculatorGuideCuration.lumpsum.supporting).toEqual(["lumpsum-projection-assumptions"]);
   });
 
   it("does not derive cards from article registry order or priority", () => {
     const syntheticArticles = [
-      ...articles,
-      { ...articles.find((article) => article.slug === "home-loan-prepayment")!, calculatorDiscoveryPriority: 10_000 },
+      ...articles.toReversed(),
+      { ...articles.find((article) => article.slug === "home-loan-emi-calculation")!, calculatorDiscoveryPriority: 10_000 },
     ];
     expect(getCalculatorGuideCuration("home-loan", syntheticArticles).supporting.map((article) => article.slug)).toEqual([
       "home-loan-emi-calculation",
       "home-loan-tenure-comparison",
       "when-home-loan-emi-starts",
+      "home-loan-prepayment",
     ]);
     expect(syntheticArticles.at(-1)?.calculatorDiscoveryPriority).toBe(10_000);
   });

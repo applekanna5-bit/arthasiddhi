@@ -27,7 +27,7 @@ describe("maintenance inventory and policy coverage", () => {
     const ruleSensitive = articles.filter(({ maintenance }) => maintenance.kind === "rule-sensitive");
     const local = ruleSensitive.filter(({ maintenance }) => maintenance.kind === "rule-sensitive" && !maintenance.ruleSetId);
     const unresolved = ruleSensitive.filter(({ maintenance }) => maintenance.kind === "rule-sensitive" && maintenance.ruleSetId && !Object.values(financialRuleSets).some(({ id }) => id === maintenance.ruleSetId));
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     expect(articles).toHaveLength(80);
     expect(publishedCategories).toHaveLength(6);
     expect(evergreen).toHaveLength(61);
@@ -36,7 +36,7 @@ describe("maintenance inventory and policy coverage", () => {
     expect(local).toHaveLength(0);
     expect(unresolved).toHaveLength(0);
     expect(Object.keys(ruleSetMaintenancePolicies).toSorted()).toEqual(Object.values(financialRuleSets).map(({ id }) => id).toSorted());
-    expect(new Set(buildSitemap().map(({ url }) => url)).size).toBe(113);
+    expect(new Set(buildSitemap().map(({ url }) => url)).size).toBe(114);
   });
 
   it("uses distinct valid review windows", () => {

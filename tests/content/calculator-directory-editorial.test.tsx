@@ -13,16 +13,16 @@ const html = renderToStaticMarkup(<CalculatorsPage />);
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("'", "&#x27;");
 
 describe("Premium calculator directory", () => {
-  it("renders exactly 17 unique card links in existing category and calculator order", () => {
+  it("renders exactly 18 unique card links in existing category and calculator order", () => {
     const hrefs = [...html.matchAll(/href="(\/calculators\/[^"/]+)"/g)].map((match) => match[1]);
     expect(hrefs).toEqual(calculatorCategories.flatMap((category) => getCalculatorsByCategory(category).map(({ href }) => href)));
-    expect(new Set(hrefs).size).toBe(17);
+    expect(new Set(hrefs).size).toBe(18);
     for (const calculator of Object.values(calculators)) {
       expect(html).toContain(escape(calculator.name));
       expect(html).toContain(escape(calculator.description));
     }
-    expect(html.match(/Open calculator/g)).toHaveLength(17);
-    expect(html.match(/<a\b/g)).toHaveLength(22);
+    expect(html.match(/Open calculator/g)).toHaveLength(18);
+    expect(html.match(/<a\b/g)).toHaveLength(23);
     expect(html).not.toMatch(/<button|<input|<select|aria-hidden="true"[^>]*class="directory-card/);
   });
 
@@ -42,18 +42,18 @@ describe("Premium calculator directory", () => {
     ]) expect(html).toContain(text);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     expect(html.match(/<h2\b/g)).toHaveLength(5);
-    expect(html.match(/<h3\b/g)).toHaveLength(17);
+    expect(html.match(/<h3\b/g)).toHaveLength(18);
   });
 
   it("preserves metadata and canonical exactly", () => {
     expect(metadata.title).toBe("Indian Financial Calculators | ArthaSiddhi");
-    expect(metadata.description).toBe("Seventeen calculators for loan EMIs, investments, savings, income tax, GST, EPF, NPS, gratuity and inflation.");
+    expect(metadata.description).toBe("Calculators for home affordability, loan EMIs, investments, savings, income tax, GST, EPF, NPS, gratuity and inflation.");
     expect(metadata.alternates?.canonical).toBe("https://arthasiddhi.com/calculators");
   });
 
   it("provides distinct, decorative SVG coverage without a fallback for unknown slugs", () => {
     const icons = Object.keys(calculators).map((slug) => renderToStaticMarkup(<CalculatorDirectoryIcon slug={slug as CalculatorSlug} />));
-    expect(new Set(icons).size).toBe(17);
+    expect(new Set(icons).size).toBe(18);
     for (const icon of icons) {
       expect(icon).toContain('aria-hidden="true" focusable="false"');
       expect(icon).toContain('width="52" height="52"');

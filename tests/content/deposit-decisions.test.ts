@@ -28,10 +28,10 @@ describe("bank deposit decision and insurance owners", () => {
     expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("banking")).toHaveLength(15);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of slugs) expect(urls.filter((url) => url === absoluteUrl(`/learn/banking/${slug}`))).toHaveLength(1);
   });
   it("keeps both owners outside primary calculator and frozen analytics contracts", () => {

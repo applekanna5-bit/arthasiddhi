@@ -252,8 +252,8 @@ describe("FD cluster search-intent and SEO protection", () => {
 
   it("keeps all three article routes in the expanded unique sitemap", () => {
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of fdSupportingSlugs) expect(urls).toContain(absoluteUrl(getArticlePath(fdArticle(slug))));
   });
 });
