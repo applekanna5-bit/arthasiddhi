@@ -17,7 +17,7 @@ export const epfArticles = [
     description: "Understand employee EPF, the employer EPF and EPS allocation, projected balance growth, and why a calculator differs from EPFO accounting.",
     category: "retirement",
     publishedAt: "2026-08-22",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-16",
     readingTime: "8 min read",
     maintenance: { kind: "rule-sensitive", ruleSetId: "epf-schemes-contributions-2026-08" },
     primaryCalculator: "epf",
@@ -29,7 +29,7 @@ export const epfArticles = [
         id: "what-epf-is",
         heading: "EPF combines member savings with an employer-side allocation",
         paragraphs: [
-          "EPF helps eligible employees build savings through workplace contributions. The Employees' Provident Funds Scheme, 1952 provides a workplace provident-fund framework administered by EPFO. Contributions depend on the applicable wage, rate, membership and employment context; the balance is not produced by one universal payroll pattern.",
+          "EPF helps eligible employees build savings through workplace contributions. The Employees’ Provident Funds Scheme, 2026 provides a workplace provident-fund framework administered by EPFO. Contributions depend on the applicable wage, rate, membership and employment context; the balance is not produced by one universal payroll pattern.",
           "The ArthaSiddhi calculator accepts a monthly EPF wage, separate employee and employer rates, an opening balance, an EPS-diversion assumption, an entered annual interest rate and a whole-year duration. It is a simplified projection rather than an EPFO payroll or passbook engine.",
         ],
       },
@@ -93,7 +93,7 @@ export const epfArticles = [
     description: "How the calculator separates employee EPF, total employer contribution, employer EPF and an optional ceiling-based EPS diversion.",
     category: "retirement",
     publishedAt: "2026-08-22",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-16",
     readingTime: "8 min read",
     maintenance: { kind: "rule-sensitive", ruleSetId: "epf-schemes-contributions-2026-08" },
     primaryCalculator: "epf",
@@ -114,7 +114,7 @@ export const epfArticles = [
         id: "standard-allocation",
         heading: "The standard example separates EPF accumulation from EPS diversion",
         paragraphs: [
-          "With EPS diversion included, the candidate is 8.33% of the lower of entered wage and the configured ₹15,000 EPS ceiling. The engine caps that candidate at the total employer contribution available, then allocates the remainder to employer EPF. This guarantees that employer EPF plus EPS equals the modeled employer total.",
+          "With EPS diversion included, the candidate is 8.33% of the lower of entered wage and the configured ₹25,000 ordinary EPS ceiling effective 17 September 2026, rounded to the nearest rupee with half a rupee rounded up. The engine caps that candidate at the total employer contribution available, then allocates the remainder to employer EPF. This guarantees that employer EPF plus EPS equals the modeled employer total.",
           "The familiar 3.67% shorthand is not a universal employer EPF result. Rates, wage context, EPS application and rounding can change the actual allocation.",
         ],
         table: {
@@ -125,9 +125,9 @@ export const epfArticles = [
       },
       {
         id: "ceiling-example",
-        heading: "A wage above ₹15,000 does not increase the modeled EPS candidate",
+        heading: "A wage above ₹25,000 does not increase the modeled EPS candidate",
         paragraphs: [
-          "In this controlled example, the entered wage is ₹30,000 but the EPS candidate continues to use the configured ₹15,000 ceiling. Employee and total employer contributions use the full entered EPF wage because the calculator treats it as the wage selected for projection.",
+          "In this controlled example, the entered wage is ₹30,000 but the EPS candidate uses the configured ₹25,000 ceiling. Employee and total employer contributions use the full entered EPF wage because the calculator treats it as the wage selected for projection.",
           "That input does not establish permission or obligation to contribute on higher wages. The ordinary higher-wage framework includes a joint-request process and employer-specific circumstances that the calculator does not decide.",
         ],
         table: {
@@ -162,7 +162,7 @@ export const epfArticles = [
         id: "actual-payroll",
         heading: "Actual payroll allocation requires statutory and employment context",
         paragraphs: [
-          "The calculator does not determine EPF or EPS membership, qualifying reduced-rate eligibility, higher-wage approvals, exempt-establishment treatment or statutory payroll rounding.",
+          "The calculator assumes ordinary forward-looking contributions after 17 September 2026. It does not reconstruct historical or split-month payroll, determine membership, qualifying reduced-rate eligibility, higher-pension approvals, exempt-establishment treatment or reproduce all payroll rounding.",
           "For International Workers, the Karnataka High Court invalidated the special provisions while the Delhi High Court upheld the framework; Supreme Court proceedings remain pending, and no final nationwide determination was located as of 28 August 2026. Social Security Agreement and detached-worker circumstances may also matter, so the calculator does not determine statutory International Worker contribution liability.",
           [
             { text: "For the wider model boundary, read " },
@@ -184,7 +184,7 @@ export const epfArticles = [
     description: "Understand the constant-rate monthly projection convention and why payroll timing, EPFO interest crediting and account events can produce different balances.",
     category: "retirement",
     publishedAt: "2026-08-22",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-16",
     readingTime: "7 min read",
     maintenance: { kind: "evergreen" },
     primaryCalculator: "epf",
@@ -214,7 +214,7 @@ export const epfArticles = [
         heading: "Payroll and passbook records contain timing and rounding the model omits",
         list: [
           "Actual contribution dates and passbook posting can differ from beginning-of-month modeling.",
-          "Statutory contribution rounding is not reproduced; the engine retains floating-point precision and the UI formats currency to two decimals.",
+          "The ordinary EPS candidate is rounded to the nearest rupee. Other contribution and balance calculations retain floating-point precision; the model does not reproduce all statutory payroll rounding.",
           "Employer-specific payroll treatment and corrections are not modeled.",
           "EPS allocation depends on statutory context; the toggle is only a projection assumption.",
           "Higher-wage arrangements and exempt establishments are outside scope. International Worker coverage and wage-base treatment are also outside scope: the Karnataka High Court invalidated the special provisions, the Delhi High Court upheld the framework, Supreme Court proceedings remain pending, and Social Security Agreement or detached-worker circumstances may affect the position.",
