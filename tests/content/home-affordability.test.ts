@@ -22,7 +22,7 @@ describe("Home affordability planning article", () => {
     expect(getArticleRegistryIssues()).toEqual([]);
     expect(article.title).toBe("How Much House Can I Afford?");
     expect(article.publishedAt).toBe("2026-09-30");
-    expect(article.updatedAt).toBe("2026-11-24");
+    expect(article.updatedAt).toBe("2026-12-11");
     expect(article.description.length).toBeGreaterThan(50);
     expect(article.readingTime).toMatch(/^\d+ min read$/);
     for (const date of [article.publishedAt, article.updatedAt]) {
@@ -46,7 +46,7 @@ describe("Home affordability planning article", () => {
   it("keeps the calculator secondary and every destination within the existing journey", () => {
     expect(article.primaryCalculator).toBeNull();
     expect(article.calculatorGuideRole).toBeNull();
-    expect(article.relatedCalculators).toEqual(["home-loan"]);
+    expect(article.relatedCalculators).toEqual(["home-affordability", "home-loan"]);
     const owners = ["home-loan-guide", "home-loan-tenure-comparison", "home-loan-emi-calculation", "when-home-loan-emi-starts"];
     expect(article.relatedArticles).toEqual(owners);
     expect(links.filter(({ kind }) => kind === "article").map(({ slug }) => slug)).toEqual(["emergency-fund-before-home-loan", "home-buying-costs-beyond-property-price", "home-loan-down-payment", ...owners]);
@@ -57,7 +57,7 @@ describe("Home affordability planning article", () => {
     }
     // An exhaustive destination allowlist excludes unpublished planning pages.
     expect(JSON.stringify(article)).not.toMatch(/\/learn\//);
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     expect(Object.keys(calculators)).not.toContain(slug);
     const ids = article.sections.map(({ id }) => id);
     expect(ids.indexOf("test-loan-scenarios")).toBeGreaterThan(ids.indexOf("stress-test"));

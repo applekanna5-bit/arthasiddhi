@@ -168,3 +168,13 @@ body {
     outline-color: Highlight;
   }
 }
+
+/* Keep in-page destinations clear of the responsive sticky header. */
+html {
+  scroll-padding-top: 9rem;
+}
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}

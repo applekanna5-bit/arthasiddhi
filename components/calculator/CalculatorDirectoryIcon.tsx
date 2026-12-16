@@ -3,6 +3,7 @@ import type { CalculatorSlug } from "../../lib/content/calculators";
 
 const artwork = {
   "home-loan": { main: "M8 23 24 9 40 23M12 21v19h24V21M20 40V28h8v12", accent: "M30 12v-2h6v8" },
+  "home-affordability": { main: "M8 23 24 9 40 23M12 21v19h24V21M19 40V28h10v12", accent: "M30 29h9M34.5 25v8" },
   "car-loan": { main: "M9 25l4-12h22l4 12v12H9ZM10 25h28M15 37v4M33 37v4", accent: "M14 30h5M29 30h5" },
   "personal-loan": { main: "M13 7h16l8 8v26H13ZM29 7v9h8M19 23h12M19 29h8", accent: "M19 35h5" },
   sip: { main: "M12 15a14 14 0 0 1 25 2M36 33a14 14 0 0 1-25-2M12 8v8h8M36 40v-8h-8", accent: "M24 19v10M19 24h10" },

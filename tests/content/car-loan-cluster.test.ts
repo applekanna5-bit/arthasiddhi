@@ -167,10 +167,10 @@ describe("Car Loan SEO, schema and sitemap", () => {
     expect(descriptions.size).toBe(3);
   });
 
-  it("keeps each Car Loan route once in the unique 113-URL sitemap", () => {
+  it("keeps each Car Loan route once in the unique 114-URL sitemap", () => {
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of carLoanSlugs) expect(urls.filter((url) => url === absoluteUrl(getArticlePath(carLoanArticle(slug))))).toHaveLength(1);
     expect(urls.filter((url) => url === absoluteUrl("/learn/loans"))).toHaveLength(1);
   });

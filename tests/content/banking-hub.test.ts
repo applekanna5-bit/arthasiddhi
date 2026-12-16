@@ -62,10 +62,10 @@ describe("Banking decision and lifecycle hub", () => {
     expect(articles).toHaveLength(80);
     expect(getArticlesByCategory("banking")).toHaveLength(15);
     expect(getArticlesByCategory("personal-finance")).toHaveLength(10);
-    expect(Object.keys(calculators)).toHaveLength(17);
+    expect(Object.keys(calculators)).toHaveLength(18);
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of [...membership.flat(), "fd-vs-rd"]) expect(urls.filter((url) => url === `https://arthasiddhi.com/learn/banking/${slug}`)).toHaveLength(1);
   });
 });

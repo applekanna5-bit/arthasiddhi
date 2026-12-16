@@ -61,6 +61,14 @@ export function ArticleLayout({ article }: { article: Article }) {
               <ArticleReferences references={getArticleReferences(article)} />
               <RelatedCalculators calculators={getRelatedCalculators(article.relatedCalculators)} bankingArticleSlug={bankingArticleSlug} />
               <RelatedArticles articles={getRelatedArticles(article)} />
+              <nav aria-label="Continue learning by goal" className="rounded-xl border border-slate-200 bg-white p-5">
+                <h2 className="text-lg font-semibold text-slate-950">Continue learning</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">Explore more guides in {category}, or choose a guided learning path for your next financial decision.</p>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-emerald-700">
+                  <Link href={`/learn/${article.category}`} className="inline-flex min-h-11 items-center underline underline-offset-4 focus:outline-none focus:ring-3 focus:ring-emerald-100">Browse {category} guides</Link>
+                  <Link href="/learn#journeys-heading" className="inline-flex min-h-11 items-center underline underline-offset-4 focus:outline-none focus:ring-3 focus:ring-emerald-100">Choose a learning path</Link>
+                </div>
+              </nav>
               <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Learn", href: "/learn" }, { label: category, href: `/learn/${article.category}` }, { label: article.title }]} />
             </div>
           </div>

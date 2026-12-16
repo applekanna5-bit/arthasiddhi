@@ -62,11 +62,11 @@ describe("truthful organization article attribution", () => {
     }
   });
 
-  it("preserves article routes, discovery, and the unique 113-URL sitemap", () => {
+  it("preserves article routes, discovery, and the unique 114-URL sitemap", () => {
     expect(new Set(articles.map(getArticlePath)).size).toBe(80);
     expect(getDiscoveryRegistryIssues()).toEqual([]);
     const sitemapUrls = buildSitemap().map(({ url }) => url);
-    expect(sitemapUrls).toHaveLength(113);
-    expect(new Set(sitemapUrls).size).toBe(113);
+    expect(sitemapUrls).toHaveLength(114);
+    expect(new Set(sitemapUrls).size).toBe(114);
   });
 });

@@ -128,10 +128,10 @@ describe("SWP relationships, editorial boundaries and SEO", () => {
     }
   });
 
-  it("keeps exactly three SWP URLs in the unique 113-URL sitemap", () => {
+  it("keeps exactly three SWP URLs in the unique 114-URL sitemap", () => {
     const urls = buildSitemap().map(({ url }) => url);
-    expect(urls).toHaveLength(113);
-    expect(new Set(urls).size).toBe(113);
+    expect(urls).toHaveLength(114);
+    expect(new Set(urls).size).toBe(114);
     for (const slug of slugs) expect(urls.filter((url) => url === absoluteUrl(`/learn/investments/${slug}`))).toHaveLength(1);
     expect(urls.filter((url) => url === absoluteUrl("/learn/investments"))).toHaveLength(1);
   });
