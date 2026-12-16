@@ -1,0 +1,57 @@
+name: Generate security lockfile (temporary)
+on:
+  push:
+    branches: [review/security-20261216]
+    paths: [.github/workflows/security-lockfile-temporary.yml]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve targeted security updates
+        shell: bash
+        run: |
+          cp package-lock.json /tmp/arthasiddhi-original-lock.json
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const p = JSON.parse(fs.readFileSync('package.json','utf8'));
+          p.dependencies.next = '16.5.2';
+          p.devDependencies['eslint-config-next'] = '16.5.2';
+          p.overrides.vite = '8.3.7';
+          p.overrides['semver@6'] = '6.3.2';
+          p.overrides['semver@7'] = '7.8.6';
+          fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\n');
+          NODE
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const p = JSON.parse(fs.readFileSync('package.json','utf8'));
+          const l = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const old = JSON.parse(fs.readFileSync('/tmp/arthasiddhi-original-lock.json','utf8'));
+          const expected = {next:'16.5.2','eslint-config-next':'16.5.2',vite:'8.3.7'};
+          for (const [path,entry] of Object.entries(l.packages)) {
+            const name = path.split('/node_modules/').pop().replace(/^node_modules\//,'');
+            if (expected[name] && entry.version !== expected[name]) throw Error(path+' '+entry.version);
+            if(name==='semver' && ((entry.version.startsWith('6.')&&entry.version!=='6.3.2')||(entry.version.startsWith('7.')&&entry.version!=='7.8.6'))) throw Error(path+' '+entry.version);
+          }
+          console.log('SECURITY_MANIFEST:'+JSON.stringify(p));
+          for (const [k,v] of Object.entries(l.packages)) if(JSON.stringify(old.packages[k])!==JSON.stringify(v)) console.log('SECURITY_LOCK_SET:'+JSON.stringify([k,v]));
+          for (const k of Object.keys(old.packages)) if(!(k in l.packages)) console.log('SECURITY_LOCK_DELETE:'+JSON.stringify(k));
+          console.log('SECURITY_LOCK_DONE:'+Object.keys(l.packages).length);
+          NODE
+      - name: Preserve npm-generated files
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-dependency-files
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 1
