@@ -112,21 +112,21 @@ export type EpfRules = {
 };
 export const epfRuleSet: FinancialRuleSet<EpfRules> = {
   id: "epf-schemes-contributions-2026-08",
-  label: "EPF Scheme, 1952 and EPS, 1995 contribution context",
-  effectivePeriod: "EPF/EPS calculation assumptions reviewed 28 August 2026; November 2026 Ministry FAQ reports a revised PF wage ceiling of ₹25,000, whose application to EPS allocation remains under review",
+  label: "EPF and EPS ordinary contribution projection — 2026 scheme context",
+  effectivePeriod: "Ordinary forward-looking EPS allocation uses the ₹25,000 ceiling effective 17 September 2026; contribution ceiling and EPS rounding reviewed 16 December 2026. Other assumptions retain their earlier verification context.",
   periodLabels: [
     { label: "Government-approved EPF interest", value: "8.25% for FY 2024–25" },
     { label: "FY 2025–26 status", value: "CBT recommended 8.25%; Government notification not located as of verification" },
   ],
   lastVerified: "2026-08-28",
   rules: {
-    schemeIdentity: "Employees' Provident Funds Scheme, 1952",
-    pensionSchemeIdentity: "Employees' Pension Scheme, 1995",
+    schemeIdentity: "Employees’ Provident Funds Scheme, 2026 (ordinary projection; historical provisions excluded)",
+    pensionSchemeIdentity: "Employees’ Pension Scheme, 2026",
     standardEmployeeRate: 12,
     standardEmployerRate: 12,
     qualifyingReducedRate: 10,
     epsDiversionRate: 8.33,
-    epsWageCeiling: 15_000,
+    epsWageCeiling: 25_000,
     higherWageContributionRequiresJointRequest: true,
     employerNeedNotMatchVoluntaryExcess: true,
     internationalWorkerLegalStatus: "judicially-contested",
@@ -138,7 +138,9 @@ export const epfRuleSet: FinancialRuleSet<EpfRules> = {
     recommendedInterestStatus: "cbt-recommendation-pending-government-notification",
   },
   sources: [
-    { title: "Ministry of Labour November 2026 FAQ — states PF wage ceiling revised to ₹25,000 by notification dated 17 September 2026; notification and EPS application require separate verification", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf", sourceType: "official", accessedAt: "2026-11-21" },
+    { title: "Employees’ Pension Scheme, 2026 — EPFO training institute scheme index", authority: "EPFO training institute", reference: "https://pdunass.epfo.gov.in/research.html", sourceType: "official", accessedAt: "2026-12-16" },
+    { title: "EPFO clarification on revised ordinary employer EPS contribution", authority: "Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&lang=1&reg=3", sourceType: "official", accessedAt: "2026-12-16", effectiveFrom: "2026-09-17" },
+    { title: "Ministry of Labour November 2026 FAQ — revised PF wage ceiling effective 17 September 2026", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf", sourceType: "official", accessedAt: "2026-11-21" },
     { title: "Employees' Provident Fund Scheme — 12% contribution and ₹15,000 wage context", authority: "Ministry of Labour & Employment, Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1944361&lang=2&reg=48", sourceType: "official", accessedAt: "2026-08-28" },
     { title: "Employees' Pension Scheme — 8.33% employer allocation and ₹15,000 context", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2025/06/234a069a1beae3e3f9c3e8cc9ea69b1a.pdf", sourceType: "official", accessedAt: "2026-08-28" },
     { title: "Delhi High Court judgment on EPF Scheme paragraph 83 and ordinary contribution provisions", authority: "High Court of Delhi", reference: "https://delhihighcourt.nic.in/app/showFileJudgment/68304112025CW29412012_155558.pdf", sourceType: "official", accessedAt: "2026-08-28" },
