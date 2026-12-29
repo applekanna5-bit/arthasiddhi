@@ -6,7 +6,7 @@ import type { FinancialRuleSet, FinancialRuleSource } from "../financial-rules/t
 
 export type MaintenanceStatus = "current" | "review-due" | "review-overdue" | "period-review-required";
 export type MaintenancePriority = "P0" | "P1" | "P2" | "P3";
-export type MaintenanceReasonCode = "verified-age" | "overdue-age" | "financial-year-rollover" | "pending-notification";
+export type MaintenanceReasonCode = "verified-age" | "overdue-age" | "financial-year-rollover" | "pending-notification" | "pending-source-confirmation";
 export type SourceAdvisoryCode = "missing-source-access-date";
 export type MaintenanceEventHint = "finance-act-cycle" | "financial-year-rollover" | "annual-interest-notification" | "scheme-amendment" | "rate-or-structure-amendment" | "regulation-amendment" | "statutory-amendment";
 export type IncomeTaxIntendedUse = "current-calculation" | "filing-period" | "historical";
@@ -212,6 +212,14 @@ export function getRuleSetMaintenanceStatus(
     reasons.push({
       code: "pending-notification",
       message: "The rule set records an annual-interest recommendation pending Government notification at its last verification.",
+    });
+  }
+
+  if ("recommendedInterestStatus" in (ruleSet.rules as object)
+    && (ruleSet.rules as { recommendedInterestStatus?: string }).recommendedInterestStatus === "approval-reported-direct-circular-pending") {
+    reasons.push({
+      code: "pending-source-confirmation",
+      message: "FY 2025–26 interest approval has been reported and the current approved rate is corroborated by official EPFO material; the directly hosted year-specific circular still needs confirmation.",
     });
   }
 

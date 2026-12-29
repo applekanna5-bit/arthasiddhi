@@ -108,15 +108,15 @@ export type EpfRules = {
   approvedInterestRate: number;
   recommendedInterestPeriod: string;
   recommendedInterestRate: number;
-  recommendedInterestStatus: "cbt-recommendation-pending-government-notification";
+  recommendedInterestStatus: "approval-reported-direct-circular-pending";
 };
 export const epfRuleSet: FinancialRuleSet<EpfRules> = {
   id: "epf-schemes-contributions-2026-08",
   label: "EPF and EPS ordinary contribution projection — 2026 scheme context",
-  effectivePeriod: "Ordinary forward-looking EPS allocation uses the ₹25,000 ceiling effective 17 September 2026; contribution ceiling and EPS rounding reviewed 16 December 2026. Other assumptions retain their earlier verification context.",
+  effectivePeriod: "Ordinary forward-looking EPS allocation uses the ₹25,000 ceiling effective 17 September 2026; contribution ceiling and EPS rounding verified against official scheme and Gazette texts on 29 December 2026. Other assumptions retain their earlier verification context.",
   periodLabels: [
-    { label: "Government-approved EPF interest", value: "8.25% for FY 2024–25" },
-    { label: "FY 2025–26 status", value: "CBT recommended 8.25%; Government notification not located as of verification" },
+    { label: "Earlier government-approved EPF interest", value: "8.25% for FY 2024–25" },
+    { label: "FY 2025–26 status", value: "8.25% approval reported for FY 2025–26; EPFO’s 2026 State Profile confirms the current approved rate. Direct year-specific EPFO circular not yet retrieved; the projection rate remains illustrative." },
   ],
   lastVerified: "2026-08-28",
   rules: {
@@ -135,9 +135,15 @@ export const epfRuleSet: FinancialRuleSet<EpfRules> = {
     approvedInterestRate: 8.25,
     recommendedInterestPeriod: "FY 2025–26",
     recommendedInterestRate: 8.25,
-    recommendedInterestStatus: "cbt-recommendation-pending-government-notification",
+    recommendedInterestStatus: "approval-reported-direct-circular-pending",
   },
   sources: [
+    { title: "Employees’ Pension Scheme, 2026 — G.S.R. 527(E), paragraphs 4 and 7", authority: "EPFO training institute", reference: "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/labour-codes/schemes-2026/eps-scheme-2026.pdf", sourceType: "official", accessedAt: "2026-12-29", effectiveFrom: "2026-06-29" },
+    { title: "Employees’ Provident Funds Scheme, 2026 — G.S.R. 525(E), paragraph 42", authority: "EPFO training institute", reference: "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/labour-codes/schemes-2026/epf-scheme-2026.pdf", sourceType: "official", accessedAt: "2026-12-29", effectiveFrom: "2026-06-29" },
+    { title: "Official Gazette S.O. 5109(E) — revised Chapter III wage ceiling", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2026/09/2b0f1dbbd3769fc388416186ec145328.pdf", sourceType: "official", accessedAt: "2026-12-29", effectiveFrom: "2026-09-17" },
+    { title: "EPFO State Profile 2026 — current approved EPF interest and ordinary EPS contribution context", authority: "Employees’ Provident Fund Organisation", reference: "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/key-documents/state-profile-2026.pdf#page=12", sourceType: "official", accessedAt: "2026-12-29" },
+    { title: "EPFO clarification on the current approved interest rate and the revised wage ceiling", authority: "Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311968&lang=2&reg=48", sourceType: "official", accessedAt: "2026-12-29" },
+    { title: "Additional labour-code FAQs, 22 December 2026 — revised wage ceiling, contribution and membership context", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2026/12/c04cb2d8b2c5c0cf867ffa37f23f7f43.pdf", sourceType: "official", accessedAt: "2026-12-29" },
     { title: "Employees’ Pension Scheme, 2026 — EPFO training institute scheme index", authority: "EPFO training institute", reference: "https://pdunass.epfo.gov.in/research.html", sourceType: "official", accessedAt: "2026-12-16" },
     { title: "EPFO clarification on revised ordinary employer EPS contribution", authority: "Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111&lang=1&reg=3", sourceType: "official", accessedAt: "2026-12-16", effectiveFrom: "2026-09-17" },
     { title: "Ministry of Labour November 2026 FAQ — revised PF wage ceiling effective 17 September 2026", authority: "Ministry of Labour & Employment", reference: "https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf", sourceType: "official", accessedAt: "2026-11-21" },
