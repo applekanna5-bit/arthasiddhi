@@ -18,10 +18,22 @@ export function HomeAffordabilityCalculator() {
   const [values, setValues] = useState(() => Object.fromEntries(fields.map(field => [field.key, field.initial])) as Record<keyof HomeAffordabilityInputs, string>);
   let result: ReturnType<typeof calculateHomeAffordability> | undefined;
   let error: string | undefined;
+  let invalidField: keyof HomeAffordabilityInputs | undefined;
   try {
     const input = Object.fromEntries(fields.map(field => {
       const value = Number(values[field.key]);
-      if (!values[field.key].trim() || !Number.isFinite(value) || value < 0 || value > field.max) throw new Error("Check " + field.label + ".");
+      if (!values[field.key].trim() || !Number.isFinite(value) || value < 0 || value > field.max) {
+        invalidField = field.key;
+        throw new Error("Check " + field.label + ".");
+      }
+      if (field.key === "monthlyIncome" && value === 0) {
+        invalidField = field.key;
+        throw new Error("Enter monthly take-home income above zero.");
+      }
+      if (field.key === "tenureYears" && (value === 0 || !Number.isInteger(value * 12))) {
+        invalidField = field.key;
+        throw new Error("Enter a positive loan tenure in years that equals a whole number of months.");
+      }
       return [field.key, value];
     })) as unknown as HomeAffordabilityInputs;
     result = calculateHomeAffordability(input);
@@ -29,8 +41,8 @@ export function HomeAffordabilityCalculator() {
   return <div className="grid gap-6 lg:grid-cols-2">
     <section aria-labelledby="affordability-inputs" className="rounded-2xl border border-[var(--as-border-subtle)] bg-[var(--as-surface-card)] p-5 sm:p-6">
       <h2 id="affordability-inputs" className="text-lg font-semibold">Your household budget</h2>
-      <div className="mt-5 space-y-5">{fields.map(field => <CalculatorInput key={field.key} id={field.key} label={field.label} value={values[field.key]} onChange={value => setValues(current => ({...current, [field.key]: value}))} min={0} max={field.max} step={field.step} prefix={"prefix" in field ? field.prefix : undefined} hint={field.hint} />)}</div>
-      {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
+      <div className="mt-5 space-y-5">{fields.map(field => <CalculatorInput key={field.key} id={field.key} label={field.label} value={values[field.key]} onChange={value => setValues(current => ({...current, [field.key]: value}))} min={0} max={field.max} step={field.step} prefix={"prefix" in field ? field.prefix : undefined} hint={field.hint} error={invalidField === field.key} errorId="affordability-input-error" />)}</div>
+      {error && <p role="alert" id="affordability-input-error" className="mt-4 text-sm text-red-700">{error}</p>}
     </section>
     <section aria-labelledby="affordability-results" className="h-fit rounded-2xl border border-[var(--as-border-subtle)] bg-[var(--as-surface-card)] p-5 sm:p-6">
       <h2 id="affordability-results" className="text-lg font-semibold">Estimated home purchase budget</h2>
