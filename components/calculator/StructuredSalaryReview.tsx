@@ -8,7 +8,7 @@ const fields = [
 type Field = typeof fields[number][0];
 const groups: {title:string;description:string;keys:Field[]}[] = [
  {title:"Salary and exemptions",description:"Enter annual cash earnings and eligible salary exemptions. Include HRA only once. Enter professional tax actually paid; include payroll professional tax in non-tax payroll deductions only once when estimating take-home.",keys:["salary","exempt","professionalTax"]},
- {title:"Savings and investments",description:"Enter eligible annual payments, not the maximum deduction limit.",keys:["epf","ppf","elss","life","principal"]},
+ {title:"Savings and investments",description:"Enter eligible annual amounts only. Check that the provident fund or ELSS qualifies, apply policy-specific premium limits, and include only qualifying housing principal. These payments share a ₹1,50,000 limit with eligible shared-limit NPS contributions under the old regime.",keys:["epf","ppf","elss","life","principal"]},
  {title:"Home loan interest",description:"Only eligible interest on a self-occupied home. Principal belongs in savings above.",keys:["interest"]},
  {title:"National Pension System (NPS)",description:"Use the eligible salary base, not total CTC. Keep employee and employer contributions separate.",keys:["npsSalary","ownNps","employerNps"]},
  {title:"Health insurance and education",description:"Enter eligible annual premiums and education loan interest, not total EMI.",keys:["family","parents","education"]}
@@ -45,7 +45,9 @@ export function StructuredSalaryReview() {
  <label className="block"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} /> I confirm these inputs are independently eligibility-checked and contain no duplicate claims.</label>
  {error && <p role="alert">{error}</p>}
  {result && <div className="grid gap-4 sm:grid-cols-2">{([["Old regime",result.oldRegime],["New regime",result.newRegime]] as const).map(([label,r])=><div key={label} className="min-w-0 break-words rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"><h3 className="font-semibold">{label}</h3><p>Gross taxable compensation: {money(r.grossTaxableCompensation)}</p><p>Standard deduction: {money(r.standardDeduction)}</p><p>Professional tax deduction: {money(r.professionalTaxDeduction)}</p><p>Housing interest adjustment: {money(r.housingAdjustmentUsed)}</p><p>Gross total income: {money(r.grossTotalIncome)}</p><p>Structured deductions: {money(r.structured.totalDeduction)}</p><p>Taxable income: {money(r.structured.taxableIncome)}</p><p className="font-semibold">Estimated annual tax: {money(r.tax.totalTax)}</p></div>)}</div>}
+ <div role="status" aria-atomic="true">
  {result && <p className="rounded-lg border p-3 font-medium">{result.annualTaxDifference===0?"Both regimes have the same estimated annual tax.":`${result.oldRegime.tax.totalTax<result.newRegime.tax.totalTax?"Old":"New"} regime has lower estimated annual tax by ${money(result.annualTaxDifference)}.`}</p>}
+ </div>
  {result && <PayrollTaxReview oldTax={result.oldRegime.tax.totalTax} newTax={result.newRegime.tax.totalTax} annualCashSalary={Number(values.salary)} />}
  </section>;
 }
