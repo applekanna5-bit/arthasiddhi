@@ -133,8 +133,9 @@ describe("GST calculator", () => {
 describe("EPF calculator", () => {
   const epf = (overrides = {}) => calculateEpf({ monthlyEpfWage: 15_000, currentEpfBalance: 0, employeeContributionRate: 12, employerContributionRate: 12, annualInterestRate: 0, projectionYears: 1, epsEligible: true, ...overrides }, epfRuleSet);
   it("calculates the standard 12% employee and employer totals", () => expect(epf()).toMatchObject({ monthlyEmployeeEpf: 1800, monthlyEmployerTotal: 1800 }));
-  it("diverts 8.33% of eligible wage to EPS", () => expect(epf().monthlyEmployerEps).toBeCloseTo(1249.5, 10));
-  it("caps EPS eligible wage at ₹15,000", () => expect(epf({ monthlyEpfWage: 30_000 }).monthlyEmployerEps).toBeCloseTo(1249.5, 10));
+  it("diverts 8.33% of eligible wage to EPS", () => expect(epf().monthlyEmployerEps).toBe(1250));
+  it("caps ordinary EPS eligible wage at ₹25,000", () => expect(epf({ monthlyEpfWage: 30_000 }).monthlyEmployerEps).toBe(2083));
+  it("rounds the ordinary EPS candidate at the revised ceiling", () => expect(epf({ monthlyEpfWage: 25_000 }).monthlyEmployerEps).toBe(2083));
   it("uses actual wage below the EPS ceiling", () => expect(epf({ monthlyEpfWage: 10_000 }).monthlyEmployerEps).toBeCloseTo(833, 10));
   it("sends the full employer contribution to EPF when EPS is disabled", () => expect(epf({ epsEligible: false })).toMatchObject({ monthlyEmployerTotal: 1800, monthlyEmployerEpf: 1800, monthlyEmployerEps: 0 }));
   it("handles zero wage and zero opening balance", () => expect(epf({ monthlyEpfWage: 0 })).toMatchObject({ closingBalance: 0, estimatedGrowth: 0 }));

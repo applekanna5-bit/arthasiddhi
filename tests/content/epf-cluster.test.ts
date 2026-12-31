@@ -104,14 +104,15 @@ describe("EPF employer allocation and projection integrity", () => {
     const low = calculate({ employerContributionRate: 5 });
     expect(low.monthlyEmployerEps).toBe(low.monthlyEmployerTotal);
     expect(low.monthlyEmployerEpf).toBe(0);
-    expect(calculate()).toMatchObject({ monthlyEmployeeEpf: 1_800, monthlyEmployerTotal: 1_800, monthlyEmployerEps: 1_249.5, monthlyEmployerEpf: 550.5 });
+    expect(calculate()).toMatchObject({ monthlyEmployeeEpf: 1_800, monthlyEmployerTotal: 1_800, monthlyEmployerEps: 1_250, monthlyEmployerEpf: 550 });
     expect(calculate({ epsEligible: false })).toMatchObject({ monthlyEmployerEps: 0, monthlyEmployerEpf: 1_800 });
   });
 
-  it("retains the EPS ceiling below, at and above ₹15,000", () => {
+  it("uses the revised EPS ceiling and whole-rupee rounding", () => {
     expect(calculate({ monthlyEpfWage: 10_000 }).monthlyEmployerEps).toBeCloseTo(833, 10);
-    expect(calculate({ monthlyEpfWage: 15_000 }).monthlyEmployerEps).toBeCloseTo(1_249.5, 10);
-    expect(calculate({ monthlyEpfWage: 30_000 }).monthlyEmployerEps).toBeCloseTo(1_249.5, 10);
+    expect(calculate({ monthlyEpfWage: 15_000 }).monthlyEmployerEps).toBe(1250);
+    expect(calculate({ monthlyEpfWage: 25_000 }).monthlyEmployerEps).toBe(2083);
+    expect(calculate({ monthlyEpfWage: 30_000 }).monthlyEmployerEps).toBe(2083);
   });
 
   it("reconciles period totals, opening balance, growth and closing balance", () => {

@@ -99,7 +99,7 @@ export function calculateEpf(input: EpfInput, ruleSet: FinancialRuleSet<EpfRules
   if (typeof input.epsEligible !== "boolean") throw new Error("EPS eligibility is invalid.");
   const monthlyEmployeeEpf = input.monthlyEpfWage * input.employeeContributionRate / 100;
   const monthlyEmployerTotal = input.monthlyEpfWage * input.employerContributionRate / 100;
-  const monthlyEmployerEpsCandidate = input.epsEligible ? Math.min(input.monthlyEpfWage, ruleSet.rules.epsWageCeiling) * ruleSet.rules.epsDiversionRate / 100 : 0;
+  const monthlyEmployerEpsCandidate = input.epsEligible ? Math.round(Math.min(input.monthlyEpfWage, ruleSet.rules.epsWageCeiling) * ruleSet.rules.epsDiversionRate / 100) : 0;
   const monthlyEmployerEps = Math.min(monthlyEmployerTotal, monthlyEmployerEpsCandidate);
   const monthlyEmployerEpf = monthlyEmployerTotal - monthlyEmployerEps;
   const months = input.projectionYears * 12;
