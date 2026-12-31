@@ -70,7 +70,7 @@ export const gstArticles = [
     description: "Understand why selected rates, taxable-value rules, line items, rounding and invoice-specific adjustments can produce different GST amounts.",
     category: "tax",
     publishedAt: "2026-08-22",
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-29",
     readingTime: "6 min read",
     maintenance: { kind: "evergreen" },
     primaryCalculator: "gst",
@@ -79,7 +79,7 @@ export const gstArticles = [
     relatedCalculators: [],
     relatedArticles: ["gst-explained", "gst-remove-from-inclusive-price"],
     sections: [
-      { id: "different-inputs", heading: "Different inputs produce different arithmetic", paragraphs: ["A shopping bill may contain several items taxed at different rates. The calculator uses one entered amount, one selected or custom rate, one calculation mode and one selected transaction type. An invoice can reflect several taxable lines, discounts, freight or other charges, and invoice-specific rounding.", "The calculator assumes the amount supplied is appropriate for the selected mode. It does not perform statutory valuation under Section 15 or derive the taxable value from an invoice."] },
+      { id: "different-inputs", heading: "Different inputs produce different arithmetic", paragraphs: ["A shopping bill may contain several items taxed at different rates. The calculator uses one entered amount, one selected or custom rate, one calculation mode and one selected transaction type. An invoice can reflect several taxable lines, discounts, freight or other charges, and invoice-specific rounding.", "The calculator assumes the amount supplied is appropriate for the selected mode. It does not perform statutory valuation under Section 15 or derive the taxable value from an invoice.", "For example, suppose an invoice has two ₹1,000 taxable lines with assumed rates of 5% and 18%. The line-level GST amounts are ₹50 and ₹180, or ₹230 in total. If you enter ₹2,000 at 18% into the single-rate calculator, the result is ₹360. The difference comes from the inputs; neither example determines the legal rate of any item."] },
       { id: "legal-context", heading: "Classification and tax treatment are outside the calculator", paragraphs: ["Actual GST treatment can depend on goods or services classification, exemptions, nil- or zero-rated treatment, cess, reverse charge and place-of-supply rules. The calculator does not determine any of those matters.", "A selected rate is an arithmetic assumption, not a conclusion that the rate legally applies. An amount difference alone does not show that an invoice is wrong or non-compliant."] },
       { id: "rounding", heading: "Line-level and invoice-level rounding can differ", list: ["An invoice may calculate multiple line items separately before totaling them.", "Discounts or additional charges can change the taxable value.", "Invoice rounding conventions may differ from the calculator's full-precision internal arithmetic and display formatting.", "Cess or other invoice-specific adjustments are not modeled."], callout: { title: "Compare assumptions first", text: [{ text: "Check the selected inputs in the " }, { text: "GST Calculator", link: { kind: "calculator", slug: "gst" } }, { text: ", then review " }, { text: "GST Explained", link: { kind: "article", slug: "gst-explained" } }, { text: " and the " }, { text: "reverse-GST guide", link: { kind: "article", slug: "gst-remove-from-inclusive-price" } }, { text: "." }] } },
     ],

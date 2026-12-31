@@ -9,7 +9,8 @@ import type { Article, ArticleInternalLink, ArticleSection, ArticleSlug } from "
 
 const taxSlugs = ["new-tax-regime-slab-calculation", "section-87a-rebate", "health-education-cess-calculation", "gross-income-vs-taxable-income", "income-tax-calculator-vs-payroll-tds"] as const satisfies readonly ArticleSlug[];
 const salarySlugs = ["old-vs-new-tax-regime-salary","salary-income-tax-deductions","investment-proof-submission","understanding-take-home-salary"] as const satisfies readonly ArticleSlug[];
-const modifiedDate = () => "2026-11-24";
+const revisedScopeSlugs = new Set<ArticleSlug>(["new-tax-regime-slab-calculation", "gross-income-vs-taxable-income", "income-tax-calculator-vs-payroll-tds"]);
+const modifiedDate = (slug: ArticleSlug) => revisedScopeSlugs.has(slug) ? "2026-12-29" : "2026-11-24";
 const ruleSetId = "income-tax-tax-year-2026-27";
 const money = (value: number) => `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(value)}`;
 const calculate = (income: number) => calculateIncomeTax({ regime: "new", ageCategory: "below-60", taxableOrdinaryIncome: income }, incomeTaxRuleSet);
@@ -42,7 +43,7 @@ describe("Income Tax cluster registry and maintenance", () => {
       const article = taxArticle(slug);
       expect(article.maintenance).toEqual({ kind: "rule-sensitive", ruleSetId });
       expect(article.publishedAt).toBe("2026-08-18");
-      expect(article.updatedAt).toBe(modifiedDate());
+      expect(article.updatedAt).toBe(modifiedDate(slug));
       expect(getArticleMaintenanceContext(article)).toEqual({ applicablePeriod: "Tax Year 2026–27 (FY 2026–27)", periodLabels: [{ label: "Applicable Tax Year", value: "Tax Year 2026–27" }, { label: "Corresponding Financial Year", value: "FY 2026–27" }], verifiedAt: "2026-09-12" });
       const references = getArticleReferences(article);
       expect(references.length).toBeGreaterThan(0);
@@ -148,6 +149,19 @@ describe("Income Tax scope, intent and editorial safety", () => {
     expect(text(taxArticle("gross-income-vs-taxable-income"))).toContain("already-determined taxable ordinary income");
   });
 
+  it("distinguishes Basic tax calculation, salary comparison and the detailed payroll estimate", () => {
+    const core = text(taxArticle("new-tax-regime-slab-calculation"));
+    const gross = text(taxArticle("gross-income-vs-taxable-income"));
+    const payroll = text(taxArticle("income-tax-calculator-vs-payroll-tds"));
+    expect(core).toContain("basic mode does not derive that taxable amount");
+    expect(gross).toContain("applies the supported standard deduction automatically");
+    expect(gross).toContain("resident salaried individuals below 60");
+    expect(payroll).toContain("one-twelfth of estimated annual tax, not payroll tds");
+    expect(payroll).toContain("monthly tds and take-home estimate");
+    expect(payroll).toContain("₹16,000 a month");
+    expect(payroll).toContain("actual withholding may differ");
+  });
+
   it("keeps five distinct intents and no limitations article", () => {
     expect(taxSlugs).toHaveLength(5);
     expect(taxSlugs.some((slug) => /limitations/.test(slug))).toBe(false);
@@ -210,7 +224,7 @@ describe("Income Tax SEO and sitemap", () => {
     for (const slug of taxSlugs) {
       const article = taxArticle(slug); const url = absoluteUrl(getArticlePath(article)); const metadata = articleMetadata(article);
       expect(url).toMatch(/^https:\/\/arthasiddhi\.com\/learn\/tax\//); expect(metadata.alternates?.canonical).toBe(url);
-      expect(articleJsonLd(article)).toMatchObject({ "@type": "Article", mainEntityOfPage: url, headline: article.title, datePublished: "2026-08-18", dateModified: modifiedDate() }); expect(breadcrumbJsonLd(article).itemListElement).toHaveLength(4); expect(faqJsonLd(article)).toMatchObject({ "@type": "FAQPage" });
+      expect(articleJsonLd(article)).toMatchObject({ "@type": "Article", mainEntityOfPage: url, headline: article.title, datePublished: "2026-08-18", dateModified: modifiedDate(slug) }); expect(breadcrumbJsonLd(article).itemListElement).toHaveLength(4); expect(faqJsonLd(article)).toMatchObject({ "@type": "FAQPage" });
       titles.add(article.title); descriptions.add(article.description);
     }
     expect(titles.size).toBe(5); expect(descriptions.size).toBe(5);
