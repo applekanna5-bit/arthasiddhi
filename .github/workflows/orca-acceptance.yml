@@ -24,6 +24,8 @@ jobs:
           pactl load-module module-null-sink sink_name=reader
           pactl set-default-sink reader
           gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          google-chrome --version
+          orca --version
           openbox >/tmp/wm.log 2>&1 &
           sleep 1
           orca --debug-file=/tmp/reader.log --enable=speech >/tmp/orca.log 2>&1 &
@@ -60,4 +62,4 @@ jobs:
           record corrected 1 0
           grep -iE 'SPEECH OUTPUT|SPEAKING|SPEECH DISPATCHER' /tmp/reader.log | cut -c1-240 | tail -50 || true
           SH
-          dbus-run-session -- xvfb-run -a bash /tmp/check.sh || { tail -10 /tmp/{orca,chrome}.log; exit 1; }
+          dbus-run-session -- xvfb-run -a bash /tmp/check.sh || { tail -n 10 /tmp/{orca,chrome}.log; exit 1; }
