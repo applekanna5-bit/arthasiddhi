@@ -12,7 +12,7 @@ jobs:
       - name: Install Ubuntu accessibility tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng pulseaudio pulseaudio-utils openbox xdotool dbus-x11 xvfb xauth at-spi2-core
+          sudo apt-get install -y -qq --no-install-recommends python3-selenium orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng pulseaudio pulseaudio-utils openbox xdotool dbus-x11 xvfb xauth at-spi2-core
       - name: Check production keyboard interaction and speech
         shell: bash
         run: |
@@ -30,36 +30,60 @@ jobs:
           sleep 1
           orca --debug-file=/tmp/reader.log --enable=speech >/tmp/orca.log 2>&1 &
           sleep 5
-          google-chrome --user-data-dir=/tmp/test-profile --no-first-run --no-default-browser-check --force-renderer-accessibility --disable-background-networking --disable-extensions --disable-notifications https://arthasiddhi.com/calculators/epf >/tmp/chrome.log 2>&1 &
-          sleep 10
-          xdotool getactivewindow getwindowname
-          xdotool key ctrl+f
-          xdotool type --delay 60 'Projection years'
-          sleep 1
-          xdotool key Escape
-          sleep 1
-          xdotool key Tab
-          sleep 4
-          record() {
-            tag=$1
-            shift
-            start=$(wc -l </tmp/reader.log)
-            parec -d reader.monitor --format=s16le --rate=16000 --channels=1 --raw >"/tmp/$tag.raw" &
-            pid=$!
-            sleep .3
-            xdotool key "$@"
-            sleep 6
-            kill $pid || true
-            echo "Phase $tag"
-            tail -n +$((start+1)) /tmp/reader.log | grep -Ei 'SPEECH OUTPUT|SPEECH DISPATCHER|SPEAKING|SPEECH SERVER|SPEECH GENERATOR:|SPEECH: ' | cut -c1-240 | tail -30 || true
-            python3 - "$tag" <<'PY'
-          import array,sys
-          a=array.array("h",open("/tmp/"+sys.argv[1]+".raw","rb").read())
-          print("Audio samples",len(a),"peak",max(map(abs,a),default=0),"non-silent milliseconds",10*sum(max(map(abs,a[i:i+160]))>150 for i in range(0,len(a),160)))
+          /usr/bin/python3 -u <<'PY'
+          import time, array, subprocess, shutil, re
+          from selenium import webdriver
+          from selenium.webdriver.chrome.service import Service
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.keys import Keys
+          options=webdriver.ChromeOptions()
+          for arg in ['--no-first-run','--no-default-browser-check','--force-renderer-accessibility','--disable-background-networking','--disable-extensions','--disable-notifications']:
+              options.add_argument(arg)
+          driver=webdriver.Chrome(service=Service(executable_path=shutil.which("chromedriver")),options=options)
+          driver.implicitly_wait(8)
+          def visit(slug):
+              driver.get('https://arthasiddhi.com/calculators/'+slug)
+              print(driver.title)
+              time.sleep(3)
+          def node(key): return driver.find_element(By.ID,key)
+          def bylabel(t): return driver.find_element(By.XPATH,"//label[contains(.,'"+t+"')]//input")
+          def change(el,value):
+              el.click()
+              el.send_keys(Keys.CONTROL,'a',Keys.NULL,value)
+          def observe(tag,action,seconds=5):
+              log=open('/tmp/reader.log',errors='ignore')
+              log.seek(0,2)
+              with open('/tmp/sound.raw','wb') as out:
+                  proc=subprocess.Popen(['parec','-d','reader.monitor','--format=s16le','--rate=16000','--channels=1','--raw'],stdout=out)
+                  action()
+                  time.sleep(seconds)
+                  proc.terminate()
+                  proc.wait()
+              a=array.array('h',open('/tmp/sound.raw','rb').read())
+              ms=10*sum(max(map(abs,a[i:i+160]))>150 for i in range(0,len(a),160))
+              print("CHECK",tag,"audio ms",ms,"focus",driver.switch_to.active_element.get_attribute("id"))
+              for line in log:
+                  if "SPEECH OUTPUT:" in line: print(line.split("OUTPUT:")[1].split(" {'")[0][:175])
+          try:
+              for slug,key,bad in [('epf','years',Keys.BACKSPACE),('gst','rate','101'),('nps','retirementAge','30')]:
+                  visit(slug)
+                  el=node(key)
+                  el.click()
+                  time.sleep(2)
+                  observe(slug,lambda:change(el,bad))
+                  assert el.get_attribute('aria-invalid')=='true'
+              visit("income-tax")
+              bylabel('Detailed salary and deductions').click()
+              driver.find_element(By.XPATH,"//summary[contains(.,'Health insurance and education')]").click()
+              change(bylabel("Eligible family health premiums"),"40000")
+              time.sleep(2)
+              observe('senior family cover',lambda:bylabel('Family premium covers').click())
+              observe('salary comparison',lambda:bylabel('I confirm').click(),8)
+              el=bylabel('Income tax already deducted')
+              observe('missing withholding',lambda:change(el,Keys.BACKSPACE))
+              observe('withholding correction',lambda:el.send_keys('5000'),9)
+          finally:
+              driver.quit()
           PY
-          }
-          record invalid ctrl+a BackSpace
-          record corrected 1 0
-          grep -iE 'SPEECH OUTPUT|SPEAKING|SPEECH DISPATCHER' /tmp/reader.log | cut -c1-240 | tail -50 || true
           SH
           dbus-run-session -- xvfb-run -a bash /tmp/check.sh || { tail -n 10 /tmp/{orca,chrome}.log; exit 1; }
