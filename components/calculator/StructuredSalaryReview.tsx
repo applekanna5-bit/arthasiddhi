@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { EducationInterestYear } from "./EducationInterestYear";
 import { PayrollTaxReview } from "./PayrollTaxReview";
 import { calculateStructuredSalaryTax } from "@/lib/calculator/structured-salary-tax";
 const fields = [
@@ -21,14 +22,16 @@ export function StructuredSalaryReview() {
  const [seniorParents,setSeniorParents] = useState(false);
  const [government,setGovernment] = useState(false);
  const [limit,setLimit] = useState<30000|200000>(30000);
- const [year,setYear] = useState("1");
+ const [year,setYear] = useState("");
+ const hasEducationInterest = Number(values.education) > 0;
+ const needsYear = hasEducationInterest && !year;
  let result: ReturnType<typeof calculateStructuredSalaryTax> | undefined;
  let error = "";
- if (confirmed) try {
+ if (confirmed && !needsYear) try {
   if (Object.values(values).some(v => v.trim()==="" || !Number.isFinite(Number(v)) || Number(v)<0)) throw new Error("Enter valid non-negative amounts.");
   const n=(key:Field)=>Number(values[key]);
   const health=(premium:number,senior:boolean)=>({eligibleAnnualPremiums:premium,eligiblePreventiveChecks:0,eligibleUninsuredSeniorMedicalExpenses:0,qualifyingSeniorInsurance:senior});
-  result=calculateStructuredSalaryTax({annualGrossCashSalary:n("salary"),ageCategory:"below-60",oldSalaryExemptions:n("exempt"),annualProfessionalTaxPaid:n("professionalTax"),newSalaryExemptions:0,housing:{eligiblePrincipalPaid:n("principal"),eligibleCurrentYearInterest:n("interest"),eligiblePreConstructionInterestTotal:0,preConstructionInstallmentEligible:false,verifiedInterestLimit:limit},deductions:{savings:{employeeProvidentFund:n("epf"),publicProvidentFund:n("ppf"),eligibleEquitySavings:n("elss"),eligibleLifeInsurance:n("life"),otherEligiblePayments:0},nps:{eligibleAnnualSalary:n("npsSalary"),ownEligibleContribution:n("ownNps"),eligibleMinorContribution:0,employerEligibleContribution:n("employerNps"),governmentEmployer:government},familyHealth:health(n("family"),false),parentHealth:health(n("parents"),seniorParents && n("parents")>0),education:{eligibleInterestPaid:n("education"),repaymentYear:Number(year),eligibilityConfirmed:true}}});
+  result=calculateStructuredSalaryTax({annualGrossCashSalary:n("salary"),ageCategory:"below-60",oldSalaryExemptions:n("exempt"),annualProfessionalTaxPaid:n("professionalTax"),newSalaryExemptions:0,housing:{eligiblePrincipalPaid:n("principal"),eligibleCurrentYearInterest:n("interest"),eligiblePreConstructionInterestTotal:0,preConstructionInstallmentEligible:false,verifiedInterestLimit:limit},deductions:{savings:{employeeProvidentFund:n("epf"),publicProvidentFund:n("ppf"),eligibleEquitySavings:n("elss"),eligibleLifeInsurance:n("life"),otherEligiblePayments:0},nps:{eligibleAnnualSalary:n("npsSalary"),ownEligibleContribution:n("ownNps"),eligibleMinorContribution:0,employerEligibleContribution:n("employerNps"),governmentEmployer:government},familyHealth:health(n("family"),false),parentHealth:health(n("parents"),seniorParents && n("parents")>0),education:{eligibleInterestPaid:n("education"),repaymentYear:hasEducationInterest ? Number(year) : 1,eligibilityConfirmed:true}}});
  } catch(e) {error=e instanceof Error?e.message:"Unable to calculate.";}
  return <section className="mt-8 min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 space-y-5">
  <h2 className="text-xl font-semibold">Detailed salary tax and deductions</h2>
@@ -36,13 +39,13 @@ export function StructuredSalaryReview() {
  {groups.map(group=><details key={group.title} open={group.title==="Salary and exemptions" ? true : undefined} className="min-w-0 space-y-3 rounded-xl border border-slate-200 p-4">
  <summary className="cursor-pointer font-semibold">{group.title}</summary>
  <p className="text-sm">{group.description}</p>
- <div className="grid gap-4 sm:grid-cols-2">{fields.filter(([key])=>group.keys.includes(key)).map(([key,label])=><label key={key} className="block text-sm">{label} (₹)<input className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-base" type="number" min="0" step="any" value={values[key]} onChange={e=>{setValues({...values,[key]:e.target.value});setConfirmed(false);}} /></label>)}</div>
+ <div className="grid gap-4 sm:grid-cols-2">{fields.filter(([key])=>group.keys.includes(key)).map(([key,label])=><label key={key} className="block text-sm">{label} (₹)<input className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-base" type="number" min="0" step="any" value={values[key]} onChange={e=>{if (key === "education" && Number(e.target.value) <= 0) setYear("");setValues({...values,[key]:e.target.value});setConfirmed(false);}} /></label>)}</div>
  </details>)}
+ {hasEducationInterest && <EducationInterestYear year={year} onChange={value=>{setYear(value);setConfirmed(false);}} />}
  <label className="block text-sm">Verified housing interest ceiling<select className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-base" value={limit} onChange={e=>{setLimit(e.target.value==="200000"?200000:30000);setConfirmed(false);}}><option value="30000">30,000</option><option value="200000">2,00,000</option></select></label>
- <label className="block text-sm">Education loan repayment tax year (1–8)<input className="mt-2 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-3 text-base" type="number" min="1" step="1" value={year} onChange={e=>{setYear(e.target.value);setConfirmed(false);}} /></label>
  <label className="block"><input type="checkbox" checked={seniorParents} onChange={e=>{setSeniorParents(e.target.checked);setConfirmed(false);}} /> Qualifying senior parent insurance</label>
  <label className="block"><input type="checkbox" checked={government} onChange={e=>{setGovernment(e.target.checked);setConfirmed(false);}} /> Central or state government employer</label>
- <label className="block"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} /> I confirm these inputs are independently eligibility-checked and contain no duplicate claims.</label>
+ <label className="block"><input type="checkbox" disabled={needsYear} checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} /> I confirm these inputs are independently eligibility-checked and contain no duplicate claims.</label>
  {error && <p role="alert">{error}</p>}
  {result && <div className="grid gap-4 sm:grid-cols-2">{([["Old regime",result.oldRegime],["New regime",result.newRegime]] as const).map(([label,r])=><div key={label} className="min-w-0 break-words rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"><h3 className="font-semibold">{label}</h3><p>Gross taxable compensation: {money(r.grossTaxableCompensation)}</p><p>Standard deduction: {money(r.standardDeduction)}</p><p>Professional tax deduction: {money(r.professionalTaxDeduction)}</p><p>Housing interest adjustment: {money(r.housingAdjustmentUsed)}</p><p>Gross total income: {money(r.grossTotalIncome)}</p><p>Structured deductions: {money(r.structured.totalDeduction)}</p><p>Taxable income: {money(r.structured.taxableIncome)}</p><p className="font-semibold">Estimated annual tax: {money(r.tax.totalTax)}</p></div>)}</div>}
  <div role="status" aria-atomic="true">
