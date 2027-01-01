@@ -1,12 +1,12 @@
 name: Resolve security lockfile
 on:
-  push:
-    branches: [security/arthasiddhi-20270101]
-    paths: ['.github/workflows/resolve-security-lock.yml']
+  pull_request:
+    branches: [master]
 permissions:
   contents: read
 jobs:
   lock:
+    if: github.head_ref == 'security/arthasiddhi-20270101'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
