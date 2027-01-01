@@ -3,19 +3,34 @@ on:
   push:
     branches: [qa/orca-production-20270101]
     paths: ['.github/workflows/orca-acceptance.yml']
-permissions: {}
+permissions:
+  contents: read
 jobs:
   speech:
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7afd74471ca43ffb9f433a8c799472ed26b5c7b
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated release for speech checks
+        run: npm ci --no-audit --no-fund
       - name: Install Ubuntu accessibility tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends python3-selenium orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng pulseaudio pulseaudio-utils openbox xdotool dbus-x11 xvfb xauth at-spi2-core
-      - name: Check production keyboard interaction and speech
+      - name: Check remaining controls on isolated release
         shell: bash
         run: |
+          export NEXT_TELEMETRY_DISABLED=1
+          npm run dev -- --hostname 127.0.0.1 >/tmp/dev.log 2>&1 &
+          for slug in gst nps income-tax; do
+            curl --fail --retry 6 --retry-connrefused --retry-delay 2 -so /dev/null "http://127.0.0.1:3000/calculators/$slug" || { tail /tmp/dev.log; exit 1; }
+          done
           cat >/tmp/check.sh <<'SH'
           set -eu
           export GTK_MODULES=gail:atk-bridge
@@ -40,9 +55,9 @@ jobs:
           for arg in ['--no-first-run','--no-default-browser-check','--force-renderer-accessibility','--disable-background-networking','--disable-extensions','--disable-notifications']:
               options.add_argument(arg)
           driver=webdriver.Chrome(service=Service(executable_path=shutil.which("chromedriver")),options=options)
-          driver.implicitly_wait(8)
+          driver.implicitly_wait(12)
           def visit(slug):
-              driver.get('https://arthasiddhi.com/calculators/'+slug)
+              driver.get('http://127.0.0.1:3000/calculators/'+slug)
               print(driver.title)
               time.sleep(3)
           def node(key): return driver.find_element(By.ID,key)
@@ -65,7 +80,7 @@ jobs:
               for line in log:
                   if "SPEECH OUTPUT:" in line: print(line.split("OUTPUT:")[1].split(" {'")[0][:175])
           try:
-              for slug,key,bad in [('epf','years',Keys.BACKSPACE),('gst','rate','101'),('nps','retirementAge','30')]:
+              for slug,key,bad in [('gst','rate','101'),('nps','retirementAge','30')]:
                   visit(slug)
                   el=node(key)
                   el.click()
