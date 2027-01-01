@@ -215,14 +215,6 @@ export function getRuleSetMaintenanceStatus(
     });
   }
 
-  if ("recommendedInterestStatus" in (ruleSet.rules as object)
-    && (ruleSet.rules as { recommendedInterestStatus?: string }).recommendedInterestStatus === "approval-reported-direct-circular-pending") {
-    reasons.push({
-      code: "pending-source-confirmation",
-      message: "FY 2025–26 interest approval has been reported and the current approved rate is corroborated by official EPFO material; the directly hosted year-specific circular still needs confirmation.",
-    });
-  }
-
   const sourceAdvisories = getSourceAdvisories(ruleSet.sources);
   return {
     status,
