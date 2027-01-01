@@ -22,7 +22,7 @@ describe("Home affordability planning article", () => {
     expect(getArticleRegistryIssues()).toEqual([]);
     expect(article.title).toBe("How Much House Can I Afford?");
     expect(article.publishedAt).toBe("2026-09-30");
-    expect(article.updatedAt).toBe("2026-12-11");
+    expect(article.updatedAt).toBe("2026-12-31");
     expect(article.description.length).toBeGreaterThan(50);
     expect(article.readingTime).toMatch(/^\d+ min read$/);
     for (const date of [article.publishedAt, article.updatedAt]) {
@@ -50,7 +50,9 @@ describe("Home affordability planning article", () => {
     const owners = ["home-loan-guide", "home-loan-tenure-comparison", "home-loan-emi-calculation", "when-home-loan-emi-starts"];
     expect(article.relatedArticles).toEqual(owners);
     expect(links.filter(({ kind }) => kind === "article").map(({ slug }) => slug)).toEqual(["emergency-fund-before-home-loan", "home-buying-costs-beyond-property-price", "home-loan-down-payment", ...owners]);
-    expect(links.filter(({ kind }) => kind === "calculator")).toEqual([{ kind: "calculator", slug: "home-loan" }]);
+    expect(links.filter(({ kind }) => kind === "calculator")).toEqual([{ kind: "calculator", slug: "home-affordability" }, { kind: "calculator", slug: "home-loan" }]);
+    const worksheet = JSON.stringify(article.sections.find(section => section.table?.caption === "Hypothetical monthly household worksheet"));
+    for (const amount of ["₹70,000", "₹48,000", "₹33,000"]) expect(worksheet).toContain(amount);
     for (const link of links) {
       if (link.kind === "article") expect(getArticleBySlug(link.slug)).toBeDefined();
       else expect(calculators[link.slug]).toBeDefined();

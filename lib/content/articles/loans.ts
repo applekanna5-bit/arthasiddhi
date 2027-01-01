@@ -870,7 +870,7 @@ export const loanArticles = [
     description: "How much house can you afford in India? Learn how income, existing EMIs, savings, down payment and purchase costs affect your home-buying budget.",
     category: "loans",
     publishedAt: "2026-09-30",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-31",
     readingTime: "7 min read",
     maintenance: { kind: "evergreen" },
     primaryCalculator: null,
@@ -929,7 +929,7 @@ export const loanArticles = [
           "Room for spending changes, income variability and expenses you cannot yet predict.",
         ],
         table: { caption: "Hypothetical monthly household worksheet", headers: ["Monthly item", "Amount"], rows: [["Spendable household income", "₹1,20,000"], ["Less: existing EMIs", "₹15,000"], ["Less: living expenses", "₹45,000"], ["Less: ongoing goals, estimated ownership costs and household-selected buffer", "₹25,000"], ["Remaining illustrative housing EMI budget", "₹35,000"]] },
-        callout: { title: "Keep the trade-offs visible", text: "Ask what would have to stop or shrink to make room for the proposed EMI. If the plan depends on cancelling a goal, record that decision explicitly. The remaining cash is a planning input, not an ArthaSiddhi eligibility formula or a universal EMI-to-income threshold." },
+        callout: { title: "Why the calculator shows ₹33,000 instead of ₹35,000", text: [{ text: "Try the " }, { text: "Home Affordability Calculator", link: { kind: "calculator", slug: "home-affordability" } }, { text: " with ₹1,20,000 take-home income, ₹15,000 in existing EMIs and ₹70,000 for monthly expenses and savings (₹45,000 + ₹25,000). The worksheet leaves ₹35,000. With the calculator’s default EMI-to-income setting, the limit for all EMIs together is ₹48,000. Subtract the existing ₹15,000 and the new EMI is limited to ₹33,000. The calculator uses the lower amount. The limit is adjustable. It does not determine lender eligibility. Check which savings goals you would have to cut if you took on a larger EMI." }] },
       },
       {
         id: "price-contribution-and-borrowing",
