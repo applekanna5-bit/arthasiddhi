@@ -1,0 +1,63 @@
+name: Production Orca acceptance
+on:
+  push:
+    branches: [qa/orca-production-20270101]
+    paths: ['.github/workflows/orca-acceptance.yml']
+permissions: {}
+jobs:
+  speech:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Install Ubuntu accessibility tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends orca speech-dispatcher speech-dispatcher-espeak-ng espeak-ng pulseaudio pulseaudio-utils openbox xdotool dbus-x11 xvfb xauth at-spi2-core
+      - name: Check production keyboard interaction and speech
+        shell: bash
+        run: |
+          cat >/tmp/check.sh <<'SH'
+          set -eu
+          export GTK_MODULES=gail:atk-bridge
+          export ACCESSIBILITY_ENABLED=1
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=reader
+          pactl set-default-sink reader
+          gsettings set org.gnome.desktop.interface toolkit-accessibility true
+          openbox >/tmp/wm.log 2>&1 &
+          sleep 1
+          orca --debug-file=/tmp/reader.log --enable=speech >/tmp/orca.log 2>&1 &
+          sleep 5
+          google-chrome --user-data-dir=/tmp/test-profile --no-first-run --no-default-browser-check --force-renderer-accessibility --disable-background-networking --disable-extensions --disable-notifications https://arthasiddhi.com/calculators/epf >/tmp/chrome.log 2>&1 &
+          sleep 10
+          xdotool getactivewindow getwindowname
+          xdotool key ctrl+f
+          xdotool type --delay 60 'Projection years'
+          sleep 1
+          xdotool key Escape
+          sleep 1
+          xdotool key Tab
+          sleep 4
+          record() {
+            tag=$1
+            shift
+            start=$(wc -l </tmp/reader.log)
+            parec -d reader.monitor --format=s16le --rate=16000 --channels=1 --raw >"/tmp/$tag.raw" &
+            pid=$!
+            sleep .3
+            xdotool key "$@"
+            sleep 6
+            kill $pid || true
+            echo "Phase $tag"
+            tail -n +$((start+1)) /tmp/reader.log | grep -Ei 'SPEECH OUTPUT|SPEECH DISPATCHER|SPEAKING|SPEECH SERVER|SPEECH GENERATOR:|SPEECH: ' | cut -c1-240 | tail -30 || true
+            python3 - "$tag" <<'PY'
+          import array,sys
+          a=array.array("h",open("/tmp/"+sys.argv[1]+".raw","rb").read())
+          print("Audio samples",len(a),"peak",max(map(abs,a),default=0),"non-silent milliseconds",10*sum(max(map(abs,a[i:i+160]))>150 for i in range(0,len(a),160)))
+          PY
+          }
+          record invalid ctrl+a BackSpace
+          record corrected 1 0
+          grep -iE 'SPEECH OUTPUT|SPEAKING|SPEECH DISPATCHER' /tmp/reader.log | cut -c1-240 | tail -50 || true
+          SH
+          dbus-run-session -- xvfb-run -a bash /tmp/check.sh || { tail -10 /tmp/{orca,chrome}.log; exit 1; }
