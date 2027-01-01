@@ -6,6 +6,11 @@ const ordinary = { ...zero, eligibleAnnualPremiums: 30_000 };
 const senior = { ...zero, eligibleAnnualPremiums: 60_000, qualifyingSeniorInsurance: true };
 
 describe("health deduction review model", () => {
+  it("uses a qualifying senior family premium independently of the parents", () => {
+    const family = { ...senior, eligibleAnnualPremiums: 40_000 };
+    expect(calculateHealthTaxDeduction("old", family, ordinary, 200_000).deduction).toBe(65_000);
+    expect(calculateHealthTaxDeduction("new", family, ordinary, 200_000).deduction).toBe(0);
+  });
   it("caps ordinary groups independently", () => {
     expect(calculateHealthTaxDeduction("old", ordinary, ordinary, 200_000).deduction).toBe(50_000);
   });

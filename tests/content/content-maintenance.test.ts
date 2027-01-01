@@ -98,16 +98,18 @@ describe("rule-specific boundaries", () => {
     expect(JSON.stringify(ppfRuleSet.rules)).not.toContain("7.1");
   });
 
-  it("reports the outstanding direct-circular provenance rather than implying approval is pending", () => {
-    const row = buildMaintenanceReport("2026-12-29").find(({ ruleSetId }) => ruleSetId === epfRuleSet.id);
-    expect(row?.reasons.some(({ code }) => code === "pending-source-confirmation")).toBe(true);
+  it("keeps age review separate from confirmed EPF approval", () => {
+    const row = buildMaintenanceReport("2027-01-01").find(({ ruleSetId }) => ruleSetId === epfRuleSet.id);
+    expect(row?.status).toBe("review-due");
+    expect(row?.reasons.some(({ code }) => code === "pending-source-confirmation")).toBe(false);
     expect(row?.reasons.some(({ code }) => code === "pending-notification")).toBe(false);
   });
 
-  it("treats GST's missing CBIC access date as advisory only", () => {
+  it("records the CBIC directory access date without changing the rule review date", () => {
     const row = buildMaintenanceReport("2026-10-03").find(({ ruleSetId }) => ruleSetId === gstRuleSet.id);
     expect(row?.status).toBe("current");
-    expect(row?.sourceAdvisories).toEqual([expect.objectContaining({ code: "missing-source-access-date", sourceReference: gstRuleSet.sources[0].reference })]);
+    expect(gstRuleSet.sources[0].accessedAt).toBe("2027-01-01");
+    expect(row?.sourceAdvisories).toEqual([]);
   });
 });
 

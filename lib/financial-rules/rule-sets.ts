@@ -89,7 +89,7 @@ export const gstRuleSet: FinancialRuleSet<GstRules> = {
   effectivePeriod: "Generic GST arithmetic; presets are illustrative, not a current statutory rate schedule",
   lastVerified: "2026-08-16",
   rules: { minimumRate: 0, maximumRate: 100, presets: [0, 5, 18, 40] },
-  sources: [{ title: "GST goods and services rates", authority: "Central Board of Indirect Taxes and Customs", reference: "https://cbic-gst.gov.in/gst-goods-services-rates.html" }],
+  sources: [{ title: "GST rates portal (CBIC directory)", authority: "Central Board of Indirect Taxes and Customs", reference: "https://cbic-gst.gov.in/gst-goods-services-rates.html", sourceType: "official", accessedAt: "2027-01-01" }],
 };
 
 export type EpfRules = {
@@ -108,7 +108,7 @@ export type EpfRules = {
   approvedInterestRate: number;
   recommendedInterestPeriod: string;
   recommendedInterestRate: number;
-  recommendedInterestStatus: "approval-reported-direct-circular-pending";
+  recommendedInterestStatus: "approved-by-epfo-circular";
 };
 export const epfRuleSet: FinancialRuleSet<EpfRules> = {
   id: "epf-schemes-contributions-2026-08",
@@ -116,7 +116,7 @@ export const epfRuleSet: FinancialRuleSet<EpfRules> = {
   effectivePeriod: "Ordinary forward-looking EPS allocation uses the ₹25,000 ceiling effective 17 September 2026; contribution ceiling and EPS rounding verified against official scheme and Gazette texts on 29 December 2026. Other assumptions retain their earlier verification context.",
   periodLabels: [
     { label: "Earlier government-approved EPF interest", value: "8.25% for FY 2024–25" },
-    { label: "FY 2025–26 status", value: "8.25% approval reported for FY 2025–26; EPFO’s 2026 State Profile confirms the current approved rate. Direct year-specific EPFO circular not yet retrieved; the projection rate remains illustrative." },
+    { label: "FY 2025–26 status", value: "EPFO confirmed 8.25% for FY 2025–26 in circular 2519 dated 1 July 2026. Future rates may differ." },
   ],
   lastVerified: "2026-08-28",
   rules: {
@@ -131,11 +131,11 @@ export const epfRuleSet: FinancialRuleSet<EpfRules> = {
     employerNeedNotMatchVoluntaryExcess: true,
     internationalWorkerLegalStatus: "judicially-contested",
     defaultInterestRate: 8.25,
-    approvedInterestPeriod: "FY 2024–25",
+    approvedInterestPeriod: "FY 2025–26",
     approvedInterestRate: 8.25,
     recommendedInterestPeriod: "FY 2025–26",
     recommendedInterestRate: 8.25,
-    recommendedInterestStatus: "approval-reported-direct-circular-pending",
+    recommendedInterestStatus: "approved-by-epfo-circular",
   },
   sources: [
     { title: "Employees’ Pension Scheme, 2026 — G.S.R. 527(E), paragraphs 4 and 7", authority: "EPFO training institute", reference: "https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/labour-codes/schemes-2026/eps-scheme-2026.pdf", sourceType: "official", accessedAt: "2026-12-29", effectiveFrom: "2026-06-29" },
@@ -152,6 +152,7 @@ export const epfRuleSet: FinancialRuleSet<EpfRules> = {
     { title: "Delhi High Court judgment on EPF Scheme paragraph 83 and ordinary contribution provisions", authority: "High Court of Delhi", reference: "https://delhihighcourt.nic.in/app/showFileJudgment/68304112025CW29412012_155558.pdf", sourceType: "official", accessedAt: "2026-08-28" },
     { title: "Supreme Court cause list — LG Electronics India Limited v. Union of India and others", authority: "Supreme Court of India", reference: "https://api.sci.gov.in/jonew/cl/2026-03-12/M_J_1.pdf", sourceType: "official", accessedAt: "2026-08-28" },
     { title: "Central Government approval of 8.25% EPF interest for FY 2024–25", authority: "Ministry of Labour & Employment, Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209767&lang=1&reg=1", sourceType: "official", accessedAt: "2026-08-28", effectiveFrom: "2024-04-01", effectiveTo: "2025-03-31" },
+    { title: "EPFO circular 2519 of 1 July 2026 and Ministry approval of 17 June 2026 — FY 2025–26 interest", authority: "Employees’ Provident Fund Organisation", reference: "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2026/12/Circular_ROI_01072026.pdf", sourceType: "official", accessedAt: "2027-01-01", effectiveFrom: "2025-04-01", effectiveTo: "2026-03-31" },
     { title: "Central Board recommends 8.25% EPF interest for FY 2025–26", authority: "Ministry of Labour & Employment, Press Information Bureau", reference: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2234502&lang=1&reg=3", sourceType: "official", accessedAt: "2026-08-22" },
   ],
 };
