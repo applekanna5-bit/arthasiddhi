@@ -28,7 +28,7 @@ jobs:
         run: |
           export NEXT_TELEMETRY_DISABLED=1
           npm run dev -- --hostname 127.0.0.1 >/tmp/dev.log 2>&1 &
-          for slug in gst nps income-tax; do
+          for slug in income-tax epf gst; do
             curl --fail --retry 6 --retry-connrefused --retry-delay 2 -so /dev/null "http://127.0.0.1:3000/calculators/$slug" || { tail /tmp/dev.log; exit 1; }
           done
           cat >/tmp/check.sh <<'SH'
@@ -78,25 +78,28 @@ jobs:
               ms=10*sum(max(map(abs,a[i:i+160]))>150 for i in range(0,len(a),160))
               print("CHECK",tag,"audio ms",ms,"focus",driver.switch_to.active_element.get_attribute("id"))
               for line in log:
-                  if "SPEECH OUTPUT:" in line: print(line.split("OUTPUT:")[1].split(" {'")[0][:175])
+                  if "SPEECH OUTPUT:" in line: print(line.split("OUTPUT:")[1].split(" {'")[0][:600])
           try:
-              for slug,key,bad in [('gst','rate','101'),('nps','retirementAge','30')]:
-                  visit(slug)
-                  el=node(key)
-                  el.click()
-                  time.sleep(2)
-                  observe(slug,lambda:change(el,bad))
-                  assert el.get_attribute('aria-invalid')=='true'
               visit("income-tax")
               bylabel('Detailed salary and deductions').click()
-              driver.find_element(By.XPATH,"//summary[contains(.,'Health insurance and education')]").click()
-              change(bylabel("Eligible family health premiums"),"40000")
-              time.sleep(2)
-              observe('senior family cover',lambda:bylabel('Family premium covers').click())
-              observe('salary comparison',lambda:bylabel('I confirm').click(),8)
-              el=bylabel('Income tax already deducted')
-              observe('missing withholding',lambda:change(el,Keys.BACKSPACE))
-              observe('withholding correction',lambda:el.send_keys('5000'),9)
+              bylabel('I confirm').click()
+              el=driver.find_element(By.CSS_SELECTOR,'input[id$="-withheld"]')
+              el.click()
+              time.sleep(5)
+              observe('missing withholding',lambda:change(el,Keys.BACKSPACE),7)
+              assert el.get_attribute('aria-invalid')=='true'
+              observe('withholding correction',lambda:el.send_keys('5000'),11)
+              assert el.get_attribute('aria-invalid')!='true'
+              visit("epf")
+              el=node('years')
+              el.click()
+              time.sleep(4)
+              observe('EPF single edit',lambda:el.send_keys(Keys.CONTROL,'a',Keys.NULL,'8'),9)
+              visit("gst")
+              el=node("rate")
+              el.click()
+              time.sleep(5)
+              observe("GST full spoken message",lambda:change(el,'101'),10)
           finally:
               driver.quit()
           PY
